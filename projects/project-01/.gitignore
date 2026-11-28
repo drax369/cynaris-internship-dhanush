@@ -1,0 +1,47 @@
+# Python environments
+.venv/
+.venv-wsl/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset files
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model weights and checkpoints
+checkpoints/*
+models/*.pth
+models/*.pt
+models/*.onnx
+
+# Logs
+*.log
+
+# Local caches (e.g., TORCH_HOME pretrained weights)
+.cache/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+*credentials*.json
+secrets.json
+*secrets*.json
+*.secrets
+.secrets/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
