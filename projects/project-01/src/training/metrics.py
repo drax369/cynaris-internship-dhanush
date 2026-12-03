@@ -118,3 +118,48 @@ def format_metrics_report(metrics: dict[str, object], title: str = "Evaluation")
             f"(TN={metrics['tn']}, FP={metrics['fp']}, FN={metrics['fn']}, TP={metrics['tp']})",
         ]
     )
+
+
+def compute_per_class_metrics(
+    y_true: Sequence[int] | np.ndarray,
+    y_prob: Sequence[float] | np.ndarray,
+    dagm_classes: Sequence[str],
+    threshold: float = 0.5,
+) -> dict[str, dict[str, object]]:
+    """Compute binary metrics per ``dagm_class`` slice."""
+    labels = np.asarray(y_true, dtype=np.int64)
+    probs = np.asarray(y_prob, dtype=np.float64)
+    classes = np.asarray(list(dagm_classes), dtype=object)
+    if len(classes) != len(labels):
+        raise ValueError(
+            f"Length mismatch: dagm_classes ({len(classes)}) vs y_true ({len(labels)})"
+        )
+
+    unique_classes = sorted({str(c) for c in classes if str(c)})
+    per_class: dict[str, dict[str, object]] = {}
+    for cls_name in unique_classes:
+        mask = classes == cls_name
+        per_class[cls_name] = compute_binary_metrics(
+            labels[mask], probs[mask], threshold=threshold
+        )
+    return per_class
+
+
+def format_per_class_report(
+    per_class_metrics: dict[str, dict[str, object]],
+    title: str = "Per-Class Breakdown",
+) -> str:
+    """Render per-class metrics table without masking weak texture classes."""
+    if not per_class_metrics:
+        return ""
+    lines = [f"--- {title} ---"]
+    for cls_name in sorted(per_class_metrics):
+        m = per_class_metrics[cls_name]
+        n = int(m["support_neg"]) + int(m["support_pos"])
+        lines.append(
+            f"{cls_name:<7} | n={n:<4d} Acc={m['accuracy']:.4f} "
+            f"P={m['precision']:.4f} R={m['recall']:.4f} "
+            f"F1={m['f1']:.4f} F2={m['f2']:.4f} FNR={m['fnr']:.4f} "
+            f"CM={m['confusion_matrix']}"
+        )
+    return "\n".join(lines)

@@ -14,14 +14,19 @@ if TYPE_CHECKING:
         create_dataloader,
     )
     from src.data.prepare_dataset import (
+        ALLOWED_DAGM_CLASSES,
         extract_archive,
+        extract_class_archive,
         parse_labels_file,
         prepare_dataset,
+        prepare_multiclass_dataset,
         stratified_train_val_split,
+        validate_dagm_classes,
         validate_prepared_dataset,
     )
 
 __all__ = [
+    "ALLOWED_DAGM_CLASSES",
     "DAGMDefectDataset",
     "DefectTransform",
     "IMAGENET_MEAN",
@@ -29,9 +34,12 @@ __all__ = [
     "build_transforms",
     "create_dataloader",
     "extract_archive",
+    "extract_class_archive",
     "parse_labels_file",
     "prepare_dataset",
+    "prepare_multiclass_dataset",
     "stratified_train_val_split",
+    "validate_dagm_classes",
     "validate_prepared_dataset",
 ]
 
@@ -44,10 +52,14 @@ _DATASET_EXPORTS = {
     "create_dataloader",
 }
 _PREPARE_EXPORTS = {
+    "ALLOWED_DAGM_CLASSES",
     "extract_archive",
+    "extract_class_archive",
     "parse_labels_file",
     "prepare_dataset",
+    "prepare_multiclass_dataset",
     "stratified_train_val_split",
+    "validate_dagm_classes",
     "validate_prepared_dataset",
 }
 

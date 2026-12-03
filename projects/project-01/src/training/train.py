@@ -15,7 +15,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from src.data.dataset import DAGMDefectDataset, build_transforms
-from src.data.prepare_dataset import PROJECT_ROOT
+from src.data.prepare_dataset import ALLOWED_DAGM_CLASSES, PROJECT_ROOT
 from src.models.resnet50 import (
     DEFAULT_TORCH_HOME,
     build_resnet50_classifier,
@@ -27,7 +27,9 @@ from src.models.resnet50 import (
 )
 from src.training.metrics import (
     compute_binary_metrics,
+    compute_per_class_metrics,
     format_metrics_report,
+    format_per_class_report,
     tune_threshold_f2,
 )
 
@@ -79,6 +81,7 @@ def _validate_non_test_manifests(
     train_manifest: Path,
     val_manifest: Path,
 ) -> None:
+    allowed = {f"Class{c}" for c in ALLOWED_DAGM_CLASSES}
     for path, ds, name in (
         (train_manifest, train_dataset, "train"),
         (val_manifest, val_dataset, "val"),
@@ -88,6 +91,11 @@ def _validate_non_test_manifests(
         sources = {str(r["source_split"]) for r in ds.records}
         if "Test" in sources:
             raise ValueError(f"{name} manifest contains official Test samples: {sources}")
+        bad_classes = {c for c in ds.dagm_classes if c and c not in allowed}
+        if bad_classes:
+            raise ValueError(
+                f"{name} manifest contains disallowed DAGM classes {sorted(bad_classes)}."
+            )
 
 
 def train_one_epoch(
@@ -436,6 +444,14 @@ def run_training(config: TrainConfig) -> dict[str, object]:
     tuned_val_metrics = dict(tuning["best_metrics"])
     tuned_val_metrics["loss"] = best_val_loss_reloaded
 
+    val_dagm_classes = val_dataset.dagm_classes
+    per_class_default = compute_per_class_metrics(
+        best_val_labels, best_val_probs, val_dagm_classes, threshold=0.5
+    )
+    per_class_tuned = compute_per_class_metrics(
+        best_val_labels, best_val_probs, val_dagm_classes, threshold=best_threshold
+    )
+
     total_duration_sec = round(time.perf_counter() - run_start, 3)
     peak_gpu_memory_mb = (
         round(torch.cuda.max_memory_allocated(device) / (1024 ** 2), 2)
@@ -446,10 +462,14 @@ def run_training(config: TrainConfig) -> dict[str, object]:
     best_ckpt["best_threshold"] = best_threshold
     best_ckpt["val_metrics_default"] = default_val_metrics
     best_ckpt["val_metrics_tuned"] = tuned_val_metrics
+    best_ckpt["val_per_class_default"] = per_class_default
+    best_ckpt["val_per_class_tuned"] = per_class_tuned
     torch.save(best_ckpt, best_checkpoint_path)
 
     print(format_metrics_report(default_val_metrics, title="Best Checkpoint Val @ 0.50"))
     print(format_metrics_report(tuned_val_metrics, title="Best Checkpoint Val (F2-Tuned)"))
+    if per_class_tuned:
+        print(format_per_class_report(per_class_tuned, title="Val Per-Class (F2-Tuned)"))
     print(
         f"Training finished in {total_duration_sec:.2f}s | "
         f"best_epoch={best_epoch}, best_val_loss={best_val_loss:.4f}, "
@@ -463,6 +483,8 @@ def run_training(config: TrainConfig) -> dict[str, object]:
         "pos_weight": pos_weight_value,
         "train_class_counts": train_dataset.class_counts(),
         "val_class_counts": val_dataset.class_counts(),
+        "train_class_breakdown": train_dataset.class_breakdown(),
+        "val_class_breakdown": val_dataset.class_breakdown(),
         "best_epoch": best_epoch,
         "best_val_loss": best_val_loss,
         "stopped_early": stopped_early,
@@ -471,6 +493,8 @@ def run_training(config: TrainConfig) -> dict[str, object]:
         "peak_gpu_memory_mb": peak_gpu_memory_mb,
         "val_metrics_default": default_val_metrics,
         "val_metrics_tuned": tuned_val_metrics,
+        "val_per_class_default": per_class_default,
+        "val_per_class_tuned": per_class_tuned,
         "config": _serializable_config(config),
         "history": history,
     }
@@ -480,7 +504,17 @@ def run_training(config: TrainConfig) -> dict[str, object]:
 
 def parse_args() -> TrainConfig:
     parser = argparse.ArgumentParser(
-        description="Train ResNet50 binary classifier on DAGM 2007 Class 1 (train/val only)."
+        description="Train ResNet50 binary classifier on DAGM 2007 (train/val only)."
+    )
+    parser.add_argument(
+        "--train-manifest",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "processed" / "train.csv",
+    )
+    parser.add_argument(
+        "--val-manifest",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "processed" / "val.csv",
     )
     parser.add_argument("--image-size", type=int, default=224)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -503,6 +537,8 @@ def parse_args() -> TrainConfig:
     args = parser.parse_args()
 
     return TrainConfig(
+        train_manifest=args.train_manifest,
+        val_manifest=args.val_manifest,
         checkpoint_dir=args.checkpoint_dir,
         torch_home=args.torch_home,
         image_size=args.image_size,

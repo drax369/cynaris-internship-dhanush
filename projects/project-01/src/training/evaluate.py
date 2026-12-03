@@ -14,7 +14,12 @@ from torch.utils.data import DataLoader
 from src.data.dataset import DAGMDefectDataset, build_transforms
 from src.data.prepare_dataset import PROJECT_ROOT
 from src.models.resnet50 import build_resnet50_classifier
-from src.training.metrics import compute_binary_metrics, format_metrics_report
+from src.training.metrics import (
+    compute_binary_metrics,
+    compute_per_class_metrics,
+    format_metrics_report,
+    format_per_class_report,
+)
 from src.training.train import evaluate_loader
 
 SPLIT_MANIFESTS = {
@@ -61,6 +66,10 @@ def evaluate_checkpoint(
         project_root=project_root,
         transform=build_transforms(image_size=image_size, is_train=False),
     )
+    if split != "test" and any(str(r["source_split"]) == "Test" for r in dataset.records):
+        raise ValueError(
+            "Refusing to evaluate official Test records unless --split test is explicitly specified."
+        )
     loader = DataLoader(
         dataset,
         batch_size=batch_size,
@@ -91,8 +100,21 @@ def evaluate_checkpoint(
     metrics_default = compute_binary_metrics(labels, probs, threshold=0.5)
     metrics_default["loss"] = loss
 
+    per_class_default = compute_per_class_metrics(
+        labels, probs, dataset.dagm_classes, threshold=0.5
+    )
+    per_class_tuned = compute_per_class_metrics(
+        labels, probs, dataset.dagm_classes, threshold=used_threshold
+    )
+
     print(format_metrics_report(metrics_default, title=f"{split.upper()} @ 0.50"))
     print(format_metrics_report(metrics_tuned, title=f"{split.upper()} @ Tuned Threshold"))
+    if per_class_tuned:
+        print(
+            format_per_class_report(
+                per_class_tuned, title=f"{split.upper()} Per-Class @ Tuned Threshold"
+            )
+        )
     print(
         f"Evaluated {len(dataset)} samples on {device} in {inference_duration_sec:.3f}s "
         f"(checkpoint epoch={ckpt.get('epoch')}, threshold={used_threshold:.2f})."
@@ -109,6 +131,8 @@ def evaluate_checkpoint(
         "threshold_used": used_threshold,
         "metrics_default_0_50": metrics_default,
         "metrics_at_threshold": metrics_tuned,
+        "per_class_default_0_50": per_class_default,
+        "per_class_at_threshold": per_class_tuned,
     }
     if output_json is not None:
         output_json = Path(output_json)
@@ -132,6 +156,12 @@ def main() -> None:
         default="val",
         help="Evaluation split. Official test set requires explicit '--split test'.",
     )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help="Optional explicit manifest CSV path (e.g., data/processed/dagm_1_6/test.csv).",
+    )
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--num-workers", type=int, default=2)
@@ -142,6 +172,7 @@ def main() -> None:
     evaluate_checkpoint(
         checkpoint_path=args.checkpoint,
         split=args.split,
+        manifest_path=args.manifest,
         threshold=args.threshold,
         batch_size=args.batch_size,
         num_workers=args.num_workers,

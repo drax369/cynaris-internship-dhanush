@@ -168,9 +168,22 @@ class DAGMDefectDataset(Dataset):
     def labels(self) -> list[int]:
         return [int(r["label"]) for r in self.records]
 
+    @property
+    def dagm_classes(self) -> list[str]:
+        return [str(r.get("dagm_class", "")) for r in self.records]
+
     def class_counts(self) -> dict[int, int]:
         counts = Counter(self.labels)
         return {0: counts.get(0, 0), 1: counts.get(1, 0)}
+
+    def class_breakdown(self) -> dict[str, dict[int, int]]:
+        """Return per-``dagm_class`` counts of non-defective (0) and defective (1) rows."""
+        breakdown: dict[str, dict[int, int]] = {}
+        for record in self.records:
+            cls_name = str(record.get("dagm_class", "")) or "unknown"
+            bucket = breakdown.setdefault(cls_name, {0: 0, 1: 0})
+            bucket[int(record["label"])] += 1
+        return dict(sorted(breakdown.items()))
 
     def compute_pos_weight(self) -> float:
         """Return ``num_negative / num_positive`` for ``BCEWithLogitsLoss``."""
