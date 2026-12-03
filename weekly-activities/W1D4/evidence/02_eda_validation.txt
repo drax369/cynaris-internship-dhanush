@@ -1,0 +1,100 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-11-22 22:10:07 UTC
+Command      : python src/data_validation.py
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4
+Exit Code    : 0
+================================================================================
+
+================================================================================
+RUNNING W1D4 COMPREHENSIVE AUTOMATED TEST SUITE
+================================================================================
+
+--- Category 1: Raw Ingestion & Schema Validation ---
+[PASSED] Test 1.1: Raw CSV File Existence & Non-Empty
+       Details: File exists (57,018 bytes).
+[PASSED] Test 1.2: Exact Row Count Integrity
+       Details: Raw dataset contains exactly 891 records.
+[PASSED] Test 1.3: Exact Column Count Integrity
+       Details: Raw dataset contains exactly 15 columns.
+[PASSED] Test 1.4: Required Column Names Completeness
+       Details: All 15 expected Titanic columns are present.
+[PASSED] Test 1.5: Missing Value Profile Baseline
+       Details: Confirmed expected nulls: age=177, embarked=2, deck=688.
+[PASSED] Test 1.6: Duplicate Row Detection Baseline
+       Details: Detected exactly 107 duplicate feature profiles across 15 columns.
+
+--- Category 2: Data Cleaning & Feature Engineering Invariants ---
+[PASSED] Test 2.1: Embarked and Embark_Town Null Resolution
+       Details: Zero null values remaining in embarked or embark_town.
+[PASSED] Test 2.2: Age Imputation Null Resolution & Missing Indicator
+       Details: Zero null values in age; 'age_was_missing' flag tracked.
+[PASSED] Test 2.3: Age Imputation Correctness & Conditioning Rigor
+       Details: 177 missing imputed via (pclass, sex) medians; observed ages strictly unchanged; indicator verified.
+[PASSED] Test 2.4: Deck Handling Invariant
+       Details: Created 'has_deck' (203 True) and 'deck_imputed' (0 nulls).
+[PASSED] Test 2.5: Duplicate Row Retention Decision
+       Details: Preserved all 891 valid passenger rows with documented justification.
+[PASSED] Test 2.6: Family Size Calculation Integrity
+       Details: Verified family_size == sibsp + parch + 1 across all 891 rows.
+[PASSED] Test 2.7: Is_Alone Logic Integrity
+       Details: Verified is_alone == (family_size == 1) across all rows.
+[PASSED] Test 2.8: Categorical Feature Binning Rigor (Family & Age Cohorts)
+       Details: Independent binning verified: exact intervals, no nulls, no literal 'nan' values.
+[PASSED] Test 2.9: Fare Band Quartile Cut Rigor
+       Details: Verified 4 quartile fare bands ({'Low', 'Medium-Low', 'High', 'Medium-High'}) with documented quantile audit.
+
+--- Category 3: Exploratory Statistical & Observation Rigor ---
+[PASSED] Test 3.1: Overall Survival Rate Precision
+       Details: Verified 342 survivors out of 891 (38.38%).
+[PASSED] Test 3.2: Gender Survival Disparity Precision
+       Details: Verified female survival: 74.2%, male: 18.89%.
+[PASSED] Test 3.3: Class Survival Disparity Precision
+       Details: Verified class survival: C1=62.96%, C2=47.28%, C3=24.24%.
+[PASSED] Test 3.4: Demographic Cohort Survival Precision
+       Details: Verified who cohorts: woman=75.65%, child=59.04%, man=16.39%.
+[PASSED] Test 3.5: Fare Skewness and Zero-Fare Precision
+       Details: Verified fare skewness (4.7873) and exactly 15 zero-fare records.
+[PASSED] Test 3.6: Linear Correlation Boundedness & Ranking
+       Details: Verified correlations: adult_male=-0.5571, pclass=-0.3385, fare=0.2573.
+[PASSED] Test 3.7: Five Empirical Observations Completeness & Tripartite Structure
+       Details: All 5 observations contain substantial finding, significance, and limitations_and_interpretations.
+[PASSED] Test 3.8: Avoidance of Inaccurate Terminology
+       Details: Confirmed 'telemetry' is absent; correctly identified as passenger dataset.
+[PASSED] Test 3.9: Top-10 Categorical Frequency Summary Completeness & Independent Verification
+       Details: Evaluated 10 categorical features; independent value_counts and percentages verified.
+[PASSED] Test 3.10: EDA Narrative Word Count & Column Expansion Compliance
+       Details: Narrative is 211 words (target 190-220); explicitly references 15 raw to 23 cleaned columns.
+
+--- Category 4: Export Artifacts & Visualization Verification ---
+[PASSED] Test 4.1: Cleaned CSV File Existence & Non-Empty
+       Details: CSV exists (112,317 bytes).
+[PASSED] Test 4.2: Cleaned CSV Schema & Round-Trip Value Integrity
+       Details: 891x23 schema verified and all columns match in round-trip reload.
+[PASSED] Test 4.3: Cleaning Summary JSON Validity & Audit Fields
+       Details: Cleaning summary JSON valid with imputation decisions, fare_band_audit, and 891 rows.
+[PASSED] Test 4.4: EDA Summary JSON Validity & Top-10 Schema
+       Details: EDA summary JSON contains valid observations and top-10 categories.
+[PASSED] Test 4.5: Continuous Numeric Distribution Plots Image Verification (Pillow)
+       Details: Verified continuous distribution plots via Pillow: ['dist_age.png', 'dist_fare.png']
+[PASSED] Test 4.6: Discrete Numeric Distribution Plots Image Verification (Pillow)
+       Details: Verified discrete numeric distribution plots via Pillow: ['dist_sibsp.png', 'dist_parch.png', 'dist_family_size.png']
+[PASSED] Test 4.7: Correlation Heatmap Image Verification (Pillow)
+       Details: correlation_heatmap.png (2700x2100, 458,501 bytes, pixel variance confirmed)
+[PASSED] Test 4.8: Top-10 Primary Categorical Count Plots Image Verification (Pillow)
+       Details: All 4 primary count plots verified via Pillow.
+[PASSED] Test 4.9: Additional Top-10 Categorical Count Plots Image Verification (Pillow)
+       Details: All 4 additional count plots verified via Pillow.
+[PASSED] Test 4.10: Overall Survival Count Plot Image Verification (Pillow)
+       Details: count_survived.png (1800x1350, 78,145 bytes, pixel variance confirmed)
+
+================================================================================
+VALIDATION SUMMARY
+================================================================================
+Total Tests Executed : 35
+Tests Passed         : 35
+Tests Failed         : 0
+
+>>> ALL 35 VALIDATION CHECKS PASSED SUCCESSFULLY! <<<

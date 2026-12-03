@@ -1,0 +1,84 @@
+================================================================================
+VS CODE INTEGRATED TERMINAL EXECUTION RECORD — W1D4
+================================================================================
+Activity            : Week 1 Day 4 (W1D4)
+Topic               : Exploratory Data Analysis (EDA) — Titanic Passenger Dataset
+Timestamp (UTC)     : 2026-11-23 19:34:53 UTC
+Timestamp (Local)   : 2026-11-24 01:04:53 IST
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4
+Python Environment  : .venv (Python 3.11.9)
+Python Executable   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Documented Reference: weekly-activities/W1D4/README.md
+
+--------------------------------------------------------------------------------
+COMMAND 1: PIPELINE MAIN EXECUTION
+--------------------------------------------------------------------------------
+Command             : python src/main.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4
+Exit Status         : 0 (SUCCESS)
+
+Execution Output Summary:
+- Dataset Source        : seaborn-data/master/titanic.csv (891 rows × 15 columns)
+- Raw Nulls             : age: 177 (19.87%), embarked: 2 (0.22%), deck: 688 (77.22%)
+- Duplicate Profiles    : 107 records retained (family/group shared ticket profiles)
+- Data Cleaning         : 
+  * Embarked: Mode ('S') imputation for 2 missing rows.
+  * Age: Median imputation grouped by (pclass, sex) for 177 missing rows; age_was_missing flag tracked.
+  * Deck: Original 688 nulls retained; has_deck flag and deck_imputed ('Unknown') created.
+  * Feature Engineering: 8 features added (family_size, is_alone, family_category, age_group, fare_band, age_was_missing, has_deck, deck_imputed) expanding schema to 891 × 23.
+- Key EDA Findings:
+  * Overall Survival: 38.38% (342 survivors / 891 records)
+  * Female Survival: 74.20% (233 / 314) vs Male Survival: 18.89% (109 / 577)
+  * Class 1 Survival: 62.96% vs Class 2: 47.28% vs Class 3: 24.24%
+  * Family Units (2–4): 55%–72% survival vs Solo (30.35%) and Large Families (>=5, <21%)
+  * Fare Skewness: 4.7873 with exactly 15 records at $0.00
+  * Observations: 5 tripartite empirical observations (Finding, Significance, Limitations)
+  * Narrative: 211 words compliant with word count and non-causal constraints
+- Generated Plots: 15 publication-quality figures saved to evidence/plots/
+- Exported Data Artifacts:
+  * data/processed/titanic_cleaned.csv (112,317 bytes)
+  * data/processed/cleaning_summary.json (4,158 bytes)
+  * data/processed/eda_summary.json (10,958 bytes)
+
+--------------------------------------------------------------------------------
+COMMAND 2: COMPREHENSIVE AUTOMATED TEST SUITE
+--------------------------------------------------------------------------------
+Command             : python src/data_validation.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4
+Exit Status         : 0 (SUCCESS)
+
+Validation Summary:
+- Category 1 (Raw Ingestion & Schema Validation)          : 6 passed / 6 executed
+- Category 2 (Data Cleaning & Feature Engineering)        : 9 passed / 9 executed
+- Category 3 (Exploratory Statistical & Observation Rigor): 10 passed / 10 executed
+- Category 4 (Export Artifacts & Visualization Pillow)    : 10 passed / 10 executed
+Total Tests Executed : 35
+Total Tests Passed   : 35
+Total Tests Failed   : 0
+Final Verdict        : ALL 35 VALIDATION CHECKS PASSED SUCCESSFULLY!
+
+--------------------------------------------------------------------------------
+GENERATED ARTIFACTS VERIFICATION
+--------------------------------------------------------------------------------
+1. Cleaned CSV Dataset:
+   - Path   : weekly-activities/W1D4/data/processed/titanic_cleaned.csv
+   - Status : Present & Verified (112,317 bytes, 891 rows × 23 columns)
+
+2. JSON Summaries:
+   - Path   : weekly-activities/W1D4/data/processed/cleaning_summary.json (4,158 bytes)
+   - Path   : weekly-activities/W1D4/data/processed/eda_summary.json (10,958 bytes)
+
+3. Visual Artifacts (evidence/plots/ — 15 files verified via Pillow):
+   - Continuous Numeric (2) : dist_age.png, dist_fare.png
+   - Discrete Numeric (3)   : dist_sibsp.png, dist_parch.png, dist_family_size.png
+   - Correlation Heatmap (1): correlation_heatmap.png (2700 × 2100 px, 458,501 bytes)
+   - Categorical Count (9)  : count_pclass.png, count_sex.png, count_who.png,
+                              count_embarked.png, count_deck.png, count_family_category.png,
+                              count_age_group.png, count_fare_band.png, count_survived.png
+
+4. Offline CIA Review Reference:
+   - Path   : weekly-activities/W1D4/evidence/03_CIA_review_reference.html
+   - Path   : weekly-activities/W1D4/evidence/03_CIA_review_reference.png
+   - Status : Present & Verified (1852 × 2800 px, 468,946 bytes)
+
+================================================================================

@@ -1,0 +1,117 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-11-22 22:10:02 UTC
+Command      : python src/main.py
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4
+Exit Code    : 0
+================================================================================
+
+================================================================================
+W1D4 — EXPLORATORY DATA ANALYSIS (EDA) PIPELINE: TITANIC PASSENGER DATASET
+================================================================================
+
+[STEP 1] Ingesting Raw Titanic Passenger Dataset...
+  - Dataset Source        : https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv
+  - Raw Dimensions        : 891 rows x 15 columns
+  - Columns (15): survived, pclass, sex, age, sibsp, parch, fare, embarked...
+  - Duplicate Rows        : 107
+  - Missing Values Profile:
+      * age            : 177 missing (19.87%)
+      * embarked       :   2 missing ( 0.22%)
+      * deck           : 688 missing (77.22%)
+      * embark_town    :   2 missing ( 0.22%)
+
+[STEP 2] Cleaning Dataset & Engineering Features...
+  - Initial Records       : 891
+  - Retained Records      : 891 (100.0% retention)
+  - Final Columns         : 23 (engineered 8 new features)
+  - Embarked Imputation   : Mode imputation ('S') for 2 missing values.
+  - Age Imputation        : Median imputation grouped by (pclass, sex) for 177 missing values.
+  - Deck Handling         : Retained original deck with 688 nulls; created 'has_deck' flag and 'deck_imputed' ('Unknown').
+  - Duplicate Handling    : Retained all 107 duplicate feature profiles. Because unique identifiers (such as...
+  - Exported Cleaned CSV  : data/processed/titanic_cleaned.csv
+  - Exported Clean Summary: data/processed/cleaning_summary.json
+
+[STEP 3] Performing Comprehensive Exploratory Statistical Analysis...
+  - Descriptive Statistics (Numerical Summary):
+          age    fare  family_size
+count  891.00  891.00       891.00
+mean    29.11   32.20         1.90
+std     13.30   49.69         1.61
+min      0.42    0.00         1.00
+25%     21.50    7.91         1.00
+50%     26.00   14.45         1.00
+75%     36.00   31.00         2.00
+max     80.00  512.33        11.00
+
+  - Linear Correlations with Survival:
+      * survived       : r = +1.0000
+      * has_deck       : r = +0.3196
+      * fare           : r = +0.2573
+      * parch          : r = +0.0816
+      * family_size    : r = +0.0166
+      * sibsp          : r = -0.0353
+
+  - Top-10 Categorical Evaluation Columns:
+      * pclass, sex, who, embark_town, alone, family_category, age_group, fare_band, deck_imputed, survived
+
+  - Survival Rate by Gender:
+      * female    : 74.2% (233/314)
+      * male      : 18.89% (109/577)
+
+  - Survival Rate by Class:
+      * Class 1: 62.96% (136/216)
+      * Class 2: 47.28% (87/184)
+      * Class 3: 24.24% (119/491)
+
+  - Exported EDA Summary  : data/processed/eda_summary.json
+
+[STEP 4] Generating Publication-Quality EDA Visualizations...
+  - Plots Directory       : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D4\evidence\plots
+  - Total Plots Created   : 15
+  - Continuous Numeric    : dist_age.png, dist_fare.png
+  - Discrete Numeric      : dist_sibsp.png, dist_parch.png, dist_family_size.png
+  - Correlation Heatmap   : correlation_heatmap.png
+  - Top-10 Categorical    : count_pclass.png, count_sex.png, count_who.png, count_embarked.png, count_deck.png, count_family_category.png, count_age_group.png, count_fare_band.png, count_survived.png
+
+================================================================================
+FIVE KEY EMPIRICAL OBSERVATIONS
+================================================================================
+
+[Observation 1] Gender-Based Survival Rate Disparity
+  Finding                     : Female passengers exhibited a 74.20% survival rate (233 survivors out of 314 records) compared to 18.89% for male passengers (109 survivors out of 577 records). Among demographic cohorts categorized by 'who', adult men had the lowest observed survival rate at 16.39% (88/537), while women had 75.65% (205/271) and children had 59.04% (49/83). Adult male status exhibits the strongest negative linear correlation with survival in the dataset (r = -0.5571).
+  Significance                : The substantial difference of 55.31 percentage points between female and male survival rates indicates that gender is the strongest bivariate statistical predictor of survival outcome within this sample.
+  Limitations & Interpretation: While this empirical difference is commonly interpreted through external historical accounts of the 'women and children first' evacuation protocol, the dataset itself documents only demographic outcomes rather than crew instructions, lifeboat boarding logs, or individual evacuation decisions. Consequently, gender should be viewed as an observed statistical correlate rather than an isolated causal mechanism.
+
+[Observation 2] Passenger Class and Ticket Fare Survival Gradients
+  Finding                     : Survival rates differed substantially across passenger classes: first-class passengers experienced a 62.96% survival rate (136/216), second-class passengers achieved 47.28% (87/184), and third-class passengers had 24.24% (119/491). Ticket class (pclass) negatively correlates with survival (r = -0.3385), whereas ticket fare displays a positive correlation (r = +0.2573).
+  Significance                : A monotonic relationship is observed between higher socioeconomic class indicators and higher sample survival proportions across all three passenger tiers.
+  Limitations & Interpretation: Although historical narratives frequently attribute this gradient to physical cabin proximity to the boat deck, warning delays, or gate barriers, the dataset records neither physical ship architecture, gate locations, nor evacuation timelines. Ticket class and fare serve as sample demographic proxies, and external architectural or logistical claims cannot be validated from these data alone.
+
+[Observation 3] Extreme Fare Distribution Skewness and Zero-Fare Records
+  Finding                     : Ticket fare displays extreme positive skewness (skewness = 4.7873; mean = $32.20 vs median = $14.45; IQR = $7.91 to $31.00; maximum = $512.33). Exactly 15 passenger records have a recorded fare of $0.00 across classes 1, 2, and 3 (5 in First, 6 in Second, 4 in Third; all male; 1 survivor out of 15, yielding a 6.67% survival rate).
+  Significance                : The severe right-skewness demonstrates that standard parametric metrics like the sample mean are distorted by a small number of high-value tickets, making median values and quartile-based groupings far more reliable for descriptive modeling.
+  Limitations & Interpretation: The dataset contains no accompanying documentation explaining why 15 passenger records show a fare of zero. Without external archival manifests or ticketing records, it is impossible to determine whether these represent complimentary passes, non-paying personnel, or data-recording omissions.
+
+[Observation 4] Non-Linear Relationship Between Family Size and Survival
+  Finding                     : Passengers recorded as traveling alone (alone = True) exhibited a 30.35% survival rate (163/537) compared to 50.57% (179/354) for those with family members aboard. When examined across engineered family size (family_size = sibsp + parch + 1), survival was 55.28% for size 2, 57.84% for size 3, and 72.41% for size 4, but dropped sharply to 20.00% for size 5, 13.64% for size 6, and 0.00% for sizes 7, 8, and 11.
+  Significance                : The relationship between family size and survival outcome is non-linear and inverted U-shaped, with intermediate family counts (2 to 4 members) showing higher survival proportions than either solo passengers or large family units.
+  Limitations & Interpretation: The data describe household counts but do not record group cohesion, physical assistance, or muster dynamics during the disaster. While it is plausible that small groups aided one another and large groups faced muster challenges, such behavioral interpretations remain hypotheses that require external evidence.
+
+[Observation 5] Cabin Deck Missingness and Observed Survival Disparities
+  Finding                     : The deck feature is missing in 688 of 891 records (77.22% missingness). Records with a documented cabin deck exhibited a 66.99% survival rate (136/203) compared to 29.94% (206/688) for records with unrecorded deck information. Furthermore, 175 of the 203 known deck entries (86.21%) were located in First Class.
+  Significance                : Having a recorded cabin deck is strongly associated with higher passenger class and higher survival outcome within the dataset.
+  Limitations & Interpretation: The dataset provides no metadata regarding how cabin records were assembled, preserved, or lost. While the data show an empirical difference in survival between recorded and unrecorded deck entries, the missingness mechanism cannot be definitively classified as MNAR or attributed to specific historical preservation practices without external archival confirmation.
+
+================================================================================
+EDA NARRATIVE (Word Count: 211 words)
+================================================================================
+The raw Titanic passenger dataset records 891 individuals across 15 demographic, ticket, and survival features, expanding to 23 columns upon feature engineering. Exploratory data analysis reveals an overall survival rate of 38.38% (342 survivors), characterized by pronounced socioeconomic and demographic disparities. Female passengers exhibited an observed survival rate of 74.20% compared to 18.89% for male passengers, while first-class passengers experienced 62.96% survival versus 24.24% for third-class passengers. Small family units of 2 to 4 members demonstrated survival rates exceeding 55%, contrasting sharply with solo travelers (30.35%) and large families with 5 or more members (below 21%).
+
+Data quality assessment identifies significant recording challenges: cabin deck is missing in 77.22% of records (688 rows), exhibiting survival differences between documented (66.99%) and undocumented (29.94%) cabins, while age is missing across 19.87% of observations (177 rows). Ticket fare exhibits severe positive skewness (4.79, reaching $512.33) and contains 15 zero-fare records across all three passenger tiers. Furthermore, 107 records share identical feature profiles; lacking individual passenger names or ticket serials, these cannot be conclusively verified as distinct travelers or clerical duplicates, prompting full retention. Data cleaning incorporates (pclass, sex) conditional median age imputation and modal port filling. Analytical limitations include unrecorded evacuation procedures, lifeboat assignments, and inability to establish causal mechanisms from observational passenger records.
+
+================================================================================
+>>> W1D4 EDA PIPELINE COMPLETED SUCCESSFULLY! <<<
+================================================================================

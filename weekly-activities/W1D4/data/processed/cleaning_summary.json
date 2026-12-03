@@ -1,0 +1,93 @@
+{
+  "initial_record_count": 891,
+  "final_record_count": 891,
+  "initial_column_count": 15,
+  "final_column_count": 23,
+  "initial_missing_counts": {
+    "survived": 0,
+    "pclass": 0,
+    "sex": 0,
+    "age": 177,
+    "sibsp": 0,
+    "parch": 0,
+    "fare": 0,
+    "embarked": 2,
+    "class": 0,
+    "who": 0,
+    "adult_male": 0,
+    "deck": 688,
+    "embark_town": 2,
+    "alive": 0,
+    "alone": 0
+  },
+  "final_missing_counts": {
+    "survived": 0,
+    "pclass": 0,
+    "sex": 0,
+    "age": 0,
+    "sibsp": 0,
+    "parch": 0,
+    "fare": 0,
+    "embarked": 0,
+    "class": 0,
+    "who": 0,
+    "adult_male": 0,
+    "deck": 688,
+    "embark_town": 0,
+    "alive": 0,
+    "alone": 0,
+    "age_was_missing": 0,
+    "has_deck": 0,
+    "deck_imputed": 0,
+    "family_size": 0,
+    "is_alone": 0,
+    "family_category": 0,
+    "age_group": 0,
+    "fare_band": 0
+  },
+  "duplicate_rows_detected": 107,
+  "duplicate_handling_decision": "Retained all 107 duplicate feature profiles. Because unique identifiers (such as Name, PassengerId, or Ticket number) are omitted from this dataset, it cannot be established with certainty whether these rows represent distinct passengers sharing identical attributes or duplicate records. Rather than introducing arbitrary data exclusion, all 891 records are preserved and the limitation is documented.",
+  "imputation_decisions": {
+    "embarked": "Mode imputation ('S') for 2 missing values.",
+    "embark_town": "Mode imputation ('Southampton') for 2 missing values.",
+    "age": "Median imputation grouped by (pclass, sex) for 177 missing values.",
+    "age_medians_used": {
+      "pclass_1_sex_female": 35.0,
+      "pclass_1_sex_male": 40.0,
+      "pclass_2_sex_female": 28.0,
+      "pclass_2_sex_male": 30.0,
+      "pclass_3_sex_female": 21.5,
+      "pclass_3_sex_male": 25.0
+    },
+    "deck": "Retained original deck with 688 nulls; created 'has_deck' flag and 'deck_imputed' ('Unknown')."
+  },
+  "fare_band_audit": {
+    "requested_quantiles": 4,
+    "actual_categories": 4,
+    "quantile_cut_points": [
+      0.0,
+      7.9104,
+      14.4542,
+      31.0,
+      512.3292
+    ],
+    "duplicates_dropped": false,
+    "labels_assigned": [
+      "Low",
+      "Medium-Low",
+      "Medium-High",
+      "High"
+    ]
+  },
+  "engineered_features": [
+    "age_was_missing (bool): indicator for whether age was imputed",
+    "has_deck (bool): indicator for whether passenger had known cabin deck",
+    "deck_imputed (str): deck filled with 'Unknown' for categorical modeling",
+    "family_size (int): sibsp + parch + 1",
+    "is_alone (bool): family_size == 1",
+    "family_category (str): 'Solo', 'Small (2-4)', 'Large (5+)'",
+    "age_group (str): 'Child (0-12]', 'Teen (12-18]', 'Young Adult (18-35]', 'Middle Aged (35-60]', 'Senior (60-100]'",
+    "fare_band (str): Quartile fare category ('Low', 'Medium-Low', 'Medium-High', 'High')"
+  ],
+  "exported_csv_path": "data/processed/titanic_cleaned.csv"
+}

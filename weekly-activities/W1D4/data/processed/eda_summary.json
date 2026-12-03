@@ -1,0 +1,1300 @@
+{
+  "dataset_shape": [
+    891,
+    23
+  ],
+  "dtypes": {
+    "survived": "int64",
+    "pclass": "int64",
+    "sex": "str",
+    "age": "float64",
+    "sibsp": "int64",
+    "parch": "int64",
+    "fare": "float64",
+    "embarked": "str",
+    "class": "str",
+    "who": "str",
+    "adult_male": "bool",
+    "deck": "str",
+    "embark_town": "str",
+    "alive": "str",
+    "alone": "bool",
+    "age_was_missing": "bool",
+    "has_deck": "bool",
+    "deck_imputed": "str",
+    "family_size": "int64",
+    "is_alone": "bool",
+    "family_category": "str",
+    "age_group": "str",
+    "fare_band": "str"
+  },
+  "missing_counts": {
+    "survived": 0,
+    "pclass": 0,
+    "sex": 0,
+    "age": 0,
+    "sibsp": 0,
+    "parch": 0,
+    "fare": 0,
+    "embarked": 0,
+    "class": 0,
+    "who": 0,
+    "adult_male": 0,
+    "deck": 688,
+    "embark_town": 0,
+    "alive": 0,
+    "alone": 0,
+    "age_was_missing": 0,
+    "has_deck": 0,
+    "deck_imputed": 0,
+    "family_size": 0,
+    "is_alone": 0,
+    "family_category": 0,
+    "age_group": 0,
+    "fare_band": 0
+  },
+  "missing_percentages": {
+    "survived": 0.0,
+    "pclass": 0.0,
+    "sex": 0.0,
+    "age": 0.0,
+    "sibsp": 0.0,
+    "parch": 0.0,
+    "fare": 0.0,
+    "embarked": 0.0,
+    "class": 0.0,
+    "who": 0.0,
+    "adult_male": 0.0,
+    "deck": 77.22,
+    "embark_town": 0.0,
+    "alive": 0.0,
+    "alone": 0.0,
+    "age_was_missing": 0.0,
+    "has_deck": 0.0,
+    "deck_imputed": 0.0,
+    "family_size": 0.0,
+    "is_alone": 0.0,
+    "family_category": 0.0,
+    "age_group": 0.0,
+    "fare_band": 0.0
+  },
+  "duplicate_rows": 107,
+  "continuous_numeric_columns": [
+    "age",
+    "fare"
+  ],
+  "discrete_numeric_columns": [
+    "sibsp",
+    "parch",
+    "family_size"
+  ],
+  "numeric_columns": [
+    "age",
+    "fare",
+    "sibsp",
+    "parch",
+    "family_size"
+  ],
+  "categorical_columns": [
+    "survived",
+    "pclass",
+    "sex",
+    "embarked",
+    "class",
+    "who",
+    "adult_male",
+    "deck",
+    "embark_town",
+    "alive",
+    "alone",
+    "age_was_missing",
+    "has_deck",
+    "deck_imputed",
+    "is_alone",
+    "family_category",
+    "age_group",
+    "fare_band"
+  ],
+  "describe_numeric": {
+    "survived": {
+      "count": 891.0,
+      "mean": 0.3838,
+      "std": 0.4866,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "pclass": {
+      "count": 891.0,
+      "mean": 2.3086,
+      "std": 0.8361,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 3.0,
+      "75%": 3.0,
+      "max": 3.0
+    },
+    "age": {
+      "count": 891.0,
+      "mean": 29.1124,
+      "std": 13.3044,
+      "min": 0.42,
+      "25%": 21.5,
+      "50%": 26.0,
+      "75%": 36.0,
+      "max": 80.0
+    },
+    "sibsp": {
+      "count": 891.0,
+      "mean": 0.523,
+      "std": 1.1027,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 8.0
+    },
+    "parch": {
+      "count": 891.0,
+      "mean": 0.3816,
+      "std": 0.8061,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 6.0
+    },
+    "fare": {
+      "count": 891.0,
+      "mean": 32.2042,
+      "std": 49.6934,
+      "min": 0.0,
+      "25%": 7.9104,
+      "50%": 14.4542,
+      "75%": 31.0,
+      "max": 512.3292
+    },
+    "family_size": {
+      "count": 891.0,
+      "mean": 1.9046,
+      "std": 1.6135,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 11.0
+    }
+  },
+  "survived_correlations": {
+    "survived": 1.0,
+    "has_deck": 0.3196,
+    "fare": 0.2573,
+    "parch": 0.0816,
+    "family_size": 0.0166,
+    "sibsp": -0.0353,
+    "age": -0.0596,
+    "age_was_missing": -0.0922,
+    "is_alone": -0.2034,
+    "alone": -0.2034,
+    "pclass": -0.3385,
+    "adult_male": -0.5571
+  },
+  "correlation_matrix": {
+    "survived": {
+      "survived": 1.0,
+      "pclass": -0.3385,
+      "age": -0.0596,
+      "sibsp": -0.0353,
+      "parch": 0.0816,
+      "fare": 0.2573,
+      "adult_male": -0.5571,
+      "alone": -0.2034,
+      "age_was_missing": -0.0922,
+      "has_deck": 0.3196,
+      "family_size": 0.0166,
+      "is_alone": -0.2034
+    },
+    "pclass": {
+      "survived": -0.3385,
+      "pclass": 1.0,
+      "age": -0.4136,
+      "sibsp": 0.0831,
+      "parch": 0.0184,
+      "fare": -0.5495,
+      "adult_male": 0.094,
+      "alone": 0.1352,
+      "age_was_missing": 0.1729,
+      "has_deck": -0.7226,
+      "family_size": 0.066,
+      "is_alone": 0.1352
+    },
+    "age": {
+      "survived": -0.0596,
+      "pclass": -0.4136,
+      "age": 1.0,
+      "sibsp": -0.2499,
+      "parch": -0.1755,
+      "fare": 0.1227,
+      "adult_male": 0.2634,
+      "alone": 0.1755,
+      "age_was_missing": -0.0886,
+      "has_deck": 0.2743,
+      "family_size": -0.2585,
+      "is_alone": 0.1755
+    },
+    "sibsp": {
+      "survived": -0.0353,
+      "pclass": 0.0831,
+      "age": -0.2499,
+      "sibsp": 1.0,
+      "parch": 0.4148,
+      "fare": 0.1597,
+      "adult_male": -0.2536,
+      "alone": -0.5845,
+      "age_was_missing": 0.019,
+      "has_deck": -0.0393,
+      "family_size": 0.8907,
+      "is_alone": -0.5845
+    },
+    "parch": {
+      "survived": 0.0816,
+      "pclass": 0.0184,
+      "age": -0.1755,
+      "sibsp": 0.4148,
+      "parch": 1.0,
+      "fare": 0.2162,
+      "adult_male": -0.3499,
+      "alone": -0.5834,
+      "age_was_missing": -0.1241,
+      "has_deck": 0.0383,
+      "family_size": 0.7831,
+      "is_alone": -0.5834
+    },
+    "fare": {
+      "survived": 0.2573,
+      "pclass": -0.5495,
+      "age": 0.1227,
+      "sibsp": 0.1597,
+      "parch": 0.2162,
+      "fare": 1.0,
+      "adult_male": -0.182,
+      "alone": -0.2718,
+      "age_was_missing": -0.1007,
+      "has_deck": 0.4827,
+      "family_size": 0.2171,
+      "is_alone": -0.2718
+    },
+    "adult_male": {
+      "survived": -0.5571,
+      "pclass": 0.094,
+      "age": 0.2634,
+      "sibsp": -0.2536,
+      "parch": -0.3499,
+      "fare": -0.182,
+      "adult_male": 1.0,
+      "alone": 0.4047,
+      "age_was_missing": 0.0996,
+      "has_deck": -0.1277,
+      "family_size": -0.3481,
+      "is_alone": 0.4047
+    },
+    "alone": {
+      "survived": -0.2034,
+      "pclass": 0.1352,
+      "age": 0.1755,
+      "sibsp": -0.5845,
+      "parch": -0.5834,
+      "fare": -0.2718,
+      "adult_male": 0.4047,
+      "alone": 1.0,
+      "age_was_missing": 0.1513,
+      "has_deck": -0.1605,
+      "family_size": -0.6909,
+      "is_alone": 1.0
+    },
+    "age_was_missing": {
+      "survived": -0.0922,
+      "pclass": 0.1729,
+      "age": -0.0886,
+      "sibsp": 0.019,
+      "parch": -0.1241,
+      "fare": -0.1007,
+      "adult_male": 0.0996,
+      "alone": 0.1513,
+      "age_was_missing": 1.0,
+      "has_deck": -0.143,
+      "family_size": -0.049,
+      "is_alone": 0.1513
+    },
+    "has_deck": {
+      "survived": 0.3196,
+      "pclass": -0.7226,
+      "age": 0.2743,
+      "sibsp": -0.0393,
+      "parch": 0.0383,
+      "fare": 0.4827,
+      "adult_male": -0.1277,
+      "alone": -0.1605,
+      "age_was_missing": -0.143,
+      "has_deck": 1.0,
+      "family_size": -0.0077,
+      "is_alone": -0.1605
+    },
+    "family_size": {
+      "survived": 0.0166,
+      "pclass": 0.066,
+      "age": -0.2585,
+      "sibsp": 0.8907,
+      "parch": 0.7831,
+      "fare": 0.2171,
+      "adult_male": -0.3481,
+      "alone": -0.6909,
+      "age_was_missing": -0.049,
+      "has_deck": -0.0077,
+      "family_size": 1.0,
+      "is_alone": -0.6909
+    },
+    "is_alone": {
+      "survived": -0.2034,
+      "pclass": 0.1352,
+      "age": 0.1755,
+      "sibsp": -0.5845,
+      "parch": -0.5834,
+      "fare": -0.2718,
+      "adult_male": 0.4047,
+      "alone": 1.0,
+      "age_was_missing": 0.1513,
+      "has_deck": -0.1605,
+      "family_size": -0.6909,
+      "is_alone": 1.0
+    }
+  },
+  "categorical_breakdowns": {
+    "pclass": {
+      "top_categories": [
+        "3",
+        "1",
+        "2"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "3": 491,
+        "1": 216,
+        "2": 184
+      },
+      "percentages": {
+        "3": 55.11,
+        "1": 24.24,
+        "2": 20.65
+      },
+      "survival_breakdown": {
+        "1": {
+          "total_count": 216,
+          "survivors": 136,
+          "survival_rate": 0.6296,
+          "survival_rate_pct": 62.96
+        },
+        "2": {
+          "total_count": 184,
+          "survivors": 87,
+          "survival_rate": 0.4728,
+          "survival_rate_pct": 47.28
+        },
+        "3": {
+          "total_count": 491,
+          "survivors": 119,
+          "survival_rate": 0.2424,
+          "survival_rate_pct": 24.24
+        }
+      }
+    },
+    "sex": {
+      "top_categories": [
+        "male",
+        "female"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "male": 577,
+        "female": 314
+      },
+      "percentages": {
+        "male": 64.76,
+        "female": 35.24
+      },
+      "survival_breakdown": {
+        "female": {
+          "total_count": 314,
+          "survivors": 233,
+          "survival_rate": 0.742,
+          "survival_rate_pct": 74.2
+        },
+        "male": {
+          "total_count": 577,
+          "survivors": 109,
+          "survival_rate": 0.1889,
+          "survival_rate_pct": 18.89
+        }
+      }
+    },
+    "who": {
+      "top_categories": [
+        "man",
+        "woman",
+        "child"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "man": 537,
+        "woman": 271,
+        "child": 83
+      },
+      "percentages": {
+        "man": 60.27,
+        "woman": 30.42,
+        "child": 9.32
+      },
+      "survival_breakdown": {
+        "child": {
+          "total_count": 83,
+          "survivors": 49,
+          "survival_rate": 0.5904,
+          "survival_rate_pct": 59.04
+        },
+        "man": {
+          "total_count": 537,
+          "survivors": 88,
+          "survival_rate": 0.1639,
+          "survival_rate_pct": 16.39
+        },
+        "woman": {
+          "total_count": 271,
+          "survivors": 205,
+          "survival_rate": 0.7565,
+          "survival_rate_pct": 75.65
+        }
+      }
+    },
+    "embark_town": {
+      "top_categories": [
+        "Southampton",
+        "Cherbourg",
+        "Queenstown"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "Southampton": 646,
+        "Cherbourg": 168,
+        "Queenstown": 77
+      },
+      "percentages": {
+        "Southampton": 72.5,
+        "Cherbourg": 18.86,
+        "Queenstown": 8.64
+      },
+      "survival_breakdown": {
+        "Cherbourg": {
+          "total_count": 168,
+          "survivors": 93,
+          "survival_rate": 0.5536,
+          "survival_rate_pct": 55.36
+        },
+        "Queenstown": {
+          "total_count": 77,
+          "survivors": 30,
+          "survival_rate": 0.3896,
+          "survival_rate_pct": 38.96
+        },
+        "Southampton": {
+          "total_count": 646,
+          "survivors": 219,
+          "survival_rate": 0.339,
+          "survival_rate_pct": 33.9
+        }
+      }
+    },
+    "alone": {
+      "top_categories": [
+        "True",
+        "False"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "True": 537,
+        "False": 354
+      },
+      "percentages": {
+        "True": 60.27,
+        "False": 39.73
+      },
+      "survival_breakdown": {
+        "False": {
+          "total_count": 354,
+          "survivors": 179,
+          "survival_rate": 0.5056,
+          "survival_rate_pct": 50.56
+        },
+        "True": {
+          "total_count": 537,
+          "survivors": 163,
+          "survival_rate": 0.3035,
+          "survival_rate_pct": 30.35
+        }
+      }
+    },
+    "family_category": {
+      "top_categories": [
+        "Solo",
+        "Small (2-4)",
+        "Large (5+)"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "Solo": 537,
+        "Small (2-4)": 292,
+        "Large (5+)": 62
+      },
+      "percentages": {
+        "Solo": 60.27,
+        "Small (2-4)": 32.77,
+        "Large (5+)": 6.96
+      },
+      "survival_breakdown": {
+        "Large (5+)": {
+          "total_count": 62,
+          "survivors": 10,
+          "survival_rate": 0.1613,
+          "survival_rate_pct": 16.13
+        },
+        "Small (2-4)": {
+          "total_count": 292,
+          "survivors": 169,
+          "survival_rate": 0.5788,
+          "survival_rate_pct": 57.88
+        },
+        "Solo": {
+          "total_count": 537,
+          "survivors": 163,
+          "survival_rate": 0.3035,
+          "survival_rate_pct": 30.35
+        }
+      }
+    },
+    "age_group": {
+      "top_categories": [
+        "Young Adult (18-35]",
+        "Middle Aged (35-60]",
+        "Teen (12-18]",
+        "Child (0-12]",
+        "Senior (60-100]"
+      ],
+      "total_distinct_categories": 5,
+      "displayed_category_count": 5,
+      "counts": {
+        "Young Adult (18-35]": 514,
+        "Middle Aged (35-60]": 216,
+        "Teen (12-18]": 70,
+        "Child (0-12]": 69,
+        "Senior (60-100]": 22
+      },
+      "percentages": {
+        "Young Adult (18-35]": 57.69,
+        "Middle Aged (35-60]": 24.24,
+        "Teen (12-18]": 7.86,
+        "Child (0-12]": 7.74,
+        "Senior (60-100]": 2.47
+      },
+      "survival_breakdown": {
+        "Child (0-12]": {
+          "total_count": 69,
+          "survivors": 40,
+          "survival_rate": 0.5797,
+          "survival_rate_pct": 57.97
+        },
+        "Middle Aged (35-60]": {
+          "total_count": 216,
+          "survivors": 83,
+          "survival_rate": 0.3843,
+          "survival_rate_pct": 38.43
+        },
+        "Senior (60-100]": {
+          "total_count": 22,
+          "survivors": 5,
+          "survival_rate": 0.2273,
+          "survival_rate_pct": 22.73
+        },
+        "Teen (12-18]": {
+          "total_count": 70,
+          "survivors": 30,
+          "survival_rate": 0.4286,
+          "survival_rate_pct": 42.86
+        },
+        "Young Adult (18-35]": {
+          "total_count": 514,
+          "survivors": 184,
+          "survival_rate": 0.358,
+          "survival_rate_pct": 35.8
+        }
+      }
+    },
+    "fare_band": {
+      "top_categories": [
+        "Medium-Low",
+        "Low",
+        "High",
+        "Medium-High"
+      ],
+      "total_distinct_categories": 4,
+      "displayed_category_count": 4,
+      "counts": {
+        "Medium-Low": 224,
+        "Low": 223,
+        "High": 222,
+        "Medium-High": 222
+      },
+      "percentages": {
+        "Medium-Low": 25.14,
+        "Low": 25.03,
+        "High": 24.92,
+        "Medium-High": 24.92
+      },
+      "survival_breakdown": {
+        "High": {
+          "total_count": 222,
+          "survivors": 129,
+          "survival_rate": 0.5811,
+          "survival_rate_pct": 58.11
+        },
+        "Low": {
+          "total_count": 223,
+          "survivors": 44,
+          "survival_rate": 0.1973,
+          "survival_rate_pct": 19.73
+        },
+        "Medium-High": {
+          "total_count": 222,
+          "survivors": 101,
+          "survival_rate": 0.455,
+          "survival_rate_pct": 45.5
+        },
+        "Medium-Low": {
+          "total_count": 224,
+          "survivors": 68,
+          "survival_rate": 0.3036,
+          "survival_rate_pct": 30.36
+        }
+      }
+    },
+    "deck_imputed": {
+      "top_categories": [
+        "Unknown",
+        "C",
+        "B",
+        "D",
+        "E",
+        "A",
+        "F",
+        "G"
+      ],
+      "total_distinct_categories": 8,
+      "displayed_category_count": 8,
+      "counts": {
+        "Unknown": 688,
+        "C": 59,
+        "B": 47,
+        "D": 33,
+        "E": 32,
+        "A": 15,
+        "F": 13,
+        "G": 4
+      },
+      "percentages": {
+        "Unknown": 77.22,
+        "C": 6.62,
+        "B": 5.27,
+        "D": 3.7,
+        "E": 3.59,
+        "A": 1.68,
+        "F": 1.46,
+        "G": 0.45
+      },
+      "survival_breakdown": {
+        "A": {
+          "total_count": 15,
+          "survivors": 7,
+          "survival_rate": 0.4667,
+          "survival_rate_pct": 46.67
+        },
+        "B": {
+          "total_count": 47,
+          "survivors": 35,
+          "survival_rate": 0.7447,
+          "survival_rate_pct": 74.47
+        },
+        "C": {
+          "total_count": 59,
+          "survivors": 35,
+          "survival_rate": 0.5932,
+          "survival_rate_pct": 59.32
+        },
+        "D": {
+          "total_count": 33,
+          "survivors": 25,
+          "survival_rate": 0.7576,
+          "survival_rate_pct": 75.76
+        },
+        "E": {
+          "total_count": 32,
+          "survivors": 24,
+          "survival_rate": 0.75,
+          "survival_rate_pct": 75.0
+        },
+        "F": {
+          "total_count": 13,
+          "survivors": 8,
+          "survival_rate": 0.6154,
+          "survival_rate_pct": 61.54
+        },
+        "G": {
+          "total_count": 4,
+          "survivors": 2,
+          "survival_rate": 0.5,
+          "survival_rate_pct": 50.0
+        },
+        "Unknown": {
+          "total_count": 688,
+          "survivors": 206,
+          "survival_rate": 0.2994,
+          "survival_rate_pct": 29.94
+        }
+      }
+    },
+    "survived": {
+      "top_categories": [
+        "0",
+        "1"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "0": 549,
+        "1": 342
+      },
+      "percentages": {
+        "0": 61.62,
+        "1": 38.38
+      },
+      "survival_breakdown": {
+        "0": {
+          "total_count": 549,
+          "survivors": 0,
+          "survival_rate": 0.0,
+          "survival_rate_pct": 0.0
+        },
+        "1": {
+          "total_count": 342,
+          "survivors": 342,
+          "survival_rate": 1.0,
+          "survival_rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "top_10_categories": {
+    "pclass": {
+      "top_categories": [
+        "3",
+        "1",
+        "2"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "3": 491,
+        "1": 216,
+        "2": 184
+      },
+      "percentages": {
+        "3": 55.11,
+        "1": 24.24,
+        "2": 20.65
+      },
+      "survival_breakdown": {
+        "1": {
+          "total_count": 216,
+          "survivors": 136,
+          "survival_rate": 0.6296,
+          "survival_rate_pct": 62.96
+        },
+        "2": {
+          "total_count": 184,
+          "survivors": 87,
+          "survival_rate": 0.4728,
+          "survival_rate_pct": 47.28
+        },
+        "3": {
+          "total_count": 491,
+          "survivors": 119,
+          "survival_rate": 0.2424,
+          "survival_rate_pct": 24.24
+        }
+      }
+    },
+    "sex": {
+      "top_categories": [
+        "male",
+        "female"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "male": 577,
+        "female": 314
+      },
+      "percentages": {
+        "male": 64.76,
+        "female": 35.24
+      },
+      "survival_breakdown": {
+        "female": {
+          "total_count": 314,
+          "survivors": 233,
+          "survival_rate": 0.742,
+          "survival_rate_pct": 74.2
+        },
+        "male": {
+          "total_count": 577,
+          "survivors": 109,
+          "survival_rate": 0.1889,
+          "survival_rate_pct": 18.89
+        }
+      }
+    },
+    "who": {
+      "top_categories": [
+        "man",
+        "woman",
+        "child"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "man": 537,
+        "woman": 271,
+        "child": 83
+      },
+      "percentages": {
+        "man": 60.27,
+        "woman": 30.42,
+        "child": 9.32
+      },
+      "survival_breakdown": {
+        "child": {
+          "total_count": 83,
+          "survivors": 49,
+          "survival_rate": 0.5904,
+          "survival_rate_pct": 59.04
+        },
+        "man": {
+          "total_count": 537,
+          "survivors": 88,
+          "survival_rate": 0.1639,
+          "survival_rate_pct": 16.39
+        },
+        "woman": {
+          "total_count": 271,
+          "survivors": 205,
+          "survival_rate": 0.7565,
+          "survival_rate_pct": 75.65
+        }
+      }
+    },
+    "embark_town": {
+      "top_categories": [
+        "Southampton",
+        "Cherbourg",
+        "Queenstown"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "Southampton": 646,
+        "Cherbourg": 168,
+        "Queenstown": 77
+      },
+      "percentages": {
+        "Southampton": 72.5,
+        "Cherbourg": 18.86,
+        "Queenstown": 8.64
+      },
+      "survival_breakdown": {
+        "Cherbourg": {
+          "total_count": 168,
+          "survivors": 93,
+          "survival_rate": 0.5536,
+          "survival_rate_pct": 55.36
+        },
+        "Queenstown": {
+          "total_count": 77,
+          "survivors": 30,
+          "survival_rate": 0.3896,
+          "survival_rate_pct": 38.96
+        },
+        "Southampton": {
+          "total_count": 646,
+          "survivors": 219,
+          "survival_rate": 0.339,
+          "survival_rate_pct": 33.9
+        }
+      }
+    },
+    "alone": {
+      "top_categories": [
+        "True",
+        "False"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "True": 537,
+        "False": 354
+      },
+      "percentages": {
+        "True": 60.27,
+        "False": 39.73
+      },
+      "survival_breakdown": {
+        "False": {
+          "total_count": 354,
+          "survivors": 179,
+          "survival_rate": 0.5056,
+          "survival_rate_pct": 50.56
+        },
+        "True": {
+          "total_count": 537,
+          "survivors": 163,
+          "survival_rate": 0.3035,
+          "survival_rate_pct": 30.35
+        }
+      }
+    },
+    "family_category": {
+      "top_categories": [
+        "Solo",
+        "Small (2-4)",
+        "Large (5+)"
+      ],
+      "total_distinct_categories": 3,
+      "displayed_category_count": 3,
+      "counts": {
+        "Solo": 537,
+        "Small (2-4)": 292,
+        "Large (5+)": 62
+      },
+      "percentages": {
+        "Solo": 60.27,
+        "Small (2-4)": 32.77,
+        "Large (5+)": 6.96
+      },
+      "survival_breakdown": {
+        "Large (5+)": {
+          "total_count": 62,
+          "survivors": 10,
+          "survival_rate": 0.1613,
+          "survival_rate_pct": 16.13
+        },
+        "Small (2-4)": {
+          "total_count": 292,
+          "survivors": 169,
+          "survival_rate": 0.5788,
+          "survival_rate_pct": 57.88
+        },
+        "Solo": {
+          "total_count": 537,
+          "survivors": 163,
+          "survival_rate": 0.3035,
+          "survival_rate_pct": 30.35
+        }
+      }
+    },
+    "age_group": {
+      "top_categories": [
+        "Young Adult (18-35]",
+        "Middle Aged (35-60]",
+        "Teen (12-18]",
+        "Child (0-12]",
+        "Senior (60-100]"
+      ],
+      "total_distinct_categories": 5,
+      "displayed_category_count": 5,
+      "counts": {
+        "Young Adult (18-35]": 514,
+        "Middle Aged (35-60]": 216,
+        "Teen (12-18]": 70,
+        "Child (0-12]": 69,
+        "Senior (60-100]": 22
+      },
+      "percentages": {
+        "Young Adult (18-35]": 57.69,
+        "Middle Aged (35-60]": 24.24,
+        "Teen (12-18]": 7.86,
+        "Child (0-12]": 7.74,
+        "Senior (60-100]": 2.47
+      },
+      "survival_breakdown": {
+        "Child (0-12]": {
+          "total_count": 69,
+          "survivors": 40,
+          "survival_rate": 0.5797,
+          "survival_rate_pct": 57.97
+        },
+        "Middle Aged (35-60]": {
+          "total_count": 216,
+          "survivors": 83,
+          "survival_rate": 0.3843,
+          "survival_rate_pct": 38.43
+        },
+        "Senior (60-100]": {
+          "total_count": 22,
+          "survivors": 5,
+          "survival_rate": 0.2273,
+          "survival_rate_pct": 22.73
+        },
+        "Teen (12-18]": {
+          "total_count": 70,
+          "survivors": 30,
+          "survival_rate": 0.4286,
+          "survival_rate_pct": 42.86
+        },
+        "Young Adult (18-35]": {
+          "total_count": 514,
+          "survivors": 184,
+          "survival_rate": 0.358,
+          "survival_rate_pct": 35.8
+        }
+      }
+    },
+    "fare_band": {
+      "top_categories": [
+        "Medium-Low",
+        "Low",
+        "High",
+        "Medium-High"
+      ],
+      "total_distinct_categories": 4,
+      "displayed_category_count": 4,
+      "counts": {
+        "Medium-Low": 224,
+        "Low": 223,
+        "High": 222,
+        "Medium-High": 222
+      },
+      "percentages": {
+        "Medium-Low": 25.14,
+        "Low": 25.03,
+        "High": 24.92,
+        "Medium-High": 24.92
+      },
+      "survival_breakdown": {
+        "High": {
+          "total_count": 222,
+          "survivors": 129,
+          "survival_rate": 0.5811,
+          "survival_rate_pct": 58.11
+        },
+        "Low": {
+          "total_count": 223,
+          "survivors": 44,
+          "survival_rate": 0.1973,
+          "survival_rate_pct": 19.73
+        },
+        "Medium-High": {
+          "total_count": 222,
+          "survivors": 101,
+          "survival_rate": 0.455,
+          "survival_rate_pct": 45.5
+        },
+        "Medium-Low": {
+          "total_count": 224,
+          "survivors": 68,
+          "survival_rate": 0.3036,
+          "survival_rate_pct": 30.36
+        }
+      }
+    },
+    "deck_imputed": {
+      "top_categories": [
+        "Unknown",
+        "C",
+        "B",
+        "D",
+        "E",
+        "A",
+        "F",
+        "G"
+      ],
+      "total_distinct_categories": 8,
+      "displayed_category_count": 8,
+      "counts": {
+        "Unknown": 688,
+        "C": 59,
+        "B": 47,
+        "D": 33,
+        "E": 32,
+        "A": 15,
+        "F": 13,
+        "G": 4
+      },
+      "percentages": {
+        "Unknown": 77.22,
+        "C": 6.62,
+        "B": 5.27,
+        "D": 3.7,
+        "E": 3.59,
+        "A": 1.68,
+        "F": 1.46,
+        "G": 0.45
+      },
+      "survival_breakdown": {
+        "A": {
+          "total_count": 15,
+          "survivors": 7,
+          "survival_rate": 0.4667,
+          "survival_rate_pct": 46.67
+        },
+        "B": {
+          "total_count": 47,
+          "survivors": 35,
+          "survival_rate": 0.7447,
+          "survival_rate_pct": 74.47
+        },
+        "C": {
+          "total_count": 59,
+          "survivors": 35,
+          "survival_rate": 0.5932,
+          "survival_rate_pct": 59.32
+        },
+        "D": {
+          "total_count": 33,
+          "survivors": 25,
+          "survival_rate": 0.7576,
+          "survival_rate_pct": 75.76
+        },
+        "E": {
+          "total_count": 32,
+          "survivors": 24,
+          "survival_rate": 0.75,
+          "survival_rate_pct": 75.0
+        },
+        "F": {
+          "total_count": 13,
+          "survivors": 8,
+          "survival_rate": 0.6154,
+          "survival_rate_pct": 61.54
+        },
+        "G": {
+          "total_count": 4,
+          "survivors": 2,
+          "survival_rate": 0.5,
+          "survival_rate_pct": 50.0
+        },
+        "Unknown": {
+          "total_count": 688,
+          "survivors": 206,
+          "survival_rate": 0.2994,
+          "survival_rate_pct": 29.94
+        }
+      }
+    },
+    "survived": {
+      "top_categories": [
+        "0",
+        "1"
+      ],
+      "total_distinct_categories": 2,
+      "displayed_category_count": 2,
+      "counts": {
+        "0": 549,
+        "1": 342
+      },
+      "percentages": {
+        "0": 61.62,
+        "1": 38.38
+      },
+      "survival_breakdown": {
+        "0": {
+          "total_count": 549,
+          "survivors": 0,
+          "survival_rate": 0.0,
+          "survival_rate_pct": 0.0
+        },
+        "1": {
+          "total_count": 342,
+          "survivors": 342,
+          "survival_rate": 1.0,
+          "survival_rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "top_10_columns_evaluated": [
+    "pclass",
+    "sex",
+    "who",
+    "embark_town",
+    "alone",
+    "family_category",
+    "age_group",
+    "fare_band",
+    "deck_imputed",
+    "survived"
+  ],
+  "five_observations": [
+    {
+      "id": 1,
+      "title": "Gender-Based Survival Rate Disparity",
+      "finding": "Female passengers exhibited a 74.20% survival rate (233 survivors out of 314 records) compared to 18.89% for male passengers (109 survivors out of 577 records). Among demographic cohorts categorized by 'who', adult men had the lowest observed survival rate at 16.39% (88/537), while women had 75.65% (205/271) and children had 59.04% (49/83). Adult male status exhibits the strongest negative linear correlation with survival in the dataset (r = -0.5571).",
+      "significance": "The substantial difference of 55.31 percentage points between female and male survival rates indicates that gender is the strongest bivariate statistical predictor of survival outcome within this sample.",
+      "limitations_and_interpretations": "While this empirical difference is commonly interpreted through external historical accounts of the 'women and children first' evacuation protocol, the dataset itself documents only demographic outcomes rather than crew instructions, lifeboat boarding logs, or individual evacuation decisions. Consequently, gender should be viewed as an observed statistical correlate rather than an isolated causal mechanism."
+    },
+    {
+      "id": 2,
+      "title": "Passenger Class and Ticket Fare Survival Gradients",
+      "finding": "Survival rates differed substantially across passenger classes: first-class passengers experienced a 62.96% survival rate (136/216), second-class passengers achieved 47.28% (87/184), and third-class passengers had 24.24% (119/491). Ticket class (pclass) negatively correlates with survival (r = -0.3385), whereas ticket fare displays a positive correlation (r = +0.2573).",
+      "significance": "A monotonic relationship is observed between higher socioeconomic class indicators and higher sample survival proportions across all three passenger tiers.",
+      "limitations_and_interpretations": "Although historical narratives frequently attribute this gradient to physical cabin proximity to the boat deck, warning delays, or gate barriers, the dataset records neither physical ship architecture, gate locations, nor evacuation timelines. Ticket class and fare serve as sample demographic proxies, and external architectural or logistical claims cannot be validated from these data alone."
+    },
+    {
+      "id": 3,
+      "title": "Extreme Fare Distribution Skewness and Zero-Fare Records",
+      "finding": "Ticket fare displays extreme positive skewness (skewness = 4.7873; mean = $32.20 vs median = $14.45; IQR = $7.91 to $31.00; maximum = $512.33). Exactly 15 passenger records have a recorded fare of $0.00 across classes 1, 2, and 3 (5 in First, 6 in Second, 4 in Third; all male; 1 survivor out of 15, yielding a 6.67% survival rate).",
+      "significance": "The severe right-skewness demonstrates that standard parametric metrics like the sample mean are distorted by a small number of high-value tickets, making median values and quartile-based groupings far more reliable for descriptive modeling.",
+      "limitations_and_interpretations": "The dataset contains no accompanying documentation explaining why 15 passenger records show a fare of zero. Without external archival manifests or ticketing records, it is impossible to determine whether these represent complimentary passes, non-paying personnel, or data-recording omissions."
+    },
+    {
+      "id": 4,
+      "title": "Non-Linear Relationship Between Family Size and Survival",
+      "finding": "Passengers recorded as traveling alone (alone = True) exhibited a 30.35% survival rate (163/537) compared to 50.57% (179/354) for those with family members aboard. When examined across engineered family size (family_size = sibsp + parch + 1), survival was 55.28% for size 2, 57.84% for size 3, and 72.41% for size 4, but dropped sharply to 20.00% for size 5, 13.64% for size 6, and 0.00% for sizes 7, 8, and 11.",
+      "significance": "The relationship between family size and survival outcome is non-linear and inverted U-shaped, with intermediate family counts (2 to 4 members) showing higher survival proportions than either solo passengers or large family units.",
+      "limitations_and_interpretations": "The data describe household counts but do not record group cohesion, physical assistance, or muster dynamics during the disaster. While it is plausible that small groups aided one another and large groups faced muster challenges, such behavioral interpretations remain hypotheses that require external evidence."
+    },
+    {
+      "id": 5,
+      "title": "Cabin Deck Missingness and Observed Survival Disparities",
+      "finding": "The deck feature is missing in 688 of 891 records (77.22% missingness). Records with a documented cabin deck exhibited a 66.99% survival rate (136/203) compared to 29.94% (206/688) for records with unrecorded deck information. Furthermore, 175 of the 203 known deck entries (86.21%) were located in First Class.",
+      "significance": "Having a recorded cabin deck is strongly associated with higher passenger class and higher survival outcome within the dataset.",
+      "limitations_and_interpretations": "The dataset provides no metadata regarding how cabin records were assembled, preserved, or lost. While the data show an empirical difference in survival between recorded and unrecorded deck entries, the missingness mechanism cannot be definitively classified as MNAR or attributed to specific historical preservation practices without external archival confirmation."
+    }
+  ],
+  "eda_narrative": "The raw Titanic passenger dataset records 891 individuals across 15 demographic, ticket, and survival features, expanding to 23 columns upon feature engineering. Exploratory data analysis reveals an overall survival rate of 38.38% (342 survivors), characterized by pronounced socioeconomic and demographic disparities. Female passengers exhibited an observed survival rate of 74.20% compared to 18.89% for male passengers, while first-class passengers experienced 62.96% survival versus 24.24% for third-class passengers. Small family units of 2 to 4 members demonstrated survival rates exceeding 55%, contrasting sharply with solo travelers (30.35%) and large families with 5 or more members (below 21%).\n\nData quality assessment identifies significant recording challenges: cabin deck is missing in 77.22% of records (688 rows), exhibiting survival differences between documented (66.99%) and undocumented (29.94%) cabins, while age is missing across 19.87% of observations (177 rows). Ticket fare exhibits severe positive skewness (4.79, reaching $512.33) and contains 15 zero-fare records across all three passenger tiers. Furthermore, 107 records share identical feature profiles; lacking individual passenger names or ticket serials, these cannot be conclusively verified as distinct travelers or clerical duplicates, prompting full retention. Data cleaning incorporates (pclass, sex) conditional median age imputation and modal port filling. Analytical limitations include unrecorded evacuation procedures, lifeboat assignments, and inability to establish causal mechanisms from observational passenger records.",
+  "eda_narrative_word_count": 211,
+  "info_summary": "<class 'pandas.DataFrame'>\nRangeIndex: 891 entries, 0 to 890\nData columns (total 23 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   survived         891 non-null    int64  \n 1   pclass           891 non-null    int64  \n 2   sex              891 non-null    str    \n 3   age              891 non-null    float64\n 4   sibsp            891 non-null    int64  \n 5   parch            891 non-null    int64  \n 6   fare             891 non-null    float64\n 7   embarked         891 non-null    str    \n 8   class            891 non-null    str    \n 9   who              891 non-null    str    \n 10  adult_male       891 non-null    bool   \n 11  deck             203 non-null    str    \n 12  embark_town      891 non-null    str    \n 13  alive            891 non-null    str    \n 14  alone            891 non-null    bool   \n 15  age_was_missing  891 non-null    bool   \n 16  has_deck         891 non-null    bool   \n 17  deck_imputed     891 non-null    str    \n 18  family_size      891 non-null    int64  \n 19  is_alone         891 non-null    bool   \n 20  family_category  891 non-null    str    \n 21  age_group        891 non-null    str    \n 22  fare_band        891 non-null    str    \ndtypes: bool(5), float64(2), int64(5), str(11)\nmemory usage: 186.5 KB\n"
+}
