@@ -1,0 +1,80 @@
+{
+  "dataset_name": "IoT Environmental Sensor Telemetry",
+  "cleaning_report": {
+    "initial_record_count": 150,
+    "duplicate_records_removed": 2,
+    "invalid_id_records_removed": 0,
+    "missing_numeric_records_removed": 4,
+    "syntax_error_records_removed": 3,
+    "out_of_range_records_removed": 6,
+    "invalid_status_records_removed": 1,
+    "status_casing_whitespace_normalized": 5,
+    "total_records_dropped": 16,
+    "final_retained_records": 134,
+    "retention_rate_pct": 89.33,
+    "feature_matrix_shape": [
+      134,
+      3
+    ]
+  },
+  "feature_statistics": {
+    "temperature": {
+      "mean": 24.328208955223868,
+      "std": 1.685395498447905,
+      "variance": 2.840557986188462,
+      "min": 20.24,
+      "max": 30.33,
+      "median": 24.285,
+      "p25": 23.22,
+      "p75": 25.4675
+    },
+    "humidity": {
+      "mean": 55.13149253731345,
+      "std": 5.094318243822944,
+      "variance": 25.95207836934729,
+      "min": 42.17,
+      "max": 69.53,
+      "median": 54.745,
+      "p25": 51.73,
+      "p75": 57.39
+    },
+    "pressure": {
+      "mean": 1013.3323134328358,
+      "std": 3.515300015683911,
+      "variance": 12.357334200267303,
+      "min": 1005.08,
+      "max": 1021.4,
+      "median": 1013.5350000000001,
+      "p25": 1010.885,
+      "p75": 1015.97
+    }
+  },
+  "normalized_means": [
+    7.324572126267684e-15,
+    -3.1065531573373315e-15,
+    5.563957255127044e-15
+  ],
+  "normalized_stds": [
+    0.9999999999999996,
+    1.0,
+    0.9999999999999997
+  ],
+  "covariance_matrix": [
+    [
+      2.8619155650319845,
+      0.6855327684883843,
+      -0.03849657726405178
+    ],
+    [
+      0.6855327684883843,
+      26.147206778139374,
+      -3.5525726517786893
+    ],
+    [
+      -0.03849657726405178,
+      -3.5525726517786893,
+      12.45024648748736
+    ]
+  ],
+  "exported_csv_path": "data/processed/sensor_readings_cleaned.csv"
+}

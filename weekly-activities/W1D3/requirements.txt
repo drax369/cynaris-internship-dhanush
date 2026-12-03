@@ -1,0 +1,4 @@
+# W1D3 — Data Loading, Cleaning & Inspection Dependencies
+numpy>=2.0.0
+notebook>=7.0.0
+ipykernel>=6.0.0

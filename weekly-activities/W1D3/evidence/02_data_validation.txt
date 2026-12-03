@@ -1,0 +1,211 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-11-22 20:37:58 UTC
+Command      : python src/data_validation.py
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D3
+Exit Code    : 0
+================================================================================
+
+================================================================================
+RUNNING W1D3 COMPREHENSIVE AUTOMATED TEST SUITE
+================================================================================
+
+--- Category 1: Dataset Loading & Schema Validation ---
+[PASSED] Test 1.1: Normal Dataset Loading
+       Details: Loaded 150 rows with correct schema.
+[PASSED] Test 1.2: Missing Required Column Rejection
+       Details: Successfully raised ValueError for missing 'device_status'.
+[PASSED] Test 1.3: Duplicate Headers Rejection
+       Details: Successfully raised ValueError for duplicate header.
+[PASSED] Test 1.4: Header Collision via Whitespace Trimming
+       Details: Caught collision between 'temperature' and ' temperature '.
+[PASSED] Test 1.5: Malformed Row Length Rejection
+       Details: Successfully caught row length mismatch.
+[PASSED] Test 1.6: Empty File Handling
+       Details: Successfully caught empty (0-byte) file.
+[PASSED] Test 1.7: Blank Rows Gracefully Skipped
+       Details: Successfully skipped blank rows and loaded 2 valid rows.
+[PASSED] Test 1.8: Strict Additional-Column Rejection
+       Details: Enforced strict schema: rejected 'extra_battery'.
+[PASSED] Test 1.9: Generator Minimum Records Validation
+       Details: Enforced minimum record count requirement of 126.
+[PASSED] Test 1.10: UTF-8 BOM CSV Loading Support
+       Details: Transparently loaded CSV with UTF-8 BOM without header corruption.
+[PASSED] Test 1.11: Generator Invalid Argument Types Rejection
+       Details: Successfully rejected boolean, string, and float arguments.
+[PASSED] Test 1.12: Permissive Schema Extra-Column Policy
+       Details: Successfully accepted extra column when allow_extra_columns=True.
+
+--- Category 2: Data Cleaning & Record-Level Audit Accounting ---
+[PASSED] Test 2.1: Missing Numeric Values Detection
+       Details: Detected and excluded 4 missing records.
+[PASSED] Test 2.2: Malformed Syntax Values Detection
+       Details: Detected and excluded 3 syntax error records.
+[PASSED] Test 2.3: NaN and Infinite Float Rejection
+       Details: Successfully excluded NaN, inf, and -inf float strings.
+[PASSED] Test 2.4: Duplicate Detection on Standard Dataset
+       Details: Detected and removed 2 duplicate records.
+[PASSED] Test 2.5: Duplicate ID Resolution (Invalid First, Valid Second)
+       Details: Retained valid duplicate over earlier corrupted record.
+[PASSED] Test 2.6: Duplicate ID Resolution (Valid First, Invalid Second)
+       Details: Retained earlier valid record and dropped later corrupted duplicate.
+[PASSED] Test 2.7: Duplicate ID Resolution (Two Valid Records Sharing ID)
+       Details: Retained first valid record and dropped subsequent valid occurrence as duplicate.
+[PASSED] Test 2.8: Blank and Whitespace-Only Record ID Rejection
+       Details: Successfully classified and excluded 2 blank/whitespace-only record IDs.
+[PASSED] Test 2.9: Invalid Device Status Rejection
+       Details: Rejected 1 unrecognized status code.
+[PASSED] Test 2.10: Multiple Out-of-Range Fields Single Count
+       Details: Counted multi-limit violation exactly once.
+[PASSED] Test 2.11: Empty Input Safe Handling
+       Details: Handled 0 records without division-by-zero or crash.
+[PASSED] Test 2.12: Record-Level Audit Accounting Invariant
+       Details: Strict invariant verified: 150 = 16 dropped + 134 retained.
+[PASSED] Test 2.13: All Retained Timestamps UTC Timezone Validation
+       Details: Verified all 134 retained timestamps are valid ISO-8601 with UTC offset (+00:00).
+
+--- Category 3: NumPy Array Operations & Linear Algebra ---
+[PASSED] Test 3.1: Array Metadata Inspection
+       Details: Verified anatomy: shape=(134, 3), size=402, dtype=float64.
+[PASSED] Test 3.2: Descriptive Statistics Calculation
+       Details: Verified stats for temperature: mean=24.33, std=1.69.
+[PASSED] Test 3.3: Slicing and Indexing
+       Details: Verified row/col slices and strided sampling.
+[PASSED] Test 3.4: Boolean Masking
+       Details: Mask extracted 66 values strictly above mean threshold.
+[PASSED] Test 3.5: Missing Required Feature Names in Masking
+       Details: Successfully raised ValueError for missing required feature names.
+[PASSED] Test 3.6: Feature-Name Count Mismatch in Masking
+       Details: Successfully raised ValueError when feature_names length != column count.
+[PASSED] Test 3.7: Duplicate Feature Names in Masking
+       Details: Successfully raised ValueError on duplicate feature names.
+[PASSED] Test 3.8: Non-Numeric Array Input Rejection
+       Details: Successfully raised TypeError on non-numeric (string) and complex arrays.
+[PASSED] Test 3.9: Matrix Addition
+       Details: Matrix addition verified: A + B == [[6, 8], [10, 12]].
+[PASSED] Test 3.10: Exact Portal Matrix Multiplication (A @ B)
+       Details: Matrix product verified: A @ B == [[19, 22], [43, 50]].
+[PASSED] Test 3.11: Matrix Transpose
+       Details: Matrix transposition verified: A.T == [[1, 3], [2, 4]].
+[PASSED] Test 3.12: Incompatible Multiplication Inner Dimensions
+       Details: Addition succeeded while multiplication inner dimension mismatch (3 != 2) was isolated and rejected.
+[PASSED] Test 3.13: Covariance Calculation Matching np.cov
+       Details: Verified (X-μ)^T @ (X-μ)/(N-1) matches np.cov within 1e-6.
+[PASSED] Test 3.14: Covariance Zero-Feature Matrix Rejection
+       Details: Successfully raised ValueError on zero-feature (0 column) matrix.
+[PASSED] Test 3.15: Z-Score Normalization
+       Details: Standardized telemetry: mean ≈ 0.0, std ≈ 1.0.
+[PASSED] Test 3.16: Constant Column Safe Normalization
+       Details: Zero-variance column normalized safely to 0.0 without NaN/Inf.
+[PASSED] Test 3.17: Empty Array Statistics Rejection
+       Details: Successfully raised ValueError on empty array in statistics.
+[PASSED] Test 3.18: Empty Array Normalization Rejection
+       Details: Successfully raised ValueError on empty array in normalization.
+[PASSED] Test 3.19: Non-Finite Input Rejection (NaN, +Inf, -Inf)
+       Details: Successfully rejected arrays containing NaN, +inf, and -inf.
+[PASSED] Test 3.20: Invalid Normalization Epsilon Rejection
+       Details: Successfully rejected negative, zero, boolean, NaN, and string epsilons.
+
+--- Category 4: Export Artifacts & Round-Trip Validation ---
+===========================================================================
+W1D3 — DATA LOADING, CLEANING & INSPECTION PIPELINE
+===========================================================================
+
+[STEP 1] Generating and Loading Raw Telemetry Dataset...
+Using existing raw dataset located at: sensor_readings_raw.csv
+Successfully loaded 150 raw records across 6 columns.
+Columns: record_id, timestamp, temperature, humidity, pressure, device_status
+
+[STEP 2] Executing Data Cleaning & Anomaly Detection...
+
+Data Cleaning Audit Report:
+  - Initial Raw Records               :   150
+  - Duplicate Records Removed         :     2
+  - Blank / Invalid ID Records Removed:     0
+  - Missing Numeric Records Removed   :     4
+  - Syntax Error Records Removed      :     3
+  - Out-of-Range Records Removed      :     6
+  - Invalid Status Records Removed    :     1
+  - Formatted Statuses Normalized     :     5
+  - Total Records Excluded            :    16
+  - Final Retained Valid Records      :   134 (89.33%)
+  - Clean Feature Matrix Shape        : [134, 3]
+
+[STEP 3] Inspecting Array Metadata & Computing Descriptive Statistics...
+Array Anatomy: Shape=(134, 3), Dtype=float64, Dimensions=2, Size=402, Memory=3216 bytes
+
+Descriptive Statistics (Feature-Wise):
+Feature        |     Mean |      Std |      Min |   Median |      Max
+-----------------------------------------------------------------
+temperature    |    24.33 |     1.69 |    20.24 |    24.29 |    30.33
+humidity       |    55.13 |     5.09 |    42.17 |    54.74 |    69.53
+pressure       |  1013.33 |     3.52 |  1005.08 |  1013.54 |  1021.40
+
+[STEP 4] Demonstrating Slicing and Boolean Masking...
+First 3 rows slice (Shape: (3, 3)):
+[[  25.11   54.21 1019.3 ]
+ [  22.42   49.82 1007.88]
+ [  26.     46.63 1016.27]]
+
+Boolean Masking Results:
+  - Temperature Mean Threshold : 24.33°C
+  - Readings Above Mean Temp   : 66 of 134 records
+  - Multi-Condition Matches    : 31 records (Temp > 24.5°C & Humidity < 55%)
+
+[STEP 5] Performing Matrix Operations & Covariance Analysis...
+Matrix A (2x2):
+[[1 2]
+ [3 4]]
+Matrix B (2x2):
+[[5 6]
+ [7 8]]
+Matrix Addition (A + B):
+[[ 6  8]
+ [10 12]]
+Matrix Transpose (A.T):
+[[1 3]
+ [2 4]]
+Matrix Product (A @ B):
+[[19 22]
+ [43 50]]
+
+Telemetry Feature Covariance Matrix (3x3):
+[[ 2.8619  0.6855 -0.0385]
+ [ 0.6855 26.1472 -3.5526]
+ [-0.0385 -3.5526 12.4502]]
+
+[STEP 6] Applying Column-Wise Z-Score Normalization via Broadcasting...
+Normalized Feature Means (Expected ~ 0.0): [ 0. -0.  0.]
+Normalized Feature Stds  (Expected ~ 1.0): [1. 1. 1.]
+
+[STEP 7] Exporting Cleaned Data and Summary Reports...
+Saved cleaned CSV (9,342 bytes) -> sensor_readings_cleaned.csv
+Round-trip export verification passed: reloaded CSV matches in-memory arrays within atol=1e-4 tolerance.
+Saved JSON summary report (1,950 bytes) -> cleaning_summary.json
+
+===========================================================================
+PIPELINE EXECUTED SUCCESSFULLY!
+===========================================================================
+[PASSED] Test 4.1: Cleaned CSV File Existence
+       Details: CSV exists (9,342 bytes).
+[PASSED] Test 4.2: Cleaned CSV Schema Reloading
+       Details: Successfully reloaded 134 rows with correct schema.
+[PASSED] Test 4.3: Strict Absolute Round-Trip Equivalence
+       Details: Reloaded numeric and categorical values match in-memory data with rtol=0, atol=1e-4.
+[PASSED] Test 4.4: JSON Summary File Validity
+       Details: JSON summary parsed and verified as valid dictionary.
+[PASSED] Test 4.5: JSON Summary Counts Consistency
+       Details: JSON audit numbers match pipeline execution exactly.
+[PASSED] Test 4.6: JSON Paths Portability
+       Details: Verified relative portable POSIX path: 'data/processed/sensor_readings_cleaned.csv'.
+
+================================================================================
+VALIDATION SUMMARY
+================================================================================
+Total Tests Executed : 51
+Tests Passed         : 51
+Tests Failed         : 0
+
+>>> ALL 51 VALIDATION CHECKS PASSED SUCCESSFULLY! <<<

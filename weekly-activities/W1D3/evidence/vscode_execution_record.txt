@@ -1,0 +1,148 @@
+================================================================================
+VS CODE INTEGRATED TERMINAL EXECUTION RECORD — W1D3
+================================================================================
+Activity            : Week 1 Day 3 (W1D3)
+Topic               : Python for ML — Data Loading, Cleaning & Inspection
+Timestamp (UTC)     : 2026-11-23 19:16:44 UTC
+Timestamp (Local)   : 2026-11-24 00:46:44 IST
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush
+Python Environment  : .venv (Python 3.11.9)
+Python Executable   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Documented Reference: weekly-activities/W1D3/README.md
+
+--------------------------------------------------------------------------------
+COMMAND 1: PIPELINE MAIN EXECUTION
+--------------------------------------------------------------------------------
+Command             : python weekly-activities/W1D3/src/main.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush
+Exit Status         : 0 (SUCCESS)
+
+Execution Output:
+===========================================================================
+W1D3 — DATA LOADING, CLEANING & INSPECTION PIPELINE
+===========================================================================
+
+[STEP 1] Generating and Loading Raw Telemetry Dataset...
+Generated synthetic sensor dataset at: sensor_readings_raw.csv
+Successfully loaded 150 raw records across 6 columns.
+Columns: record_id, timestamp, temperature, humidity, pressure, device_status
+
+[STEP 2] Executing Data Cleaning & Anomaly Detection...
+
+Data Cleaning Audit Report:
+  - Initial Raw Records               :   150
+  - Duplicate Records Removed         :     2
+  - Blank / Invalid ID Records Removed:     0
+  - Missing Numeric Records Removed   :     4
+  - Syntax Error Records Removed      :     3
+  - Out-of-Range Records Removed      :     6
+  - Invalid Status Records Removed    :     1
+  - Formatted Statuses Normalized     :     5
+  - Total Records Excluded            :    16
+  - Final Retained Valid Records      :   134 (89.33%)
+  - Clean Feature Matrix Shape        : [134, 3]
+
+[STEP 3] Inspecting Array Metadata & Computing Descriptive Statistics...
+Array Anatomy: Shape=(134, 3), Dtype=float64, Dimensions=2, Size=402, Memory=3216 bytes
+
+Descriptive Statistics (Feature-Wise):
+Feature        |     Mean |      Std |      Min |   Median |      Max
+-----------------------------------------------------------------
+temperature    |    24.33 |     1.69 |    20.24 |    24.29 |    30.33
+humidity       |    55.13 |     5.09 |    42.17 |    54.74 |    69.53
+pressure       |  1013.33 |     3.52 |  1005.08 |  1013.54 |  1021.40
+
+[STEP 4] Demonstrating Slicing and Boolean Masking...
+First 3 rows slice (Shape: (3, 3)):
+[[  25.11   54.21 1019.3 ]
+ [  22.42   49.82 1007.88]
+ [  26.     46.63 1016.27]]
+
+Boolean Masking Results:
+  - Temperature Mean Threshold : 24.33°C
+  - Readings Above Mean Temp   : 66 of 134 records
+  - Multi-Condition Matches    : 31 records (Temp > 24.5°C & Humidity < 55%)
+
+[STEP 5] Performing Matrix Operations & Covariance Analysis...
+Matrix A (2x2):
+[[1 2]
+ [3 4]]
+Matrix B (2x2):
+[[5 6]
+ [7 8]]
+Matrix Addition (A + B):
+[[ 6  8]
+ [10 12]]
+Matrix Transpose (A.T):
+[[1 3]
+ [2 4]]
+Matrix Product (A @ B):
+[[19 22]
+ [43 50]]
+
+Telemetry Feature Covariance Matrix (3x3):
+[[ 2.8619  0.6855 -0.0385]
+ [ 0.6855 26.1472 -3.5526]
+ [-0.0385 -3.5526 12.4502]]
+
+[STEP 6] Applying Column-Wise Z-Score Normalization via Broadcasting...
+Normalized Feature Means (Expected ~ 0.0): [ 0. -0.  0.]
+Normalized Feature Stds  (Expected ~ 1.0): [1. 1. 1.]
+
+[STEP 7] Exporting Cleaned Data and Summary Reports...
+Saved cleaned CSV (9,342 bytes) -> sensor_readings_cleaned.csv
+Round-trip export verification passed: reloaded CSV matches in-memory arrays within atol=1e-4 tolerance.
+Saved JSON summary report (1,950 bytes) -> cleaning_summary.json
+
+===========================================================================
+PIPELINE EXECUTED SUCCESSFULLY!
+===========================================================================
+
+--------------------------------------------------------------------------------
+COMMAND 2: COMPREHENSIVE AUTOMATED TEST SUITE
+--------------------------------------------------------------------------------
+Command             : python weekly-activities/W1D3/src/data_validation.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush
+Exit Status         : 0 (SUCCESS)
+
+Validation Summary:
+- Category 1 (Dataset Loading & Schema Validation)       : 12 passed / 12 executed
+- Category 2 (Data Cleaning & Audit Accounting)          : 13 passed / 13 executed
+- Category 3 (NumPy Array Operations & Linear Algebra)   : 20 passed / 20 executed
+- Category 4 (Export Artifacts & Round-Trip Validation)  :  6 passed /  6 executed
+Total Tests Executed : 51
+Total Tests Passed   : 51
+Total Tests Failed   : 0
+Final Verdict        : ALL 51 VALIDATION CHECKS PASSED SUCCESSFULLY!
+
+--------------------------------------------------------------------------------
+GENERATED ARTIFACTS VERIFICATION
+--------------------------------------------------------------------------------
+1. Cleaned CSV Dataset:
+   - Path   : weekly-activities/W1D3/data/processed/sensor_readings_cleaned.csv
+   - Status : Present & Verified
+   - Size   : 9,342 bytes
+   - Content: 134 valid rows × 5 features (timestamp, temperature, humidity, pressure, device_status)
+
+2. Cleaning Summary JSON:
+   - Path   : weekly-activities/W1D3/data/processed/cleaning_summary.json
+   - Status : Present & Verified
+   - Size   : 1,950 bytes
+   - Invariants Verified: 150 raw records = 16 dropped + 134 retained
+
+3. Offline CIA Review Reference:
+   - Path   : weekly-activities/W1D3/evidence/03_CIA_review_reference.html
+   - Path   : weekly-activities/W1D3/evidence/03_CIA_review_reference.png
+   - Status : Present & Verified (1852 × 2800 px, 471,285 bytes)
+
+--------------------------------------------------------------------------------
+GUI SCREENSHOT GAP ASSESSMENT (AGENT SANDBOX BOUNDARY)
+--------------------------------------------------------------------------------
+Note: This execution was executed directly within the active repository virtual
+environment using the documented entry points. Because the background agent process
+runs within a non-interactive terminal session without GUI robot control over the
+host desktop's visual window manager, direct window capture of the VS Code user
+interface cannot be taken autonomously without user desktop interaction.
+In accordance with task constraints ("Never create simulated VS Code screenshots"),
+no artificial mockups or HTML-based editor simulators were fabricated.
+================================================================================
