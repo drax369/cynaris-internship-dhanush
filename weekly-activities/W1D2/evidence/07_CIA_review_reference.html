@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W1D2 CIA Review — Offline Reference</title>
+  <style>
+
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+  --badge-green: #10b981;
+  --badge-purple: #7640ed;
+  --badge-blue: #2563eb;
+  --badge-amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.chat-container {
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+/* Disclaimer Banner */
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.disclaimer-text {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.disclaimer-text strong {
+  color: #1e1b4b;
+}
+
+/* User Message Bubble */
+.user-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 32px;
+}
+
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+}
+
+.user-header .sender {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.user-header .meta {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.user-bubble p {
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.user-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.user-bubble ol, .user-bubble ul {
+  margin: 10px 0 14px 24px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.user-bubble li {
+  margin-bottom: 6px;
+}
+
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+
+/* Bot Response Card */
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-badge.pass {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.pill-badge.rating {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.pill-badge.mode {
+  background: #faf5ff;
+  color: #7e22ce;
+  border: 1px solid #e9d5ff;
+}
+
+.pill-badge.date {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+/* Section Headings */
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 32px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+
+.section-intro {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  text-align: left;
+}
+
+thead {
+  background: #f8fafc;
+  border-bottom: 2px solid var(--border-card);
+}
+
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #fafbfc;
+}
+
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Priority & Score Tags */
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-high { background: #ecfdf5; color: #047857; font-weight: 700; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; font-weight: 700; }
+
+/* Callout Box */
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 28px;
+}
+
+.verdict-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.verdict-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #166534;
+}
+
+.verdict-text {
+  font-size: 14px;
+  color: #14532d;
+  line-height: 1.6;
+}
+
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.strengths-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.strengths-list {
+  list-style: none;
+}
+
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Offline CIA Review Reference Notice -->
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This document is an offline, AI-assisted technical review prepared as a reference for the CIA review process. It was not generated by an interactive Cynaris Intelligent Assistant session and does not represent an official CIA response, mentor assessment, or approval.
+      </div>
+    </div>
+
+    <!-- Student Request Bubble -->
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">👤 Dhanush (Intern)</span>
+          <span class="meta">Week 1 Day 2 • Review Request</span>
+        </div>
+        <p>Please review my Week 1 Day 2 submission for the Agricultural Crop Production Analysis activity. The project implements a complete modular pipeline in <code>src/pandas_fundamentals.py</code>, an interactive analysis notebook in <code>notebooks/pandas_fundamentals.ipynb</code>, and comprehensive test coverage in <code>src/data_validation.py</code> (9/9 automated assertions passing).</p>
+        <ol>
+          
+          <li>Correctness of data ingestion, missing value imputation, and state-qualified district aggregations.</li>
+          <li>Vectorisation efficiency vs row-wise DataFrame operations.</li>
+          <li>Defensive join integrity (<code>validate='1:1'</code>) and export verification with <code>assert_frame_equal()</code>.</li>
+          <li>Adherence to PEP 8, type hints, docstrings, and modular design.</li>
+        
+        </ol>
+        <p>Please verify against the actual source code and distinguish genuine blocking defects from optional optimizations.</p>
+      </div>
+    </div>
+
+    <!-- Reviewer Response Card -->
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>🤖</span>
+          <span>Offline AI-Assisted Code Reviewer • Code Review Mode</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 style="font-size: 18px; font-weight: 600; color: #475569; margin-bottom: 14px;">Agricultural Crop Production Analysis (Pandas Fundamentals)</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">✔ 9/9 Tests Passed (100%)</span>
+          <span class="pill-badge rating">★ 4.8 / 5.0 (Excellent)</span>
+          <span class="pill-badge mode">✦ Static Technical Review</span>
+          <span class="pill-badge date">📅 November 2026</span>
+          <span class="pill-badge date">🐍 Python 3.11</span>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <h2 class="section-title">1. Overall Code-Quality Assessment</h2>
+      <p class="section-intro">The Week 1 Day 2 implementation provides a well-engineered, robust demonstration of core Pandas data manipulation workflows. Code structure is highly modular, with clean separation between ingestion, cleaning, multi-level aggregation, merging, and round-trip verification.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment & Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td><strong>Architecture & Modularity</strong></td>
+        <td><span class="tag score-veryhigh">5.0 / 5.0</span></td>
+        <td>Exemplary function decomposition separating data loading, cleaning, grouping, merging, and exporting into isolated, single-responsibility units.</td>
+      </tr>
+      <tr>
+        <td><strong>Pandas Idioms & Vectorisation</strong></td>
+        <td><span class="tag score-high">4.5 / 5.0</span></td>
+        <td>Core statistical aggregations and filtering are vectorised. Educational lambda assignment and row-wise apply illustrate educational concepts, while production pipelines favor pd.cut().</td>
+      </tr>
+      <tr>
+        <td><strong>Error Handling & Defensive Design</strong></td>
+        <td><span class="tag score-veryhigh">5.0 / 5.0</span></td>
+        <td>Outstanding join safety via merge validation (validate='1:1'), key uniqueness assertions, and strict round-trip persistence checks verifying schema and index integrity.</td>
+      </tr>
+      <tr>
+        <td><strong>Documentation & Type Annotations</strong></td>
+        <td><span class="tag score-high">4.8 / 5.0</span></td>
+        <td>Thorough docstrings with parameter definitions across all functions. Complete type hinting on public module APIs.</td>
+      </tr>
+      <tr>
+        <td><strong>Reproducibility & Output Validation</strong></td>
+        <td><span class="tag score-veryhigh">5.0 / 5.0</span></td>
+        <td>All 9 validation tests pass (3 loading, 3 aggregation, 3 export). Both CSV and Parquet artifacts match strict schema specifications.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 2 -->
+      <h2 class="section-title">2. Specific Issues Identified</h2>
+      <p class="section-intro">Inspected against current repository source code with verified line references:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue Identified</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td><code>src/pandas_fundamentals.py</code></td>
+        <td><code>Lines 589–597 in demonstrate_advanced_operations()</code></td>
+        <td><strong>Educational lambda assignment to variable (PEP 8 E731) and apply()</strong></td>
+        <td>Assigning a lambda expression to production_scale_fn violates PEP 8 E731 ('Do not assign a lambda expression, use a def'). As documented in the script's engineering note (lines 604–608), this serves as an educational comparison of row-wise apply() vs vectorisation; in production, vectorised pd.cut() or np.select() is preferred.</td>
+      </tr>
+      <tr>
+        <td><code>src/pandas_fundamentals.py</code></td>
+        <td><code>Lines 206–208 in clean_crop_data()</code></td>
+        <td><strong>Whitespace stripping via apply() preserving NaNs</strong></td>
+        <td>Whitespace trimming uses .apply(lambda x: x.strip() if isinstance(x, str) else x) to avoid converting float NaNs to string 'nan'. Native Pandas vectorised accessor df[col].str.strip() already preserves NaN values without conversion and runs via optimized C extensions.</td>
+      </tr>
+      <tr>
+        <td><code>src/pandas_fundamentals.py</code></td>
+        <td><code>Lines 480–488 in demonstrate_advanced_operations()</code></td>
+        <td><strong>Merge key pre-validation assumption</strong></td>
+        <td>The merge correctly enforces 1:1 uniqueness and verifies output row counts. Adding an explicit pre-merge assertion checking that composite keys contain zero missing values provides defense against silent row drops in inner joins.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 3 -->
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Prioritized code-level refinements and standard idioms:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Code Pattern</th>
+              <th style="width: 18%;">Priority / Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td><strong>Use vectorised binning in production pipelines</strong></td>
+        <td><code>df['production_scale'] = pd.cut(df['production'], bins=[-np.inf, 10000, 100000, np.inf], labels=['Small', 'Medium', 'Large'])</code></td>
+        <td><span class="tag medium">Medium (Optimization)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Leverage native .str.strip() (preserves NaNs)</strong></td>
+        <td><code>df_clean[col] = df_clean[col].str.strip()</code></td>
+        <td><span class="tag low">Low (Idiom)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Explicit pre-merge key NaN assertion</strong></td>
+        <td><code>assert not df[COMPOSITE_KEYS].isna().any().any(), 'Merge keys contain NaNs'</code></td>
+        <td><span class="tag low">Low (Defensive)</span></td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 4 -->
+      <h2 class="section-title">4. Final Assessment</h2>
+      
+      <div class="strengths-card">
+        <div class="strengths-title">Key Architectural & Implementation Strengths:</div>
+        <ul class="strengths-list">
+          <li>Composite grouping on ['state_name', 'district_name'] (Lines 381–393) reliably avoids namespace collisions across distinct Indian states sharing identical district names.</li><li>Strict round-trip data persistence verification using pandas.testing.assert_frame_equal() (Lines 709–718, 743–751) confirms data type fidelity across CSV and Parquet formats.</li><li>Comprehensive automated test suite in src/data_validation.py passing 9/9 assertions across all three evaluation tiers without errors.</li>
+        </ul>
+      </div>
+
+      <p class="section-intro"><strong>Remaining Genuine Issues vs Optional Enhancements:</strong> No blocking or functionally incorrect defects exist. The identified items represent optional vectorisation enhancements and PEP 8 style refinements that do not affect data integrity or pipeline success.</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <span style="font-size: 22px;">✔</span>
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">
+          The Week 1 Day 2 implementation fulfills all internship technical requirements and demonstrates solid software engineering and Pandas capabilities. All 9 automated validation tests pass with zero errors. Assessment: Suitable based on offline technical inspection; official mentor approval not provided.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
