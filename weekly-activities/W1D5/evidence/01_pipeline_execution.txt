@@ -1,0 +1,98 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-11-23 17:17:17 UTC
+Command      : python src/main.py
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5
+Exit Code    : 0
+================================================================================
+
+================================================================================
+W1D5 — DATA VISUALISATION PIPELINE: MATPLOTLIB & SEABORN
+================================================================================
+
+[STEP 1] Ingesting and Profiling Wine Recognition Dataset...
+  - Dataset Source        : sklearn.datasets.load_wine(as_frame=True)
+  - Dataset Dimensions    : 178 rows x 15 columns
+  - Feature Count         : 13 numerical features
+  - Target Column         : target (0, 1, 2)
+  - Total Missing Values  : 0
+  - Duplicate Records     : 0
+  - Target Class Distribution:
+      * class_0   :  59 samples (33.15%)
+      * class_1   :  71 samples (39.89%)
+      * class_2   :  48 samples (26.97%)
+
+[STEP 2] Performing Statistical and Correlation Analysis...
+  - Top 3 Strongest Positive Correlations:
+      * total_phenols                vs flavanoids                  : r = +0.8646
+      * flavanoids                   vs od280/od315_of_diluted_wines: r = +0.7872
+      * total_phenols                vs od280/od315_of_diluted_wines: r = +0.6999
+
+  - Top 3 Strongest Negative Correlations:
+      * malic_acid                   vs hue                         : r = -0.5613
+      * flavanoids                   vs nonflavanoid_phenols        : r = -0.5379
+      * color_intensity              vs hue                         : r = -0.5218
+
+  - Selected Feature Means Grouped by Wine Class:
+      * flavanoids      : class_0 =    2.98 | class_1 =    2.08 | class_2 =    0.78
+      * proline         : class_0 = 1115.71 | class_1 =  519.51 | class_2 =  629.90
+      * color_intensity : class_0 =    5.53 | class_1 =    3.09 | class_2 =    7.40
+      * alcohol         : class_0 =   13.74 | class_1 =   12.28 | class_2 =   13.15
+
+  - Exported Summary JSON : data/processed/visualization_summary.json
+
+[STEP 3] Generating Publication-Quality Visualizations...
+  - Output Directory      : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5\evidence\plots
+  - Total Plots Created   : 10
+  - Matplotlib Figures:
+      * Single Feature Dist : matplotlib_feature_distribution.png
+      * Multi-panel Subplots: matplotlib_multipanel_distributions.png
+      * Class Scatter Plot  : matplotlib_scatter_class_separation.png
+      * Annotated Clusters  : matplotlib_annotated_scatter.png
+  - Seaborn Figures:
+      * Target Count Plot   : seaborn_class_countplot.png
+      * Correlation Heatmap : seaborn_correlation_heatmap.png
+      * Feature Box Plots   : seaborn_feature_boxplots.png
+      * Feature Violin Plots: seaborn_feature_violinplots.png
+      * Selected Pair Plot  : seaborn_pairplot_subset.png
+      * Class Mean Profiles : seaborn_class_mean_profiles.png
+
+================================================================================
+FIVE EVIDENCE-BASED EMPIRICAL OBSERVATIONS
+================================================================================
+
+[Observation 1] Flavanoids Distribution Differences Across Wine Classes
+  Finding       : Flavanoid measurements show substantial distribution differences across the three wine classes, with Class 0 exhibiting the highest values and Class 2 showing the lowest values, while Class 1 displays intermediate values that partially overlap both classes.
+  Evidence      : Class 0 has a mean flavanoids value of 2.98 (std: 0.40, range: 2.19 to 3.93). Class 1 has a mean of 2.08 (std: 0.71, range: 0.57 to 5.08). Class 2 has a mean of 0.78 (std: 0.29, range: 0.34 to 1.57). While the interquartile ranges of Class 0 (2.68 to 3.24) and Class 2 (0.58 to 0.96) are distinct, Class 1 spans a broad range that overlaps both.
+  Interpretation: The measured flavanoid levels provide strong group-level contrast between Class 0 and Class 2 in this sample. However, the wide dispersion of Class 1 indicates that flavanoids alone do not provide complete boundary separation across all three classes simultaneously.
+  Limitations   : These numerical values are observational measurements from 178 bottled samples from a single region. The dataset metadata available through scikit-learn does not specify measurement units for these numerical attributes. Furthermore, the dataset does not provide records on grape skin maceration or processing methods.
+
+[Observation 2] Positive Linear Association Between Total Phenols and Flavanoids
+  Finding       : Total phenols and flavanoids exhibit a strong positive linear correlation across the 178 wine samples, representing the highest bivariate correlation among all feature pairs in the dataset.
+  Evidence      : The Pearson correlation coefficient between total_phenols and flavanoids is r = +0.8646 (sample size n = 178). In addition, flavanoids correlate positively with od280/od315_of_diluted_wines (r = +0.7872) and proanthocyanins (r = +0.6527), while total phenols correlate with od280/od315_of_diluted_wines at r = +0.6999.
+  Interpretation: The strong positive correlation indicates that samples with higher total_phenols measurements also tend to have higher flavanoids measurements. This describes an association in the observed dataset and does not establish a causal relationship.
+  Limitations   : Bivariate correlation measures linear association only and cannot determine whether one compound regulates another. Furthermore, high collinearity (r > 0.85) means these two features share substantial common variance, which may affect coefficient stability in linear modeling.
+
+[Observation 3] Proline Measurement Differences Across Wine Classes
+  Finding       : Class 0 displays substantially higher average proline values compared to Class 1 and Class 2, though Class 1 and Class 2 show overlapping proline distributions.
+  Evidence      : Class 0 exhibits a mean proline value of 1115.71 (std: 221.52, range: 680.0 to 1680.0). In comparison, Class 1 has a mean of 519.51 (std: 157.21, range: 278.0 to 985.0) and Class 2 has a mean of 629.90 (std: 115.10, range: 415.0 to 880.0). Proline also exhibits a moderate positive correlation with alcohol (r = +0.6437).
+  Interpretation: Class 0 exhibits a substantially higher mean proline measurement than Classes 1 and 2. However, the observed ranges overlap, so proline alone does not provide complete separation between these groups.
+  Limitations   : The dataset does not record viticultural factors such as vineyard fertilization, vine water status, or fermentation parameters. Consequently, the observed proline differences cannot be definitively assigned to genetic factors versus environmental or vinification conditions.
+
+[Observation 4] Negative Linear Association Between Color Intensity and Hue
+  Finding       : Color intensity and hue show a moderate negative linear correlation across the dataset, with Class 2 samples characterized by higher color intensity and lower hue values compared to Class 1.
+  Evidence      : The Pearson correlation coefficient between color_intensity and hue is r = -0.5218 across all 178 samples. Class 2 exhibits the highest mean color intensity of 7.40 (std: 2.31, range: 3.08 to 13.00) and the lowest mean hue of 0.68 (std: 0.11). Conversely, Class 1 exhibits a lower mean color intensity of 3.09 (std: 0.92) and a higher mean hue of 1.06 (std: 0.20). Malic acid also correlates negatively with hue at r = -0.5613.
+  Interpretation: The inverse relationship indicates that samples with greater color intensity generally register lower hue values. This contrast is particularly evident when comparing Class 2 and Class 1, reflecting distinct optical absorbance characteristics between these groups.
+  Limitations   : Optical absorbance and color metrics in wine are influenced by sample age, bottle storage temperature, and dissolved oxygen exposure. The dataset contains no records of sample vintage, storage duration, or measurement conditions.
+
+[Observation 5] Alcohol, Ash Alkalinity, and Color Intensity Differences Across Wine Classes
+  Finding       : Class 1 is characterized by lower mean alcohol content and lower mean color intensity, along with a mean ash alkalinity that is higher than Class 0 but lower than Class 2.
+  Evidence      : Class 1 has a mean alcohol value of 12.28 (std: 0.54), compared to 13.74 (std: 0.46) for Class 0 and 13.15 (std: 0.53) for Class 2. Class 1 also has the lowest mean color intensity of 3.09 (std: 0.92) and a mean alcalinity_of_ash of 20.24 (std: 3.35), compared to 17.04 (std: 2.55) for Class 0 and 21.42 (std: 2.26) for Class 2.
+  Interpretation: Class 1 has higher mean ash alkalinity (20.24) than Class 0 (17.04), but lower mean ash alkalinity than Class 2 (21.42). Combined with lower alcohol and lower color intensity, this provides a descriptive multivariate chemical profile distinguishing Class 1 within this dataset.
+  Limitations   : Because the dataset lacks information on grape harvest maturity, sugar levels at harvest, or vinification techniques, these chemical differences cannot be attributed to specific winemaking decisions or growing conditions.
+
+================================================================================
+>>> W1D5 VISUALIZATION PIPELINE COMPLETED SUCCESSFULLY! <<<
+================================================================================

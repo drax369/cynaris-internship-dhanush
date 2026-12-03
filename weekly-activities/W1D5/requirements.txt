@@ -1,0 +1,12 @@
+# Cynaris Solutions AI/ML Internship — Week 1 Day 5: Data Visualisation
+# Minimal requirements for Matplotlib, Seaborn, scikit-learn, and Jupyter execution
+
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scikit-learn>=1.3.0
+pillow>=10.0.0
+jupyter>=1.0.0
+nbclient>=0.8.0
+nbformat>=5.9.0

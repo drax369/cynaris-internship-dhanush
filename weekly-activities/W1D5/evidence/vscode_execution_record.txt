@@ -1,0 +1,87 @@
+================================================================================
+VS CODE INTEGRATED TERMINAL EXECUTION RECORD — W1D5
+================================================================================
+Activity            : Week 1 Day 5 (W1D5)
+Topic               : Data Visualization — Matplotlib & Seaborn (Wine Dataset)
+Timestamp (UTC)     : 2026-11-23 19:47:30 UTC
+Timestamp (Local)   : 2026-11-24 01:17:30 IST
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5
+Python Environment  : .venv (Python 3.11.9)
+Python Executable   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Documented Reference: weekly-activities/W1D5/README.md
+
+--------------------------------------------------------------------------------
+COMMAND 1: PIPELINE MAIN EXECUTION
+--------------------------------------------------------------------------------
+Command             : python src/main.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5
+Exit Status         : 0 (SUCCESS)
+
+Execution Output Summary:
+- Dataset Source        : scikit-learn load_wine / data/raw/wine.csv (178 rows × 15 columns)
+- Schema Invariants     : 13 continuous chemical features (float64), target (int64), target_name (string/object)
+- Data Quality          : 0 missing values across all 15 columns; 0 duplicate records
+- Target Class Counts   : class_0: 59 (33.15%), class_1: 71 (39.89%), class_2: 48 (26.97%)
+- Key Statistical Discriminators:
+  * Ash Alkalinity Means: class_0: 17.04, class_1: 20.24, class_2: 21.42 (class_1 is higher than class_0, lower than class_2)
+  * Flavanoids Means    : class_0: 2.98, class_1: 2.08, class_2: 0.78
+  * Proline Ranges      : class_0: 680–1680 (mean 1115.71), class_1: 278–985 (mean 519.51), class_2: 415–880 (mean 629.90)
+                          (Substantially higher mean in class_0, but ranges overlap; proline alone does not provide complete separation)
+  * Correlation Extremes: Max positive: total_phenols & flavanoids (r = +0.8646, strictly statistical association)
+                          Min negative: malic_acid & hue (r = -0.5613)
+- Empirical Observations: 5 tripartite empirical observations (Finding, Significance, Limitations)
+- Generated Figures     : 10 publication-quality Wine EDA figures saved to evidence/plots/
+- Exported Data Artifacts:
+  * data/raw/wine.csv (13,876 bytes)
+  * data/processed/visualization_summary.json (21,927 bytes)
+
+--------------------------------------------------------------------------------
+COMMAND 2: COMPREHENSIVE AUTOMATED TEST SUITE
+--------------------------------------------------------------------------------
+Command             : python src/data_validation.py
+Working Directory   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5
+Exit Status         : 0 (SUCCESS)
+
+Validation Summary:
+- Category 1: Dataset Ingestion & Schema Invariants        : 6 passed / 6 executed
+- Category 2: Statistical Rigor & Observation Completeness : 6 passed / 6 executed
+- Category 3: Visualization Artifacts Verification (Pillow): 10 passed / 10 executed
+- Category 4: Notebook Execution & Artifact Invariants     : 4 passed / 4 executed
+Total Tests Executed : 26
+Total Tests Passed   : 26
+Total Tests Failed   : 0
+Final Verdict        : ALL 26 VALIDATION CHECKS PASSED SUCCESSFULLY!
+
+--------------------------------------------------------------------------------
+GENERATED ARTIFACTS VERIFICATION
+--------------------------------------------------------------------------------
+1. Raw / Cleaned CSV Dataset:
+   - Path   : weekly-activities/W1D5/data/raw/wine.csv
+   - Status : Present & Verified (13,876 bytes, 178 rows × 15 columns)
+
+2. Statistical JSON Summary:
+   - Path   : weekly-activities/W1D5/data/processed/visualization_summary.json
+   - Status : Present & Verified (21,927 bytes)
+
+3. Visual Artifacts (evidence/plots/ — 11 files verified via Pillow):
+   - Matplotlib Visualizations (4):
+     * matplotlib_feature_distribution.png     : 2400 × 1500 px (162,640 bytes)
+     * matplotlib_multipanel_distributions.png : 4500 × 2700 px (608,273 bytes)
+     * matplotlib_scatter_class_separation.png : 2700 × 1800 px (226,173 bytes)
+     * matplotlib_annotated_scatter.png        : 3000 × 1950 px (345,803 bytes)
+   - Seaborn Visualizations (6):
+     * seaborn_class_countplot.png             : 2100 × 1500 px (96,954 bytes)
+     * seaborn_correlation_heatmap.png         : 3300 × 2700 px (643,124 bytes)
+     * seaborn_feature_boxplots.png            : 3600 × 2700 px (407,980 bytes)
+     * seaborn_feature_violinplots.png         : 4500 × 1500 px (353,973 bytes)
+     * seaborn_pairplot_subset.png             : 3308 × 2824 px (1,975,662 bytes)
+     * seaborn_class_mean_profiles.png         : 3600 × 1800 px (189,091 bytes)
+   - Portal Starter Notebook Plot (1):
+     * training_curves.png                     : 4200 × 1500 px (294,633 bytes)
+
+4. Offline CIA Review Reference:
+   - Path   : weekly-activities/W1D5/evidence/03_CIA_review_reference.html (18,311 bytes)
+   - Path   : weekly-activities/W1D5/evidence/03_CIA_review_reference.png (485,672 bytes, 1852 × 2800 px)
+   - Status : Present & Verified (offline reference disclaimer applied)
+
+================================================================================

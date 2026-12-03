@@ -1,0 +1,82 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-11-23 17:17:27 UTC
+Command      : python src/data_validation.py
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\weekly-activities\W1D5
+Exit Code    : 0
+================================================================================
+
+================================================================================
+RUNNING W1D5 COMPREHENSIVE AUTOMATED TEST SUITE
+================================================================================
+
+--- Category 1: Dataset Ingestion & Schema Invariants ---
+[PASSED] Test 1.1: Raw CSV File Existence & Non-Empty
+       Details: File exists (13,876 bytes).
+[PASSED] Test 1.2: Exact Row Count Integrity
+       Details: Dataset contains exactly 178 records.
+[PASSED] Test 1.3: Column Count and Name Completeness
+       Details: All 15 columns verified (13 features + target + target_name).
+[PASSED] Test 1.4: Zero Missing Values Across All Features
+       Details: Confirmed 0 null values across all 15 columns.
+[PASSED] Test 1.5: Target Class Distribution Integrity
+       Details: Verified class counts: Class 0=59, Class 1=71, Class 2=48.
+[PASSED] Test 1.6: Valid Data Types
+       Details: 13 features are float64, target is int64, target_name is string/object.
+
+--- Category 2: Statistical Rigor & Observation Completeness ---
+[PASSED] Test 2.1: Visualization Summary JSON Validity & Schema
+       Details: JSON is valid and contains all required root keys.
+[PASSED] Test 2.2: Descriptive Statistics Completeness
+       Details: Descriptive statistics present for all 13 features.
+[PASSED] Test 2.3: Pearson Correlation Matrix Validity & Boundedness
+       Details: 13x13 matrix verified with all correlation values bounded within [-1, +1].
+[PASSED] Test 2.4: Extremal Correlation Pair Calculations
+       Details: Verified max positive (total_phenols/flavanoids: 0.8646) and min negative (malic_acid/hue: -0.5613).
+[PASSED] Test 2.5: Five Empirical Observations Completeness & Schema Rigor
+       Details: All 5 observations contain complete title, finding, numerical evidence, interpretation, and limitations.
+[PASSED] Test 2.6: Grouped Class Means Accuracy for Key Discriminators
+       Details: Verified class means (C0 flavanoids: 2.9824, C2: 0.7815; C0 proline: 1115.7119, C1: 519.507).
+
+--- Category 3: Visualization Artifacts Verification (Pillow) ---
+[PASSED] Test 3.1: Matplotlib Feature Distribution Plot (Pillow)
+       Details: matplotlib_feature_distribution.png (2400x1500, 162,640 bytes, pixel variance confirmed)
+[PASSED] Test 3.2: Matplotlib Multi-Panel Distributions Plot (Pillow)
+       Details: matplotlib_multipanel_distributions.png (4500x2700, 608,273 bytes, pixel variance confirmed)
+[PASSED] Test 3.3: Matplotlib Class Separation Scatter Plot (Pillow)
+       Details: matplotlib_scatter_class_separation.png (2700x1800, 226,173 bytes, pixel variance confirmed)
+[PASSED] Test 3.4: Matplotlib Annotated Clusters Scatter Plot (Pillow)
+       Details: matplotlib_annotated_scatter.png (3000x1950, 345,803 bytes, pixel variance confirmed)
+[PASSED] Test 3.5: Seaborn Target Count Plot (Pillow)
+       Details: seaborn_class_countplot.png (2100x1500, 96,954 bytes, pixel variance confirmed)
+[PASSED] Test 3.6: Seaborn Correlation Heatmap (Pillow)
+       Details: seaborn_correlation_heatmap.png (3300x2700, 643,124 bytes, pixel variance confirmed)
+[PASSED] Test 3.7: Seaborn Feature Box Plots (Pillow)
+       Details: seaborn_feature_boxplots.png (3600x2700, 406,963 bytes, pixel variance confirmed)
+[PASSED] Test 3.8: Seaborn Feature Violin Plots (Pillow)
+       Details: seaborn_feature_violinplots.png (4500x1500, 353,973 bytes, pixel variance confirmed)
+[PASSED] Test 3.9: Seaborn Selected Pair Plot Subset (Pillow)
+       Details: seaborn_pairplot_subset.png (3308x2824, 1,975,662 bytes, pixel variance confirmed)
+[PASSED] Test 3.10: Seaborn Standardized Class Profiles (Pillow)
+       Details: seaborn_class_mean_profiles.png (3600x1800, 189,091 bytes, pixel variance confirmed)
+
+--- Category 4: Notebook Execution & Artifact Invariants ---
+[PASSED] Test 4.1: Portal Starter Training Curves Plot (Pillow)
+       Details: training_curves.png (4200x1500, 294,633 bytes, pixel variance confirmed)
+[PASSED] Test 4.2: Main Notebook Execution & Cell Invariants
+       Details: 18 total cells, 11 code cells executed with sequential counts and 0 errors.
+[PASSED] Test 4.3: Starter Notebook Execution & Cell Invariants
+       Details: 5 total cells, 1 code cell executed with valid outputs and 0 errors.
+[PASSED] Test 4.4: Cleaned CSV Round-Trip Reload Value Equality
+       Details: 178x15 round-trip reload verified with 100% column value equality.
+
+================================================================================
+VALIDATION SUMMARY
+================================================================================
+Total Tests Executed : 26
+Tests Passed         : 26
+Tests Failed         : 0
+
+>>> ALL 26 VALIDATION CHECKS PASSED SUCCESSFULLY! <<<
