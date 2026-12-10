@@ -1,0 +1,104 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-12-10 19:06:41 UTC
+Commands     : python -m src.data_validation && python -m pytest -v
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1
+Exit Codes   : data_validation=0, pytest=0
+Live Artifact Isolation Check: PASSED (0 live files modified by pytest)
+================================================================================
+
+================================================================================
+RUNNING W2D1 COMPREHENSIVE VALIDATION SUITE
+================================================================================
+[PASSED] Test 1.1: Raw CSV Exists & Non-Empty
+       Details: Exists (1,635 bytes)
+[PASSED] Test 1.2: Raw Schema, 8 Missing Study Hours & Valid Grades
+       Details: Shape=(80, 6), study_hrs nulls=8, grades=['A', 'B', 'C', 'F']
+[PASSED] Test 2.1: Processed CSV Complete & Zero Residual Predictor Nulls
+       Details: Rows=80, Cols=19, train=64, test=16, study_hrs nulls=0
+[PASSED] Test 2.2 (encoding_summary.json): Schema & Content Validity
+       Details: Valid JSON with 4 root keys
+[PASSED] Test 2.2 (scaling_summary.json): Schema & Content Validity
+       Details: Valid JSON with 6 root keys
+[PASSED] Test 2.2 (feature_selection_summary.json): Schema & Content Validity
+       Details: 5 selected features: ['study_hrs', 'midterm', 'student_profile_Light_Engagement', 'student_profile_Task_Oriented', 'student_profile_Focused_Scholar']; target leakage prevented=True
+[PASSED] Test 2.2 (pipeline_summary.json): Schema & Content Validity
+       Details: Valid JSON with 12 root keys
+[PASSED] Test 3.1: Plot Verification (original_distributions.png)
+       Details: original_distributions.png (3869x2658, 428,182 bytes, pixel variance confirmed)
+[PASSED] Test 3.2: Plot Verification (standard_scaler_distributions.png)
+       Details: standard_scaler_distributions.png (3869x2658, 391,776 bytes, pixel variance confirmed)
+[PASSED] Test 3.3: Plot Verification (minmax_scaler_distributions.png)
+       Details: minmax_scaler_distributions.png (3869x2658, 421,023 bytes, pixel variance confirmed)
+[PASSED] Test 3.4: Plot Verification (robust_scaler_distributions.png)
+       Details: robust_scaler_distributions.png (3869x2658, 410,856 bytes, pixel variance confirmed)
+[PASSED] Test 3.5: Plot Verification (scaling_comparison.png)
+       Details: scaling_comparison.png (4170x2657, 249,520 bytes, pixel variance confirmed)
+[PASSED] Test 3.6: Plot Verification (feature_selection_scores.png)
+       Details: feature_selection_scores.png (3549x2067, 243,524 bytes, pixel variance confirmed)
+[PASSED] Test 3.7: Plot Verification (selected_features.png)
+       Details: selected_features.png (4469x2657, 703,654 bytes, pixel variance confirmed)
+[PASSED] Test 4.1: Executed Notebook Integrity
+       Details: 17 total cells, 9 code cells, sequential counts=True, errors=0, mode=saved outputs inspection
+
+================================================================================
+VALIDATION SUMMARY
+================================================================================
+Total Checks Executed : 15
+Checks Passed         : 15
+Checks Failed         : 0
+
+>>> ALL W2D1 VALIDATION CHECKS PASSED SUCCESSFULLY! <<<
+
+================================================================================
+PYTEST VERIFICATION OUTPUT
+================================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 31 items
+
+tests/test_data_validation.py::test_raw_dataset_dimensions_and_reproducibility PASSED [  3%]
+tests/test_data_validation.py::test_missing_value_and_grade_invariants PASSED [  6%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-study_hrs0] PASSED [  9%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-study_hrs1] PASSED [ 12%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-assignments] PASSED [ 16%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-midterm] PASSED [ 19%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-age] PASSED [ 22%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-final_score] PASSED [ 25%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-Invalid grade] PASSED [ 29%]
+tests/test_data_validation.py::test_validate_raw_dataset_rejects_corruptions[<lambda>-Inconsistent grade] PASSED [ 32%]
+tests/test_data_validation.py::test_validate_raw_dataset_accepts_zero_lowest_score_with_f_grade PASSED [ 35%]
+tests/test_data_validation.py::test_category_engineering_boundaries_and_out_of_range PASSED [ 38%]
+tests/test_data_validation.py::test_split_validation_and_stratification PASSED [ 41%]
+tests/test_data_validation.py::test_assign_student_profile_rejects_unimputed_study_hrs PASSED [ 45%]
+tests/test_data_validation.py::test_train_only_imputation_and_zero_record_loss PASSED [ 48%]
+tests/test_data_validation.py::test_processed_csv_round_trip_fidelity PASSED [ 51%]
+tests/test_encoding.py::test_label_encoder_mapping_and_inverse PASSED    [ 54%]
+tests/test_encoding.py::test_label_encoder_blocks_unseen_test_class_or_uses_expected_classes PASSED [ 58%]
+tests/test_encoding.py::test_onehot_encoder_shape_and_unknown_category_handling PASSED [ 61%]
+tests/test_encoding.py::test_ordinal_encoder_preserves_explicit_domain_order PASSED [ 64%]
+tests/test_feature_selection.py::test_select_k_best_selects_five_and_prevents_leakage PASSED [ 67%]
+tests/test_feature_selection.py::test_select_k_best_rejects_k_greater_than_candidates PASSED [ 70%]
+tests/test_feature_selection.py::test_candidate_matrix_blocks_injected_target_leakage PASSED [ 74%]
+tests/test_feature_selection.py::test_end_to_end_pipeline_and_artifacts_isolated PASSED [ 77%]
+tests/test_pipeline_builder.py::test_unified_pipeline_fit_transform_and_parity PASSED [ 80%]
+tests/test_pipeline_builder.py::test_unified_pipeline_reproducibility_and_scaler_config PASSED [ 83%]
+tests/test_pipeline_builder.py::test_unified_pipeline_blocks_target_leakage_and_isolates_test PASSED [ 87%]
+tests/test_pipeline_builder.py::test_unified_pipeline_handles_unseen_categories_and_open_bounds PASSED [ 90%]
+tests/test_scaling.py::test_scaler_output_statistical_properties PASSED  [ 93%]
+tests/test_scaling.py::test_train_only_fitting_isolation_from_test_set PASSED [ 96%]
+tests/test_scaling.py::test_zero_variance_constant_column_scaling_is_finite PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_data_validation.py: 22 warnings
+tests/test_feature_selection.py: 22 warnings
+  C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+    artists = ax.bxp(**boxplot_kws)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 31 passed, 44 warnings in 18.87s =======================

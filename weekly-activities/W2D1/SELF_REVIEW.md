@@ -1,0 +1,27 @@
+# W2D1 — Self-Review & Quality Assurance Checklist
+
+## 1. Implementation & Quality Verification
+
+- [x] **Code quality & modularity:** Decoupled into `data_loader.py`, `data_validation.py`, `preprocessing.py`, `encoding.py`, `scaling.py`, `feature_selection.py`, `pipeline_builder.py`, `visualizations.py`, and `main.py` using `pathlib.Path` and clean type annotations.
+- [x] **Unified sklearn Pipeline (`pipeline_builder.py`):** Composes `TargetLeakageGuard`, `ColumnTransformer` (`SimpleImputer` + missing indicator), `StudentFeatureEngineer`, `ColumnTransformer` (`StandardScaler` + `OrdinalEncoder` + `OneHotEncoder(handle_unknown="ignore")`), and `SelectKBest(f_regression, k=5)` with full feature-name preservation and parity against imperative steps.
+- [x] **Branch & directory compliance:** Implemented strictly inside `weekly-activities/W2D1/` on active branch `feat/aiml-W2-dhanush`; W1D1–W1D5, `project-01`, and repository-root files left completely untouched.
+- [x] **Category boundaries & split safety:** Hardened `pd.cut` outer bins (`[-1, 2, 6, inf]`, `[0, 21, 24, inf]`) with missing/negative validation so out-of-range inputs (`assignments=11`, `age=29`) never produce `"nan"` strings; validated `0 < test_size < 1` and target-class coverage.
+- [x] **Encoding correctness:** Verified `LabelEncoder` on target `grade` (`{'A': 0, 'B': 1, 'C': 2, 'F': 3}` with unseen-class protection), `OneHotEncoder(handle_unknown="ignore")` on nominal `student_profile`, and `OrdinalEncoder` with explicit category order on `assignment_band` and `age_group`.
+- [x] **Scaling correctness:** Verified `StandardScaler`, `MinMaxScaler`, and `RobustScaler` fitted strictly on `X_train` (`n=64`), preserving original unscaled arrays, handling constant zero-variance columns cleanly, and demonstrating outlier sensitivity in an isolated toy vector.
+- [x] **Feature selection & correlation diagnostics:** Verified `SelectKBest(score_func=f_regression, k=5)` selects exactly 5 computed features from 11 valid candidate predictors and exports the 5x5 selected-feature Pearson correlation matrix (max off-diagonal `|r| = 0.5456` between `study_hrs` and `student_profile_Task_Oriented`).
+- [x] **Expanded validation & data leakage prevention:** Verified `train_test_split` runs first, target columns are rejected by both imperative and unified pipelines, and `validate_raw_dataset()` verifies `study_hrs > 0`, `assignments in [0, 9]`, `midterm in [0, 100]`, `final_score in [0, 100]`, `age in [19, 27]`, and `grade`-to-`final_score` consistency.
+- [x] **Documentation & Viva readiness:** Completed comprehensive `README.md` covering unified pipeline differences, expanded validation rules, correlation diagnostics, test isolation, and answers to all three viva questions.
+- [x] **Notebook execution:** Verified `notebooks/feature_engineering_encoding.ipynb` (`17` total cells, `9` code cells, sequential counts `1..9`, `0` errors) in both saved inspection and live `--execute-notebook` `nbclient` mode.
+- [x] **Test isolation & results:** Executed `python -m pytest -v` (`31/31` tests passed using shared `tests/conftest.py` fixtures and `tmp_path` isolation leaving live `data/` and `evidence/` untouched; `44` non-blocking upstream Seaborn/Matplotlib `MatplotlibDeprecationWarning` notices documented without suppression), `python -m src.data_validation` (`15/15` passed), and `python -m src.main` (`14/14` passed).
+- [x] **Evidence availability (logs, screenshots & plots):** Saved `evidence/01_pipeline_execution.txt`, `evidence/02_validation_results.txt`, `evidence/vscode_execution_record.txt` (UTF-8 with BOM), both CIA review records (`evidence/W2D1_CIA_review_interaction_1.md` and `evidence/W2D1_CIA_review_interaction_2.md`), 3 preserved baseline VS Code screenshots (`W2D1_pipeline_execution.png`, `W2D1_validation_results.png`, `W2D1_pytest_results.png`), 3 final post-correction VS Code screenshots (`W2D1_pipeline_execution_final.png`, `W2D1_validation_results_final.png`, `W2D1_pytest_results_final.png`), and 7 verified 300-DPI PNG plots in `evidence/plots/`.
+
+---
+
+## 2. Pending Manual Internship Steps (Not Yet Executed by User)
+
+- [x] **VS Code terminal screenshots:** Genuine baseline screenshots preserved (`W2D1_pipeline_execution.png`, `W2D1_validation_results.png`, `W2D1_pytest_results.png`) alongside final post-correction VS Code captures (`W2D1_pipeline_execution_final.png`, `W2D1_validation_results_final.png`, `W2D1_pytest_results_final.png`).
+- [x] **CIA Full Stack Mentor Mode review (Interactions 1 & 2):**
+  - Interaction 1 ([`evidence/W2D1_CIA_review_interaction_1.md`](evidence/W2D1_CIA_review_interaction_1.md)) returned **Conditional — Changes Requested Before Final Commit (Follow-Up Review Needed)** with 8 technical findings.
+  - All 8 findings were addressed and reassessed in Interaction 2 ([`evidence/W2D1_CIA_review_interaction_2.md`](evidence/W2D1_CIA_review_interaction_2.md)), which returned **PASS WITH WARNINGS — Ready for final commit**.
+- [ ] **Git staging & commits:** User to stage and commit changes (`feat: feature engineering — encoding and scaling` plus `docs: add W2D1 review and execution evidence`) — pending actual commits.
+- [x] **AI usage transparency:** AI assistance used strictly for modular scaffolding, review-driven corrections, documentation updates, and verification; all outputs, test counts, and plots verified against actual Python command execution.

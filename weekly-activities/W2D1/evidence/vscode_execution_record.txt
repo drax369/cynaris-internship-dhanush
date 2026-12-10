@@ -1,0 +1,25 @@
+﻿================================================================================
+EXECUTION RECORD — W2D1 (POST-CIA INTERACTION 1 CORRECTIONS)
+================================================================================
+Timestamp (UTC)      : 2026-12-10 19:06:41 UTC
+Working Directory    : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1
+Python Interpreter   : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Active Branch        : feat/aiml-W2-dhanush
+Documented Reference : weekly-activities/W2D1/README.md
+
+Commands Verified:
+1. python -m src.main            -> Exit Code 0 (14/14 artifact checks passed + unified sklearn Pipeline parity)
+2. python -m src.data_validation -> Exit Code 0 (15/15 validation checks passed)
+3. python -m pytest -v           -> Exit Code 0 (31/31 pytest checks passed, 44 upstream deprecation warnings, live artifacts untouched)
+4. feature_engineering_encoding.ipynb -> 17 total cells, 9 code cells, [1..9], 0 errors
+
+Genuine VS Code Screenshots Preserved (Baseline):
+- evidence/W2D1_pipeline_execution.png
+- evidence/W2D1_validation_results.png
+- evidence/W2D1_pytest_results.png
+
+Genuine VS Code Screenshots Captured (Final Post-Correction):
+- evidence/W2D1_pipeline_execution_final.png
+- evidence/W2D1_validation_results_final.png
+- evidence/W2D1_pytest_results_final.png
+================================================================================

@@ -1,0 +1,97 @@
+﻿================================================================================
+EXECUTION METADATA
+================================================================================
+Timestamp    : 2026-12-10 19:06:41 UTC
+Command      : python -m src.main
+Interpreter  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+Working Dir  : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1
+Exit Code    : 0
+================================================================================
+
+================================================================================
+W2D1 — FEATURE ENGINEERING & ENCODING PIPELINE
+================================================================================
+
+[STEP 1] Loading/Generating Raw Student Performance Dataset...
+  - CSV Path              : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1\data\raw\student_performance.csv
+  - Shape                 : 80 rows x 6 columns
+  - Missing Values        : study_hrs=8 (total=8)
+  - Grade Distribution    : {'F': 26, 'C': 23, 'B': 16, 'A': 15}
+
+[STEP 2] Validating Raw Dataset Schema & Domain Invariants...
+  - Validation Passed     : True (rows=80, cols=6)
+  - Verified Grade Labels : ['A', 'B', 'C', 'F']
+
+[STEP 3] Engineering Input-Only Categorical & Missingness Features...
+  - Added Features        : assignment_band, age_group, study_hrs_was_missing
+  - Assignment Band Counts: {'medium': 34, 'low': 26, 'high': 20}
+  - Age Group Counts      : {'25-27': 30, '22-24': 29, '19-21': 21}
+
+[STEP 4] Splitting Train/Test Sets (80/20, random_state=42) Prior to Fitting...
+  - Train Split Shape     : X_train=(64, 7), y_train=(64,)
+  - Test Split Shape      : X_test=(16, 7), y_test=(16,)
+
+[STEP 5] Fitting Median Imputer on Training Set & Deriving Student Profiles...
+  - Train Fitted Median   : 4.7 hours
+  - Missing Before -> After (Train): 7 -> 0
+  - Missing Before -> After (Test) : 1 -> 0
+  - Records Dropped       : 0 (100% retention)
+  - Train Profiles        : {'Focused_Scholar': 20, 'Intensive_Consistent': 20, 'Task_Oriented': 14, 'Light_Engagement': 10}
+
+[STEP 6] Demonstrating LabelEncoder, OneHotEncoder & OrdinalEncoder...
+  - LabelEncoder (grade)  : {'A': 0, 'B': 1, 'C': 2, 'F': 3}
+  - OneHotEncoder Columns : ['student_profile_Focused_Scholar', 'student_profile_Intensive_Consistent', 'student_profile_Light_Engagement', 'student_profile_Task_Oriented']
+  - Unseen Category Demo  : 'Unseen_Transfer_Student' -> [0.0, 0.0, 0.0, 0.0]
+  - OrdinalEncoder Maps   : {'assignment_band': {'low': 0, 'medium': 1, 'high': 2}, 'age_group': {'19-21': 0, '22-24': 1, '25-27': 2}}
+
+[STEP 7] Applying StandardScaler, MinMaxScaler & RobustScaler (Train-Fitted)...
+  - StandardScaler (study_hrs train): mean=+0.0000, std=1.0000, median=-0.0986, range=[-2.2226, 1.9629]
+  - MinMaxScaler   (study_hrs train): mean=+0.5310, std=0.2389, median=+0.5075, range=[0.0000, 1.0000]
+  - RobustScaler   (study_hrs train): mean=+0.0726, std=0.7360, median=+0.0000, range=[-1.5632, 1.5172]
+
+[STEP 8] Executing SelectKBest (f_regression, k=5) on Candidate Matrix...
+  - Candidate Features    : 11
+  - Target Leakage Audit  : {'final_score_in_candidates': False, 'grade_in_candidates': False, 'grade_encoded_in_candidates': False, 'target_leakage_detected': False}
+  - Top-5 Selected Features:
+      * #1 study_hrs                             : F=  93.14, p=5.78e-14, r=+0.7748
+      * #2 midterm                               : F=  47.86, p=2.98e-09, r=+0.6600
+      * #3 student_profile_Light_Engagement      : F=  11.32, p=1.32e-03, r=-0.3930
+      * #4 student_profile_Task_Oriented         : F=  10.11, p=2.30e-03, r=-0.3745
+      * #5 student_profile_Focused_Scholar       : F=   7.20, p=9.34e-03, r=+0.3226
+  - Max Selected Pair Corr: |r| = 0.5456 (study_hrs vs student_profile_Task_Oriented)
+  - Unified sklearn Pipe  : train=(64, 5), test=(16, 5), selected_match=True
+
+[STEP 9] Generating Publication-Quality Visualizations...
+  - Plots Output Dir      : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1\evidence\plots
+  - Total Plots Generated : 7
+      * original_distributions          : original_distributions.png
+      * standard_scaler_distributions   : standard_scaler_distributions.png
+      * minmax_scaler_distributions     : minmax_scaler_distributions.png
+      * robust_scaler_distributions     : robust_scaler_distributions.png
+      * scaling_comparison              : scaling_comparison.png
+      * feature_selection_scores        : feature_selection_scores.png
+      * selected_features               : selected_features.png
+
+[STEP 10] Exporting Processed Dataset & Master Pipeline Summary...
+  - Processed CSV         : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1\data\processed\student_performance_processed.csv (80x19)
+  - Pipeline Summary JSON : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D1\data\processed\pipeline_summary.json
+
+[STEP 11] Performing Final Automated Artifact Verification...
+  [PASSED] Test 1.1: Raw CSV Exists & Non-Empty: Exists (1,635 bytes)
+  [PASSED] Test 1.2: Raw Schema, 8 Missing Study Hours & Valid Grades: Shape=(80, 6), study_hrs nulls=8, grades=['A', 'B', 'C', 'F']
+  [PASSED] Test 2.1: Processed CSV Complete & Zero Residual Predictor Nulls: Rows=80, Cols=19, train=64, test=16, study_hrs nulls=0
+  [PASSED] Test 2.2 (encoding_summary.json): Schema & Content Validity: Valid JSON with 4 root keys
+  [PASSED] Test 2.2 (scaling_summary.json): Schema & Content Validity: Valid JSON with 6 root keys
+  [PASSED] Test 2.2 (feature_selection_summary.json): Schema & Content Validity: 5 selected features: ['study_hrs', 'midterm', 'student_profile_Light_Engagement', 'student_profile_Task_Oriented', 'student_profile_Focused_Scholar']; target leakage prevented=True
+  [PASSED] Test 2.2 (pipeline_summary.json): Schema & Content Validity: Valid JSON with 12 root keys
+  [PASSED] Test 3.1: Plot Verification (original_distributions.png): original_distributions.png (3869x2658, 428,182 bytes, pixel variance confirmed)
+  [PASSED] Test 3.2: Plot Verification (standard_scaler_distributions.png): standard_scaler_distributions.png (3869x2658, 391,776 bytes, pixel variance confirmed)
+  [PASSED] Test 3.3: Plot Verification (minmax_scaler_distributions.png): minmax_scaler_distributions.png (3869x2658, 421,023 bytes, pixel variance confirmed)
+  [PASSED] Test 3.4: Plot Verification (robust_scaler_distributions.png): robust_scaler_distributions.png (3869x2658, 410,856 bytes, pixel variance confirmed)
+  [PASSED] Test 3.5: Plot Verification (scaling_comparison.png): scaling_comparison.png (4170x2657, 249,520 bytes, pixel variance confirmed)
+  [PASSED] Test 3.6: Plot Verification (feature_selection_scores.png): feature_selection_scores.png (3549x2067, 243,524 bytes, pixel variance confirmed)
+  [PASSED] Test 3.7: Plot Verification (selected_features.png): selected_features.png (4469x2657, 703,654 bytes, pixel variance confirmed)
+
+================================================================================
+>>> W2D1 PIPELINE COMPLETED SUCCESSFULLY (14/14 artifact checks passed)! <<<
+================================================================================
