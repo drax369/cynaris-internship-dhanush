@@ -102,6 +102,130 @@ def tune_threshold_f2(
     }
 
 
+def tune_threshold_recall_constrained(
+    y_true: Sequence[int] | np.ndarray,
+    y_prob: Sequence[float] | np.ndarray,
+    min_accuracy: float = 0.92,
+    min_threshold: float = 0.01,
+    max_threshold: float = 0.99,
+    step: float = 0.01,
+) -> dict[str, object]:
+    """Sweep thresholds in [min_threshold, max_threshold] and maximize recall
+    subject to ``accuracy >= min_accuracy``.
+
+    Tie-breaking among qualifying thresholds:
+      1. Higher defective-class recall.
+      2. Higher precision.
+      3. Higher accuracy.
+      4. Proximity to 0.50.
+
+    If no threshold achieves ``accuracy >= min_accuracy``, ``constraint_satisfied``
+    is ``False`` and the fallback threshold with highest accuracy (then recall,
+    then precision) is returned so failure is reported explicitly.
+    """
+    if not (0.0 < min_threshold <= max_threshold < 1.0) or step <= 0.0:
+        raise ValueError("Invalid threshold sweep bounds or step.")
+
+    n_steps = int(round((max_threshold - min_threshold) / step)) + 1
+    thresholds = [round(min_threshold + i * step, 4) for i in range(n_steps)]
+    thresholds = [t for t in thresholds if min_threshold - 1e-9 <= t <= max_threshold + 1e-9]
+
+    sweep = [compute_binary_metrics(y_true, y_prob, threshold=t) for t in thresholds]
+    eligible = [m for m in sweep if float(m["accuracy"]) >= float(min_accuracy) - 1e-12]
+
+    if eligible:
+        constraint_satisfied = True
+        best_metrics = max(
+            eligible,
+            key=lambda m: (
+                round(float(m["recall"]), 12),
+                round(float(m["precision"]), 12),
+                round(float(m["accuracy"]), 12),
+                -abs(float(m["threshold"]) - 0.5),
+            ),
+        )
+    else:
+        constraint_satisfied = False
+        best_metrics = max(
+            sweep,
+            key=lambda m: (
+                round(float(m["accuracy"]), 12),
+                round(float(m["recall"]), 12),
+                round(float(m["precision"]), 12),
+                -abs(float(m["threshold"]) - 0.5),
+            ),
+        )
+
+    return {
+        "constraint_satisfied": constraint_satisfied,
+        "min_accuracy": float(min_accuracy),
+        "eligible_count": len(eligible),
+        "best_threshold": float(best_metrics["threshold"]),
+        "best_metrics": dict(best_metrics),
+        "sweep": sweep,
+    }
+
+
+def analyze_false_negatives(
+    records: Sequence[dict[str, object]],
+    y_true: Sequence[int] | np.ndarray,
+    y_prob: Sequence[float] | np.ndarray,
+    selected_threshold: float,
+    default_threshold: float = 0.50,
+    dagm_class_filter: str | None = None,
+) -> dict[str, object]:
+    """Identify false-negative samples at default (0.50) and selected thresholds."""
+    labels = np.asarray(y_true, dtype=np.int64)
+    probs = np.asarray(y_prob, dtype=np.float64)
+    if len(records) != len(labels) or len(probs) != len(labels):
+        raise ValueError("Length mismatch between records, labels, and probabilities.")
+
+    positive_count = 0
+    fn_at_default: list[dict[str, object]] = []
+    fn_at_selected: list[dict[str, object]] = []
+    fn_union: list[dict[str, object]] = []
+
+    for rec, true_lbl, prob in zip(records, labels, probs):
+        cls_name = str(rec.get("dagm_class", ""))
+        if dagm_class_filter is not None and cls_name != dagm_class_filter:
+            continue
+        if int(true_lbl) != 1:
+            continue
+
+        positive_count += 1
+        prob_val = float(prob)
+        pred_default = int(prob_val >= default_threshold)
+        pred_selected = int(prob_val >= selected_threshold)
+
+        entry = {
+            "sample_id": str(rec.get("sample_id", "")),
+            "dagm_class": cls_name,
+            "image_path": str(rec["image_path"]),
+            "true_label": int(true_lbl),
+            "predicted_probability": prob_val,
+            "pred_at_0_50": pred_default,
+            "pred_at_selected_threshold": pred_selected,
+        }
+        if pred_default == 0:
+            fn_at_default.append(entry)
+        if pred_selected == 0:
+            fn_at_selected.append(entry)
+        if pred_default == 0 or pred_selected == 0:
+            fn_union.append(entry)
+
+    return {
+        "dagm_class_filter": dagm_class_filter,
+        "positive_samples": positive_count,
+        "default_threshold": float(default_threshold),
+        "selected_threshold": float(selected_threshold),
+        "fn_count_at_0_50": len(fn_at_default),
+        "fn_count_at_selected_threshold": len(fn_at_selected),
+        "false_negatives_at_0_50": fn_at_default,
+        "false_negatives_at_selected_threshold": fn_at_selected,
+        "error_cases_union": fn_union,
+    }
+
+
 def format_metrics_report(metrics: dict[str, object], title: str = "Evaluation") -> str:
     """Render a clear, unvarnished text report including precision and confusion matrix."""
     cm = metrics["confusion_matrix"]

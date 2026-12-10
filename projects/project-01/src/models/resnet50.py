@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 from typing import Iterable
@@ -52,6 +53,89 @@ def build_resnet50_classifier(
         nn.Linear(in_features, 1),
     )
     return model
+
+
+def compute_file_sha256(file_path: str | Path) -> str:
+    """Compute uppercase SHA-256 hex digest of a file."""
+    path = Path(file_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"File not found for SHA-256 calculation: {path}")
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest().upper()
+
+
+def load_checkpoint_into_classifier(
+    checkpoint_path: str | Path,
+    dropout: float = 0.3,
+    map_location: str | torch.device = "cpu",
+) -> tuple[nn.Module, dict[str, object], str]:
+    """Load a full binary ResNet50 training checkpoint with strict head verification.
+
+    Builds the binary classifier with ``pretrained=False``, loads ``model_state_dict``
+    with ``strict=True``, verifies the binary classification head weights match
+    the checkpoint tensors, and returns ``(model, checkpoint_dict, sha256)``.
+    """
+    ckpt_path = Path(checkpoint_path)
+    if not ckpt_path.is_file():
+        raise FileNotFoundError(f"Checkpoint file not found: {ckpt_path}")
+
+    ckpt_sha256 = compute_file_sha256(ckpt_path)
+    ckpt = torch.load(ckpt_path, map_location=map_location, weights_only=False)
+    if not isinstance(ckpt, dict) or "model_state_dict" not in ckpt:
+        raise ValueError(
+            f"Invalid checkpoint format in {ckpt_path}: missing 'model_state_dict' key."
+        )
+
+    state_dict = ckpt["model_state_dict"]
+    if not isinstance(state_dict, dict):
+        raise ValueError(
+            f"Invalid 'model_state_dict' type in {ckpt_path}: expected dict."
+        )
+
+    for required_head_key in ("fc.1.weight", "fc.1.bias"):
+        if required_head_key not in state_dict:
+            raise ValueError(
+                f"Checkpoint {ckpt_path} is missing trained binary head parameter "
+                f"{required_head_key!r}; refusing to initialize a new head."
+            )
+
+    head_weight = state_dict["fc.1.weight"]
+    head_bias = state_dict["fc.1.bias"]
+    if tuple(head_weight.shape) != (1, 2048) or tuple(head_bias.shape) != (1,):
+        raise ValueError(
+            f"Incompatible binary classification head shape in {ckpt_path}: "
+            f"fc.1.weight={tuple(head_weight.shape)}, fc.1.bias={tuple(head_bias.shape)}; "
+            "expected (1, 2048) and (1,)."
+        )
+
+    ckpt_config = ckpt.get("config", {})
+    resolved_dropout = (
+        float(ckpt_config.get("dropout", dropout))
+        if isinstance(ckpt_config, dict)
+        else float(dropout)
+    )
+    model = build_resnet50_classifier(pretrained=False, dropout=resolved_dropout)
+
+    try:
+        model.load_state_dict(state_dict, strict=True)
+    except RuntimeError as exc:
+        raise RuntimeError(
+            f"Failed strict architecture compatibility check loading {ckpt_path}: {exc}"
+        ) from exc
+
+    restored_weight = model.fc[1].weight.detach().cpu()
+    restored_bias = model.fc[1].bias.detach().cpu()
+    if not torch.equal(restored_weight, head_weight.detach().cpu()) or not torch.equal(
+        restored_bias, head_bias.detach().cpu()
+    ):
+        raise RuntimeError(
+            f"Classification head restoration check failed for {ckpt_path}."
+        )
+
+    return model, ckpt, ckpt_sha256
 
 
 def freeze_backbone(model: nn.Module) -> None:
