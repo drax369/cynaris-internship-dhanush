@@ -1,0 +1,185 @@
+{
+  "label_encoder": {
+    "purpose": "Target-label encoding demonstration on 'grade' (not used as input predictor).",
+    "fitted_on": "grade_train only",
+    "classes_alphabetical": [
+      "A",
+      "B",
+      "C",
+      "F"
+    ],
+    "label_mapping": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "F": 3
+    },
+    "train_distribution_encoded": {
+      "0": 13,
+      "1": 12,
+      "2": 19,
+      "3": 20
+    },
+    "sample_preview": [
+      {
+        "original_grade": "B",
+        "encoded_label": 1
+      },
+      {
+        "original_grade": "A",
+        "encoded_label": 0
+      },
+      {
+        "original_grade": "C",
+        "encoded_label": 2
+      },
+      {
+        "original_grade": "C",
+        "encoded_label": 2
+      },
+      {
+        "original_grade": "B",
+        "encoded_label": 1
+      },
+      {
+        "original_grade": "F",
+        "encoded_label": 3
+      },
+      {
+        "original_grade": "C",
+        "encoded_label": 2
+      },
+      {
+        "original_grade": "F",
+        "encoded_label": 3
+      }
+    ],
+    "why_unsuitable_for_nominal_features": "LabelEncoder assigns arbitrary integers 0..K-1 in lexicographical order (here A=0, B=1, C=2, F=3). If applied to nominal input features, downstream linear or distance-based models falsely interpret numerical order and spacing."
+  },
+  "onehot_encoder": {
+    "encoded_column": "student_profile",
+    "handle_unknown": "ignore",
+    "fitted_on": "X_train only",
+    "categories_learned": [
+      "Focused_Scholar",
+      "Intensive_Consistent",
+      "Light_Engagement",
+      "Task_Oriented"
+    ],
+    "output_feature_names": [
+      "student_profile_Focused_Scholar",
+      "student_profile_Intensive_Consistent",
+      "student_profile_Light_Engagement",
+      "student_profile_Task_Oriented"
+    ],
+    "output_shape_train": [
+      64,
+      4
+    ],
+    "output_shape_test": [
+      16,
+      4
+    ],
+    "unknown_category_demo": {
+      "unseen_input": "Unseen_Transfer_Student",
+      "transformed_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "behavior": "Encoded cleanly as all-zero indicator vector without raising KeyError/ValueError."
+    },
+    "sample_preview": [
+      {
+        "original_profile": "Focused_Scholar",
+        "encoded_vector": {
+          "student_profile_Focused_Scholar": 1.0,
+          "student_profile_Intensive_Consistent": 0.0,
+          "student_profile_Light_Engagement": 0.0,
+          "student_profile_Task_Oriented": 0.0
+        }
+      },
+      {
+        "original_profile": "Focused_Scholar",
+        "encoded_vector": {
+          "student_profile_Focused_Scholar": 1.0,
+          "student_profile_Intensive_Consistent": 0.0,
+          "student_profile_Light_Engagement": 0.0,
+          "student_profile_Task_Oriented": 0.0
+        }
+      },
+      {
+        "original_profile": "Light_Engagement",
+        "encoded_vector": {
+          "student_profile_Focused_Scholar": 0.0,
+          "student_profile_Intensive_Consistent": 0.0,
+          "student_profile_Light_Engagement": 1.0,
+          "student_profile_Task_Oriented": 0.0
+        }
+      },
+      {
+        "original_profile": "Light_Engagement",
+        "encoded_vector": {
+          "student_profile_Focused_Scholar": 0.0,
+          "student_profile_Intensive_Consistent": 0.0,
+          "student_profile_Light_Engagement": 1.0,
+          "student_profile_Task_Oriented": 0.0
+        }
+      },
+      {
+        "original_profile": "Focused_Scholar",
+        "encoded_vector": {
+          "student_profile_Focused_Scholar": 1.0,
+          "student_profile_Intensive_Consistent": 0.0,
+          "student_profile_Light_Engagement": 0.0,
+          "student_profile_Task_Oriented": 0.0
+        }
+      }
+    ]
+  },
+  "ordinal_encoder": {
+    "encoded_columns": [
+      "assignment_band",
+      "age_group"
+    ],
+    "output_columns": [
+      "assignment_band_ord",
+      "age_group_ord"
+    ],
+    "fitted_on": "X_train only",
+    "explicit_category_orders": {
+      "assignment_band": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "age_group": [
+        "19-21",
+        "22-24",
+        "25-27"
+      ]
+    },
+    "category_mappings": {
+      "assignment_band": {
+        "low": 0,
+        "medium": 1,
+        "high": 2
+      },
+      "age_group": {
+        "19-21": 0,
+        "22-24": 1,
+        "25-27": 2
+      }
+    },
+    "ordering_rationale": {
+      "assignment_band": "low (0-2) < medium (3-6) < high (7-9) reflects monotonically increasing coursework completion.",
+      "age_group": "19-21 < 22-24 < 25-27 preserves chronological progression across age brackets."
+    }
+  },
+  "comparison_notes": {
+    "LabelEncoder": "1D target encoder (n_samples,); assigns alphabetical integers without respecting rank order; target-only.",
+    "OneHotEncoder": "2D feature encoder (n_samples, n_categories); eliminates false magnitude order for nominal variables; safe unknown handling.",
+    "OrdinalEncoder": "2D feature encoder (n_samples, n_features); preserves explicit user-defined order for naturally ranked categories."
+  }
+}

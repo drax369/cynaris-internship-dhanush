@@ -1,0 +1,142 @@
+{
+  "activity": "W2D1 \u2014 Feature Engineering & Encoding",
+  "dataset_profile": {
+    "dataset_name": "Synthetic Student Performance Dataset (W2D1)",
+    "generator_seed": 7,
+    "csv_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\data\\raw\\student_performance.csv",
+    "total_rows": 80,
+    "total_columns": 6,
+    "columns": [
+      "age",
+      "study_hrs",
+      "assignments",
+      "midterm",
+      "final_score",
+      "grade"
+    ],
+    "data_types": {
+      "age": "int64",
+      "study_hrs": "float64",
+      "assignments": "int64",
+      "midterm": "int64",
+      "final_score": "float64",
+      "grade": "str"
+    },
+    "missing_value_counts": {
+      "age": 0,
+      "study_hrs": 8,
+      "assignments": 0,
+      "midterm": 0,
+      "final_score": 0,
+      "grade": 0
+    },
+    "missing_value_percentages": {
+      "age": 0.0,
+      "study_hrs": 10.0,
+      "assignments": 0.0,
+      "midterm": 0.0,
+      "final_score": 0.0,
+      "grade": 0.0
+    },
+    "total_missing_values": 8,
+    "duplicate_rows": 0,
+    "grade_distribution": {
+      "F": 26,
+      "C": 23,
+      "B": 16,
+      "A": 15
+    },
+    "synthetic_limitations": "Synthetic dataset generated with NumPy (seed=7, n=80) for controlled demonstration of encoding, scaling, imputation, and SelectKBest. Linear relationship final_score = 8*study_hrs + 0.5*midterm + N(0,5) is known by construction and does not reflect real institutional records."
+  },
+  "raw_validation": {
+    "valid": true,
+    "rows": 80,
+    "columns": 6,
+    "study_hrs_missing": 8,
+    "unexpected_missing": 0,
+    "grade_labels_verified": [
+      "A",
+      "B",
+      "C",
+      "F"
+    ],
+    "grade_score_consistency_verified": true
+  },
+  "split_summary": {
+    "method": "train_test_split",
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_count": 64,
+    "test_count": 16
+  },
+  "imputation_summary": {
+    "strategy": "median",
+    "imputed_column": "study_hrs",
+    "fitted_on": "X_train only (leakage-safe)",
+    "train_fitted_median": 4.7,
+    "train_rows": 64,
+    "test_rows": 16,
+    "train_missing_before": 7,
+    "test_missing_before": 1,
+    "train_missing_after": 0,
+    "test_missing_after": 0,
+    "records_dropped": 0,
+    "profile_thresholds": {
+      "study_hrs_cutoff": 4.5,
+      "assignments_cutoff": 5
+    },
+    "train_profile_counts": {
+      "Focused_Scholar": 20,
+      "Intensive_Consistent": 20,
+      "Task_Oriented": 14,
+      "Light_Engagement": 10
+    },
+    "test_profile_counts": {
+      "Focused_Scholar": 5,
+      "Task_Oriented": 5,
+      "Light_Engagement": 4,
+      "Intensive_Consistent": 2
+    }
+  },
+  "processed_csv_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\data\\processed\\student_performance_processed.csv",
+  "processed_shape": [
+    80,
+    19
+  ],
+  "encoding_summary_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\data\\processed\\encoding_summary.json",
+  "scaling_summary_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\data\\processed\\scaling_summary.json",
+  "feature_selection_summary_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\data\\processed\\feature_selection_summary.json",
+  "unified_sklearn_pipeline": {
+    "scaler": "StandardScaler",
+    "k": 5,
+    "train_output_shape": [
+      64,
+      5
+    ],
+    "test_output_shape": [
+      16,
+      5
+    ],
+    "selected_features": [
+      "study_hrs",
+      "midterm",
+      "student_profile_Focused_Scholar",
+      "student_profile_Light_Engagement",
+      "student_profile_Task_Oriented"
+    ],
+    "matches_imperative_selection": true
+  },
+  "visualization_report": {
+    "output_directory": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D1\\evidence\\plots",
+    "total_plots_generated": 7,
+    "plots": {
+      "original_distributions": "original_distributions.png",
+      "standard_scaler_distributions": "standard_scaler_distributions.png",
+      "minmax_scaler_distributions": "minmax_scaler_distributions.png",
+      "robust_scaler_distributions": "robust_scaler_distributions.png",
+      "scaling_comparison": "scaling_comparison.png",
+      "feature_selection_scores": "feature_selection_scores.png",
+      "selected_features": "selected_features.png"
+    }
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "scaled_columns": [
+    "age",
+    "study_hrs",
+    "assignments",
+    "midterm"
+  ],
+  "leakage_guard": {
+    "split_before_fitting": true,
+    "train_samples": 64,
+    "test_samples": 16,
+    "explanation": "All three scalers are fit exclusively on X_train statistics (mean/std, min/max, median/IQR) and applied via .transform() to X_test."
+  },
+  "train_before_stats": {
+    "age": {
+      "mean": 23.25,
+      "std": 2.7951,
+      "median": 23.0,
+      "q25": 21.0,
+      "q75": 26.0,
+      "iqr": 5.0,
+      "min": 19.0,
+      "max": 27.0
+    },
+    "study_hrs": {
+      "mean": 4.8578,
+      "std": 1.6008,
+      "median": 4.7,
+      "q25": 3.8,
+      "q75": 5.975,
+      "iqr": 2.175,
+      "min": 1.3,
+      "max": 8.0
+    },
+    "assignments": {
+      "mean": 4.4062,
+      "std": 2.8324,
+      "median": 5.0,
+      "q25": 2.0,
+      "q75": 7.0,
+      "iqr": 5.0,
+      "min": 0.0,
+      "max": 9.0
+    },
+    "midterm": {
+      "mean": 64.875,
+      "std": 19.6322,
+      "median": 67.0,
+      "q25": 49.75,
+      "q75": 79.25,
+      "iqr": 29.5,
+      "min": 30.0,
+      "max": 99.0
+    }
+  },
+  "test_before_stats": {
+    "age": {
+      "mean": 22.8125,
+      "std": 1.8445,
+      "median": 22.5,
+      "q25": 22.0,
+      "q75": 24.0,
+      "iqr": 2.0,
+      "min": 19.0,
+      "max": 26.0
+    },
+    "study_hrs": {
+      "mean": 4.2375,
+      "std": 1.9059,
+      "median": 4.2,
+      "q25": 2.575,
+      "q75": 5.975,
+      "iqr": 3.4,
+      "min": 1.1,
+      "max": 7.6
+    },
+    "assignments": {
+      "mean": 3.8125,
+      "std": 2.6033,
+      "median": 4.0,
+      "q25": 1.75,
+      "q75": 6.0,
+      "iqr": 4.25,
+      "min": 0.0,
+      "max": 8.0
+    },
+    "midterm": {
+      "mean": 68.875,
+      "std": 24.7762,
+      "median": 79.0,
+      "q25": 41.75,
+      "q75": 89.75,
+      "iqr": 48.0,
+      "min": 30.0,
+      "max": 99.0
+    }
+  },
+  "scalers": {
+    "standard": {
+      "scaler_name": "StandardScaler",
+      "fitted_on": "X_train only",
+      "fitted_parameters": {
+        "fitted_mean": {
+          "age": 23.25,
+          "study_hrs": 4.8578,
+          "assignments": 4.4062,
+          "midterm": 64.875
+        },
+        "fitted_scale_std": {
+          "age": 2.7951,
+          "study_hrs": 1.6008,
+          "assignments": 2.8324,
+          "midterm": 19.6322
+        }
+      },
+      "train_after_stats": {
+        "age": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.0894,
+          "q25": -0.805,
+          "q75": 0.9839,
+          "iqr": 1.7889,
+          "min": -1.5205,
+          "max": 1.3416
+        },
+        "study_hrs": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": -0.0986,
+          "q25": -0.6608,
+          "q75": 0.6979,
+          "iqr": 1.3587,
+          "min": -2.2226,
+          "max": 1.9629
+        },
+        "assignments": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": 0.2096,
+          "q25": -0.8495,
+          "q75": 0.9157,
+          "iqr": 1.7653,
+          "min": -1.5557,
+          "max": 1.6219
+        },
+        "midterm": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": 0.1082,
+          "q25": -0.7704,
+          "q75": 0.7322,
+          "iqr": 1.5026,
+          "min": -1.7764,
+          "max": 1.7382
+        }
+      },
+      "test_after_stats": {
+        "age": {
+          "mean": -0.1565,
+          "std": 0.6599,
+          "median": -0.2683,
+          "q25": -0.4472,
+          "q75": 0.2683,
+          "iqr": 0.7155,
+          "min": -1.5205,
+          "max": 0.9839
+        },
+        "study_hrs": {
+          "mean": -0.3875,
+          "std": 1.1906,
+          "median": -0.4109,
+          "q25": -1.4261,
+          "q75": 0.6979,
+          "iqr": 2.124,
+          "min": -2.3475,
+          "max": 1.7131
+        },
+        "assignments": {
+          "mean": -0.2096,
+          "std": 0.9191,
+          "median": -0.1434,
+          "q25": -0.9378,
+          "q75": 0.5627,
+          "iqr": 1.5005,
+          "min": -1.5557,
+          "max": 1.2688
+        },
+        "midterm": {
+          "mean": 0.2037,
+          "std": 1.262,
+          "median": 0.7195,
+          "q25": -1.1779,
+          "q75": 1.2671,
+          "iqr": 2.445,
+          "min": -1.7764,
+          "max": 1.7382
+        }
+      }
+    },
+    "minmax": {
+      "scaler_name": "MinMaxScaler",
+      "fitted_on": "X_train only",
+      "fitted_parameters": {
+        "fitted_data_min": {
+          "age": 19.0,
+          "study_hrs": 1.3,
+          "assignments": 0.0,
+          "midterm": 30.0
+        },
+        "fitted_data_max": {
+          "age": 27.0,
+          "study_hrs": 8.0,
+          "assignments": 9.0,
+          "midterm": 99.0
+        },
+        "feature_range": [
+          0,
+          1
+        ]
+      },
+      "train_after_stats": {
+        "age": {
+          "mean": 0.5312,
+          "std": 0.3494,
+          "median": 0.5,
+          "q25": 0.25,
+          "q75": 0.875,
+          "iqr": 0.625,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "study_hrs": {
+          "mean": 0.531,
+          "std": 0.2389,
+          "median": 0.5075,
+          "q25": 0.3731,
+          "q75": 0.6978,
+          "iqr": 0.3246,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "assignments": {
+          "mean": 0.4896,
+          "std": 0.3147,
+          "median": 0.5556,
+          "q25": 0.2222,
+          "q75": 0.7778,
+          "iqr": 0.5556,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "midterm": {
+          "mean": 0.5054,
+          "std": 0.2845,
+          "median": 0.5362,
+          "q25": 0.2862,
+          "q75": 0.7138,
+          "iqr": 0.4275,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "test_after_stats": {
+        "age": {
+          "mean": 0.4766,
+          "std": 0.2306,
+          "median": 0.4375,
+          "q25": 0.375,
+          "q75": 0.625,
+          "iqr": 0.25,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "study_hrs": {
+          "mean": 0.4384,
+          "std": 0.2845,
+          "median": 0.4328,
+          "q25": 0.1903,
+          "q75": 0.6978,
+          "iqr": 0.5075,
+          "min": -0.0299,
+          "max": 0.9403
+        },
+        "assignments": {
+          "mean": 0.4236,
+          "std": 0.2893,
+          "median": 0.4444,
+          "q25": 0.1944,
+          "q75": 0.6667,
+          "iqr": 0.4722,
+          "min": 0.0,
+          "max": 0.8889
+        },
+        "midterm": {
+          "mean": 0.5634,
+          "std": 0.3591,
+          "median": 0.7101,
+          "q25": 0.1703,
+          "q75": 0.8659,
+          "iqr": 0.6957,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    "robust": {
+      "scaler_name": "RobustScaler",
+      "fitted_on": "X_train only",
+      "fitted_parameters": {
+        "fitted_median_center": {
+          "age": 23.0,
+          "study_hrs": 4.7,
+          "assignments": 5.0,
+          "midterm": 67.0
+        },
+        "fitted_iqr_scale": {
+          "age": 5.0,
+          "study_hrs": 2.175,
+          "assignments": 5.0,
+          "midterm": 29.5
+        }
+      },
+      "train_after_stats": {
+        "age": {
+          "mean": 0.05,
+          "std": 0.559,
+          "median": 0.0,
+          "q25": -0.4,
+          "q75": 0.6,
+          "iqr": 1.0,
+          "min": -0.8,
+          "max": 0.8
+        },
+        "study_hrs": {
+          "mean": 0.0726,
+          "std": 0.736,
+          "median": 0.0,
+          "q25": -0.4138,
+          "q75": 0.5862,
+          "iqr": 1.0,
+          "min": -1.5632,
+          "max": 1.5172
+        },
+        "assignments": {
+          "mean": -0.1187,
+          "std": 0.5665,
+          "median": 0.0,
+          "q25": -0.6,
+          "q75": 0.4,
+          "iqr": 1.0,
+          "min": -1.0,
+          "max": 0.8
+        },
+        "midterm": {
+          "mean": -0.072,
+          "std": 0.6655,
+          "median": 0.0,
+          "q25": -0.5847,
+          "q75": 0.4153,
+          "iqr": 1.0,
+          "min": -1.2542,
+          "max": 1.0847
+        }
+      },
+      "test_after_stats": {
+        "age": {
+          "mean": -0.0375,
+          "std": 0.3689,
+          "median": -0.1,
+          "q25": -0.2,
+          "q75": 0.2,
+          "iqr": 0.4,
+          "min": -0.8,
+          "max": 0.6
+        },
+        "study_hrs": {
+          "mean": -0.2126,
+          "std": 0.8763,
+          "median": -0.2299,
+          "q25": -0.977,
+          "q75": 0.5862,
+          "iqr": 1.5632,
+          "min": -1.6552,
+          "max": 1.3333
+        },
+        "assignments": {
+          "mean": -0.2375,
+          "std": 0.5207,
+          "median": -0.2,
+          "q25": -0.65,
+          "q75": 0.2,
+          "iqr": 0.85,
+          "min": -1.0,
+          "max": 0.6
+        },
+        "midterm": {
+          "mean": 0.0636,
+          "std": 0.8399,
+          "median": 0.4068,
+          "q25": -0.8559,
+          "q75": 0.7712,
+          "iqr": 1.6271,
+          "min": -1.2542,
+          "max": 1.0847
+        }
+      }
+    }
+  },
+  "outlier_sensitivity_demo": {
+    "isolated_toy_demonstration": true,
+    "note": "Isolated toy vectors used solely to illustrate outlier sensitivity without modifying student_performance.csv.",
+    "baseline_values": [
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5
+    ],
+    "outlier_values": [
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      40.0
+    ],
+    "results": {
+      "StandardScaler": {
+        "baseline_transformed": [
+          -1.4142,
+          -0.7071,
+          0.0,
+          0.7071,
+          1.4142
+        ],
+        "with_outlier_transformed": [
+          -0.5521,
+          -0.5172,
+          -0.4822,
+          -0.4473,
+          1.9988
+        ],
+        "inlier_range_baseline": [
+          -1.4142,
+          0.7071
+        ],
+        "inlier_range_with_outlier": [
+          -0.5521,
+          -0.4473
+        ]
+      },
+      "MinMaxScaler": {
+        "baseline_transformed": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "with_outlier_transformed": [
+          0.0,
+          0.0137,
+          0.0274,
+          0.0411,
+          1.0
+        ],
+        "inlier_range_baseline": [
+          0.0,
+          0.75
+        ],
+        "inlier_range_with_outlier": [
+          0.0,
+          0.0411
+        ]
+      },
+      "RobustScaler": {
+        "baseline_transformed": [
+          -1.0,
+          -0.5,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "with_outlier_transformed": [
+          -1.0,
+          -0.5,
+          0.0,
+          0.5,
+          35.5
+        ],
+        "inlier_range_baseline": [
+          -1.0,
+          0.5
+        ],
+        "inlier_range_with_outlier": [
+          -1.0,
+          0.5
+        ]
+      }
+    }
+  }
+}

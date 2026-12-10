@@ -1,0 +1,198 @@
+{
+  "selector": "SelectKBest",
+  "score_function": "f_regression",
+  "k_requested": 5,
+  "total_candidate_features": 11,
+  "fitted_on": "X_train_candidates and y_train only",
+  "leakage_audit": {
+    "final_score_in_candidates": false,
+    "grade_in_candidates": false,
+    "grade_encoded_in_candidates": false,
+    "target_leakage_detected": false
+  },
+  "selected_features": [
+    "study_hrs",
+    "midterm",
+    "student_profile_Light_Engagement",
+    "student_profile_Task_Oriented",
+    "student_profile_Focused_Scholar"
+  ],
+  "candidate_feature_scores": [
+    {
+      "feature": "study_hrs",
+      "f_score": 93.1416,
+      "p_value": 5.780204e-14,
+      "pearson_r_train": 0.7748,
+      "selected": true,
+      "rank": 1
+    },
+    {
+      "feature": "midterm",
+      "f_score": 47.8589,
+      "p_value": 2.980461e-09,
+      "pearson_r_train": 0.66,
+      "selected": true,
+      "rank": 2
+    },
+    {
+      "feature": "student_profile_Light_Engagement",
+      "f_score": 11.3224,
+      "p_value": 0.001318092,
+      "pearson_r_train": -0.393,
+      "selected": true,
+      "rank": 3
+    },
+    {
+      "feature": "student_profile_Task_Oriented",
+      "f_score": 10.1126,
+      "p_value": 0.002299648,
+      "pearson_r_train": -0.3745,
+      "selected": true,
+      "rank": 4
+    },
+    {
+      "feature": "student_profile_Focused_Scholar",
+      "f_score": 7.1999,
+      "p_value": 0.00933601,
+      "pearson_r_train": 0.3226,
+      "selected": true,
+      "rank": 5
+    },
+    {
+      "feature": "student_profile_Intensive_Consistent",
+      "f_score": 7.0366,
+      "p_value": 0.01012905,
+      "pearson_r_train": 0.3193,
+      "selected": false,
+      "rank": 6
+    },
+    {
+      "feature": "age_group_ord",
+      "f_score": 3.8335,
+      "p_value": 0.05474154,
+      "pearson_r_train": -0.2413,
+      "selected": false,
+      "rank": 7
+    },
+    {
+      "feature": "age",
+      "f_score": 2.87,
+      "p_value": 0.09526466,
+      "pearson_r_train": -0.2103,
+      "selected": false,
+      "rank": 8
+    },
+    {
+      "feature": "assignment_band_ord",
+      "f_score": 0.0869,
+      "p_value": 0.7691603,
+      "pearson_r_train": 0.0374,
+      "selected": false,
+      "rank": 9
+    },
+    {
+      "feature": "assignments",
+      "f_score": 0.0035,
+      "p_value": 0.9531902,
+      "pearson_r_train": -0.0075,
+      "selected": false,
+      "rank": 10
+    },
+    {
+      "feature": "study_hrs_was_missing",
+      "f_score": 0.0,
+      "p_value": 0.9960232,
+      "pearson_r_train": -0.0006,
+      "selected": false,
+      "rank": 11
+    }
+  ],
+  "selected_feature_explanations": [
+    {
+      "feature": "study_hrs",
+      "rank": 1,
+      "f_score": 93.1416,
+      "p_value": 5.780204e-14,
+      "pearson_r_train": 0.7748,
+      "rationale": "Rank #1 (F=93.14, p=5.78e-14, r=+0.7748): Exhibits the strongest univariate linear association with final_score in the training split, reflecting higher recorded study hours tending to align with higher final scores."
+    },
+    {
+      "feature": "midterm",
+      "rank": 2,
+      "f_score": 47.8589,
+      "p_value": 2.980461e-09,
+      "pearson_r_train": 0.66,
+      "rationale": "Rank #2 (F=47.86, p=2.98e-09, r=+0.6600): Exhibits the second strongest linear association with final_score, showing that midterm exam performance carries substantial predictive signal for final outcomes."
+    },
+    {
+      "feature": "student_profile_Light_Engagement",
+      "rank": 3,
+      "f_score": 11.3224,
+      "p_value": 0.001318092,
+      "pearson_r_train": -0.393,
+      "rationale": "Rank #3 (F=11.32, p=1.32e-03, r=-0.3930): One-hot indicator for the 'Light_Engagement' behavioral profile shows a negative univariate association with final_score because its definition encodes high/low study_hrs thresholds alongside assignment activity."
+    },
+    {
+      "feature": "student_profile_Task_Oriented",
+      "rank": 4,
+      "f_score": 10.1126,
+      "p_value": 0.002299648,
+      "pearson_r_train": -0.3745,
+      "rationale": "Rank #4 (F=10.11, p=2.30e-03, r=-0.3745): One-hot indicator for the 'Task_Oriented' behavioral profile shows a negative univariate association with final_score because its definition encodes high/low study_hrs thresholds alongside assignment activity."
+    },
+    {
+      "feature": "student_profile_Focused_Scholar",
+      "rank": 5,
+      "f_score": 7.1999,
+      "p_value": 0.00933601,
+      "pearson_r_train": 0.3226,
+      "rationale": "Rank #5 (F=7.20, p=9.34e-03, r=+0.3226): One-hot indicator for the 'Focused_Scholar' behavioral profile shows a positive univariate association with final_score because its definition encodes high/low study_hrs thresholds alongside assignment activity."
+    }
+  ],
+  "selected_feature_correlation_matrix": {
+    "study_hrs": {
+      "study_hrs": 1.0,
+      "midterm": 0.2084,
+      "student_profile_Light_Engagement": -0.3973,
+      "student_profile_Task_Oriented": -0.5456,
+      "student_profile_Focused_Scholar": 0.3989
+    },
+    "midterm": {
+      "study_hrs": 0.2084,
+      "midterm": 1.0,
+      "student_profile_Light_Engagement": -0.2537,
+      "student_profile_Task_Oriented": 0.038,
+      "student_profile_Focused_Scholar": 0.0472
+    },
+    "student_profile_Light_Engagement": {
+      "study_hrs": -0.3973,
+      "midterm": -0.2537,
+      "student_profile_Light_Engagement": 1.0,
+      "student_profile_Task_Oriented": -0.2277,
+      "student_profile_Focused_Scholar": -0.2901
+    },
+    "student_profile_Task_Oriented": {
+      "study_hrs": -0.5456,
+      "midterm": 0.038,
+      "student_profile_Light_Engagement": -0.2277,
+      "student_profile_Task_Oriented": 1.0,
+      "student_profile_Focused_Scholar": -0.3568
+    },
+    "student_profile_Focused_Scholar": {
+      "study_hrs": 0.3989,
+      "midterm": 0.0472,
+      "student_profile_Light_Engagement": -0.2901,
+      "student_profile_Task_Oriented": -0.3568,
+      "student_profile_Focused_Scholar": 1.0
+    }
+  },
+  "max_abs_off_diagonal_correlation": 0.5456,
+  "max_abs_correlation_pair": {
+    "feature_1": "study_hrs",
+    "feature_2": "student_profile_Task_Oriented",
+    "pearson_r": -0.5456,
+    "abs_pearson_r": 0.5456
+  },
+  "correlation_diagnostic_note": "Pairwise Pearson correlations among the top-5 selected features serve solely as a collinearity diagnostic on the training split and do not imply causation or alter the univariate SelectKBest ranking.",
+  "methodology_limitations": "Univariate f_regression evaluates each feature independently against final_score for linear association only; correlation does not prove causation. Furthermore, one-hot student_profile indicators overlap statistically with continuous study_hrs, demonstrating that univariate filters do not automatically penalize feature redundancy without complementary multivariate or regularized selection."
+}
