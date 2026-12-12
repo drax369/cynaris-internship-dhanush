@@ -1,0 +1,9 @@
+[Fictional Synthetic Test Data — For RAG Pipeline Evaluation Only]
+
+Product Guide: NovaCloud
+
+NovaCloud is a fictional cloud storage and backup platform built by NovaTech Solutions. Designed for reliable organizational data protection, NovaCloud enables teams to store, organize, and recover operational files and project archives across distributed environments without manual intervention.
+
+A core capability of NovaCloud is support for automated daily backups. Administrators can configure recurring backup schedules so critical repositories, databases, and document directories are captured automatically every day with minimal operational overhead. Automated retention policies help ensure recent recovery points remain readily accessible whenever restoration is needed.
+
+To safeguard sensitive records at rest, NovaCloud uses AES-256 encryption for all stored data. Files are encrypted prior to persistent storage, ensuring strong cryptographic protection for archived backups and active cloud buckets alike. All product details described in this guide are fictional synthetic test data created solely for testing purposes.

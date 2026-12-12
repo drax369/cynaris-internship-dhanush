@@ -1,0 +1,7 @@
+[Fictional Synthetic Test Data — For RAG Pipeline Evaluation Only]
+
+Company Profile: NovaTech Solutions
+
+NovaTech Solutions is a fictional technology company established in 2018 with its corporate headquarters located in Bengaluru, India. The organization specializes in enterprise cloud computing architecture and applied artificial intelligence (AI) consulting services. Since its founding in 2018, NovaTech Solutions has focused on helping mid-sized and enterprise clients migrate legacy workloads to managed cloud infrastructure, design scalable data pipelines, and deploy custom machine learning workflows.
+
+The Bengaluru headquarters houses NovaTech Solutions' core engineering, cloud architecture, and AI advisory teams. Across its consulting engagements, the company emphasizes reliable cloud operations, cost-efficient compute management, and practical AI integration tailored to business workflows. In addition to its cloud computing and AI consulting services, NovaTech Solutions develops NovaCloud, its flagship cloud storage and automated backup platform for business data protection. All statements in this document represent fictional synthetic test data created solely for software testing.
