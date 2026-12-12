@@ -1,0 +1,185 @@
+{
+  "name": "project-02-synthetic-retrieval-eval",
+  "version": "1.0",
+  "synthetic": true,
+  "description": "Small reproducible synthetic evaluation fixture for unit and integration verification of retrieval metrics. Not a real-world benchmark.",
+  "documents": [
+    {
+      "doc_id": "doc-vector-db-01",
+      "title": "Persistent Vector Storage with ChromaDB",
+      "content": "ChromaDB stores dense numerical embeddings alongside original text chunks and primitive metadata in a persistent local directory. Using HNSW indexing, it enables fast approximate nearest-neighbor retrieval across large document collections.",
+      "metadata": {
+        "doc_id": "doc-vector-db-01",
+        "source": "synthetic/vector_db_storage.txt",
+        "topic": "vector_databases"
+      }
+    },
+    {
+      "doc_id": "doc-vector-db-02",
+      "title": "Cosine Similarity and Semantic Search",
+      "content": "Semantic search ranks stored chunks by geometric proximity between query vectors and document vectors rather than exact keyword overlap. Configuring ChromaDB collections with cosine distance aligns ranking with angular similarity.",
+      "metadata": {
+        "doc_id": "doc-vector-db-02",
+        "source": "synthetic/semantic_search.txt",
+        "topic": "semantic_search"
+      }
+    },
+    {
+      "doc_id": "doc-embeddings-01",
+      "title": "Sentence-Transformer Dense Embeddings",
+      "content": "SentenceTransformer models such as all-MiniLM-L6-v2 encode variable-length passages into fixed 384-dimensional floating-point vectors. Both indexed passages and search queries must be embedded by the same model to share a unified vector space.",
+      "metadata": {
+        "doc_id": "doc-embeddings-01",
+        "source": "synthetic/sentence_embeddings.txt",
+        "topic": "embeddings"
+      }
+    },
+    {
+      "doc_id": "doc-embeddings-02",
+      "title": "L2 Normalization and Distance Metrics",
+      "content": "L2-normalizing embedding vectors scales every vector to unit length, making inner-product similarity mathematically equivalent to cosine similarity. When CUDA is available on a compatible GPU, embedding inference runs on GPU with automatic CPU fallback.",
+      "metadata": {
+        "doc_id": "doc-embeddings-02",
+        "source": "synthetic/vector_normalization.txt",
+        "topic": "embeddings"
+      }
+    },
+    {
+      "doc_id": "doc-ingestion-pdf-01",
+      "title": "PDF Extraction in Document Ingestion",
+      "content": "PDF ingestion extracts text page by page using PyPDFLoader backed by pypdf. Each extracted page becomes a LangChain Document carrying its page number and source path while blank or whitespace-only pages are skipped.",
+      "metadata": {
+        "doc_id": "doc-ingestion-pdf-01",
+        "source": "synthetic/pdf_ingestion.pdf",
+        "page": 0,
+        "topic": "pdf_ingestion"
+      }
+    },
+    {
+      "doc_id": "doc-ingestion-pdf-02",
+      "title": "Deterministic File Loading and Validation",
+      "content": "Directory ingestion sorts supported PDF and TXT files deterministically by filename before parsing. Missing directories, unreadable paths, or unsupported file extensions raise explicit errors rather than failing silently.",
+      "metadata": {
+        "doc_id": "doc-ingestion-pdf-02",
+        "source": "synthetic/file_loading_rules.txt",
+        "topic": "pdf_ingestion"
+      }
+    },
+    {
+      "doc_id": "doc-chunking-01",
+      "title": "Recursive Character Text Splitting",
+      "content": "RecursiveCharacterTextSplitter breaks long documents along paragraph, sentence, and word boundaries to respect a configured maximum chunk_size. Keeping chunks bounded ensures passages fit embedding model limits and retrieval context budgets.",
+      "metadata": {
+        "doc_id": "doc-chunking-01",
+        "source": "synthetic/text_chunking.txt",
+        "topic": "text_chunking"
+      }
+    },
+    {
+      "doc_id": "doc-chunking-02",
+      "title": "Chunk Overlap and Sequential Indexing",
+      "content": "Setting chunk_overlap repeats trailing characters from one chunk at the start of the next so ideas spanning split boundaries remain intact. Each generated chunk receives a sequential chunk_index starting at zero within its source document.",
+      "metadata": {
+        "doc_id": "doc-chunking-02",
+        "source": "synthetic/chunk_overlap.txt",
+        "topic": "text_chunking"
+      }
+    },
+    {
+      "doc_id": "doc-rag-01",
+      "title": "Retrieval-Augmented Generation Overview",
+      "content": "Retrieval-Augmented Generation pairs a semantic retriever with a large language model so answers are grounded in external domain documents instead of relying solely on static model weights. Retrieved chunks are injected into the prompt context before generation.",
+      "metadata": {
+        "doc_id": "doc-rag-01",
+        "source": "synthetic/rag_overview.txt",
+        "topic": "rag"
+      }
+    },
+    {
+      "doc_id": "doc-rag-02",
+      "title": "Prompt Grounding and Hallucination Reduction",
+      "content": "By conditioning response generation on retrieved top-k passages and instructing the model to rely only on provided context, RAG pipelines reduce unsupported claims and handle domain knowledge added after model training.",
+      "metadata": {
+        "doc_id": "doc-rag-02",
+        "source": "synthetic/rag_grounding.txt",
+        "topic": "rag"
+      }
+    },
+    {
+      "doc_id": "doc-citations-01",
+      "title": "Preserving Source and Page Metadata",
+      "content": "During ingestion and chunking, metadata fields such as source file path, file_type, page number, and chunk_index are deep-copied onto every chunk. Vector stores retain these attributes so retrieved results remain traceable to their origin.",
+      "metadata": {
+        "doc_id": "doc-citations-01",
+        "source": "synthetic/metadata_preservation.txt",
+        "topic": "metadata_citations"
+      }
+    },
+    {
+      "doc_id": "doc-citations-02",
+      "title": "Returning Grounded Citations in Answers",
+      "content": "Attaching retrieved source paths and PDF page numbers to generated answers allows users to verify claims directly against original documents. Deterministic chunk IDs also prevent duplicate citations when re-indexing unchanged files.",
+      "metadata": {
+        "doc_id": "doc-citations-02",
+        "source": "synthetic/source_citations.txt",
+        "topic": "metadata_citations"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q-01",
+      "query": "How does ChromaDB persist embeddings and perform fast nearest-neighbor search?",
+      "relevant_ids": ["doc-vector-db-01", "doc-vector-db-02"],
+      "topic": "vector_databases"
+    },
+    {
+      "query_id": "q-02",
+      "query": "Why is cosine distance used for semantic search instead of exact keyword matching?",
+      "relevant_ids": ["doc-vector-db-02"],
+      "topic": "semantic_search"
+    },
+    {
+      "query_id": "q-03",
+      "query": "Why must queries and documents be encoded using the same SentenceTransformer embedding model?",
+      "relevant_ids": ["doc-embeddings-01"],
+      "topic": "embeddings"
+    },
+    {
+      "query_id": "q-04",
+      "query": "What is the benefit of L2-normalizing embedding vectors and how does GPU/CPU fallback work?",
+      "relevant_ids": ["doc-embeddings-02"],
+      "topic": "embeddings"
+    },
+    {
+      "query_id": "q-05",
+      "query": "How are PDF files parsed into LangChain Documents and how are empty pages handled?",
+      "relevant_ids": ["doc-ingestion-pdf-01"],
+      "topic": "pdf_ingestion"
+    },
+    {
+      "query_id": "q-06",
+      "query": "How does directory ingestion order files and handle unsupported formats?",
+      "relevant_ids": ["doc-ingestion-pdf-02"],
+      "topic": "pdf_ingestion"
+    },
+    {
+      "query_id": "q-07",
+      "query": "Why is chunk overlap used when splitting documents and how are chunk indices assigned?",
+      "relevant_ids": ["doc-chunking-01", "doc-chunking-02"],
+      "topic": "text_chunking"
+    },
+    {
+      "query_id": "q-08",
+      "query": "How does Retrieval-Augmented Generation ground language model responses and reduce hallucinations?",
+      "relevant_ids": ["doc-rag-01", "doc-rag-02"],
+      "topic": "rag"
+    },
+    {
+      "query_id": "q-09",
+      "query": "How are source paths and PDF page numbers preserved across chunking and used for citations?",
+      "relevant_ids": ["doc-citations-01", "doc-citations-02"],
+      "topic": "metadata_citations"
+    }
+  ]
+}
