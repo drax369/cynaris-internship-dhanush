@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 17:37:35 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D4
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W2D4 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Scaling Report JSON & Leakage Audit: train=64, test=16, target_scaled=False
+[PASSED] Test 2: models/scaler.pkl Reload & Transform: output_shape=(5, 8), features=8
+[PASSED] Test 3: models/preprocessing_pipeline.pkl Prediction: preds_shape=(5,)
+[PASSED] Test 4: Plot Verification (docs/scaling_comparison.png): scaling_comparison.png (4476x2810, 324,936 bytes)
+[PASSED] Test 5: Plot Verification (plots/scaling_comparison.png): scaling_comparison.png (4476x2810, 324,936 bytes)
+[PASSED] Test 6: Plot Verification (plots/distributions_before_after.png): distributions_before_after.png (3883x2514, 672,510 bytes)
+[PASSED] Test 7: Plot Verification (plots/cv_comparison.png): cv_comparison.png (2973x1620, 127,206 bytes)
+[PASSED] Test 8: Executed Notebook Integrity: 9 cells, 4 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 8 | Passed: 8 | Failed: 0

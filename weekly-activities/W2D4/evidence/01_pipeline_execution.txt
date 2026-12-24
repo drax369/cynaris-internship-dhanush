@@ -1,0 +1,32 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 17:37:35 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D4
+Exit Code   : 0
+========================================================================
+
+========================================================================
+W2D4 — NORMALISATION, SCALING & CROSS-VALIDATION PIPELINE
+========================================================================
+
+Loaded engineered dataset: 80 rows x 13 columns
+Split before scaling : train=64, test=16
+Target scaled        : False (excluded: ['final_score', 'grade'])
+
+5-Fold Leakage-Safe CV & Holdout Evaluation (Ridge alpha=1.0):
+  * StandardScaler: CV RMSE=6.9514 +/- 2.5783, CV R2=0.7924 | Holdout RMSE=7.6402, R2=0.8628
+  * MinMaxScaler  : CV RMSE=7.2546 +/- 2.3479, CV R2=0.7793 | Holdout RMSE=7.7317, R2=0.8595
+  * RobustScaler  : CV RMSE=6.9448 +/- 2.5303, CV R2=0.7927 | Holdout RMSE=7.6624, R2=0.8620
+
+Visualizations generated: {'docs_scaling_comparison': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W2D4\\docs\\scaling_comparison.png', 'evidence_scaling_comparison': 'scaling_comparison.png', 'distributions_before_after': 'distributions_before_after.png', 'cv_comparison': 'cv_comparison.png'}
+
+Artifact checks: 7/7 passed (failed=0)
+  [PASSED] Test 1: Scaling Report JSON & Leakage Audit: train=64, test=16, target_scaled=False
+  [PASSED] Test 2: models/scaler.pkl Reload & Transform: output_shape=(5, 8), features=8
+  [PASSED] Test 3: models/preprocessing_pipeline.pkl Prediction: preds_shape=(5,)
+  [PASSED] Test 4: Plot Verification (docs/scaling_comparison.png): scaling_comparison.png (4476x2810, 324,936 bytes)
+  [PASSED] Test 5: Plot Verification (plots/scaling_comparison.png): scaling_comparison.png (4476x2810, 324,936 bytes)
+  [PASSED] Test 6: Plot Verification (plots/distributions_before_after.png): distributions_before_after.png (3883x2514, 672,510 bytes)
+  [PASSED] Test 7: Plot Verification (plots/cv_comparison.png): cv_comparison.png (2973x1620, 127,206 bytes)
