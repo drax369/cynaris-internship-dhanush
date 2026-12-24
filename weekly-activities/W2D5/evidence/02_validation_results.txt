@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 17:40:56 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D5
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W2D5 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Raw Titanic Dataset Schema: shape=(891, 15), target='survived' valid
+[PASSED] Test 2: Processed Train/Test CSVs: train=(712, 23), test=(179, 23), nulls=0, schema_match=True
+[PASSED] Test 3: Pipeline Summary JSON & Leakage Audit: CV_acc=0.7964, holdout_acc=0.8156, nulls=0
+[PASSED] Test 4: Serialized Pipeline Pickle Round-Trip: reloaded OK, unseen_test_shape=(5, 22), nulls=0
+[PASSED] Test 5: Plot: titanic_missingness_profile.png: titanic_missingness_profile.png (1932x726, 94,068 bytes)
+[PASSED] Test 6: Plot: titanic_engineered_features.png: titanic_engineered_features.png (2228x696, 80,601 bytes)
+[PASSED] Test 7: Plot: titanic_numeric_scaling_comparison.png: titanic_numeric_scaling_comparison.png (2079x730, 85,681 bytes)
+[PASSED] Test 8: Notebook Integrity: 9 cells, 4 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 8 | Passed: 8 | Failed: 0
