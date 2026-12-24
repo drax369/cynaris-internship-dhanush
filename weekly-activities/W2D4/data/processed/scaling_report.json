@@ -1,0 +1,627 @@
+{
+  "task_mismatch_note": "Lesson title covers Train/Test Splitting & Cross-Validation while starter deliverables specify Normalisation & Scaling (models/scaler.pkl, docs/scaling_comparison.png). Both are implemented via leakage-safe splitting, Pipeline-wrapped 5-fold CV, and scaler persistence.",
+  "target_column": "final_score",
+  "target_scaled": false,
+  "excluded_leakage_columns": [
+    "final_score",
+    "grade"
+  ],
+  "expected_scaler_input_features": [
+    "age",
+    "study_hrs",
+    "assignments",
+    "midterm",
+    "study_hrs_per_assignment",
+    "workload_efficiency_index",
+    "prep_intensity_score",
+    "midterm_per_study_hr"
+  ],
+  "expected_pipeline_input_features": [
+    "age",
+    "study_hrs",
+    "assignments",
+    "midterm",
+    "study_hrs_per_assignment",
+    "workload_efficiency_index",
+    "prep_intensity_score",
+    "midterm_per_study_hr",
+    "has_zero_assignments",
+    "is_collaborative_study",
+    "study_mode"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 64,
+    "test_rows": 16
+  },
+  "train_before_stats": {
+    "age": {
+      "mean": 23.25,
+      "std": 2.7951,
+      "median": 23.0,
+      "iqr": 5.0,
+      "min": 19.0,
+      "max": 27.0
+    },
+    "study_hrs": {
+      "mean": 4.8414,
+      "std": 1.6031,
+      "median": 4.55,
+      "iqr": 2.175,
+      "min": 1.3,
+      "max": 8.0
+    },
+    "assignments": {
+      "mean": 4.4062,
+      "std": 2.8324,
+      "median": 5.0,
+      "iqr": 5.0,
+      "min": 0.0,
+      "max": 9.0
+    },
+    "midterm": {
+      "mean": 64.875,
+      "std": 19.6322,
+      "median": 67.0,
+      "iqr": 29.5,
+      "min": 30.0,
+      "max": 99.0
+    },
+    "study_hrs_per_assignment": {
+      "mean": 1.9524,
+      "std": 1.8805,
+      "median": 1.0857,
+      "iqr": 2.0625,
+      "min": 0.2167,
+      "max": 7.4
+    },
+    "workload_efficiency_index": {
+      "mean": 25.8125,
+      "std": 16.5801,
+      "median": 23.05,
+      "iqr": 22.075,
+      "min": 3.7,
+      "max": 68.0
+    },
+    "prep_intensity_score": {
+      "mean": 0.627,
+      "std": 0.1543,
+      "median": 0.6137,
+      "iqr": 0.2128,
+      "min": 0.2712,
+      "max": 0.965
+    },
+    "midterm_per_study_hr": {
+      "mean": 14.9592,
+      "std": 6.6635,
+      "median": 14.1606,
+      "iqr": 7.8917,
+      "min": 4.7692,
+      "max": 36.087
+    }
+  },
+  "scaler_comparison": {
+    "standard": {
+      "scaler_class": "StandardScaler",
+      "fitted_on": "X_train only",
+      "train_after": {
+        "age": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.0894,
+          "iqr": 1.7889,
+          "min": -1.5205,
+          "max": 1.3416
+        },
+        "study_hrs": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.1818,
+          "iqr": 1.3568,
+          "min": -2.2092,
+          "max": 1.9703
+        },
+        "assignments": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": 0.2096,
+          "iqr": 1.7653,
+          "min": -1.5557,
+          "max": 1.6219
+        },
+        "midterm": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": 0.1082,
+          "iqr": 1.5026,
+          "min": -1.7764,
+          "max": 1.7382
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.0,
+          "std": 1.0,
+          "median": -0.4609,
+          "iqr": 1.0968,
+          "min": -0.923,
+          "max": 2.8969
+        },
+        "workload_efficiency_index": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.1666,
+          "iqr": 1.3314,
+          "min": -1.3337,
+          "max": 2.5445
+        },
+        "prep_intensity_score": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.0859,
+          "iqr": 1.3791,
+          "min": -2.305,
+          "max": 2.1902
+        },
+        "midterm_per_study_hr": {
+          "mean": -0.0,
+          "std": 1.0,
+          "median": -0.1198,
+          "iqr": 1.1843,
+          "min": -1.5292,
+          "max": 3.1707
+        }
+      },
+      "test_after": {
+        "age": {
+          "mean": -0.1565,
+          "std": 0.6599,
+          "median": -0.2683,
+          "iqr": 0.7155,
+          "min": -1.5205,
+          "max": 0.9839
+        },
+        "study_hrs": {
+          "mean": -0.3826,
+          "std": 1.1877,
+          "median": -0.4001,
+          "iqr": 2.1209,
+          "min": -2.3339,
+          "max": 1.7208
+        },
+        "assignments": {
+          "mean": -0.2096,
+          "std": 0.9191,
+          "median": -0.1434,
+          "iqr": 1.5005,
+          "min": -1.5557,
+          "max": 1.2688
+        },
+        "midterm": {
+          "mean": 0.2037,
+          "std": 1.262,
+          "median": 0.7195,
+          "iqr": 2.445,
+          "min": -1.7764,
+          "max": 1.7382
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.0787,
+          "std": 1.1469,
+          "median": -0.557,
+          "iqr": 1.4269,
+          "min": -0.9547,
+          "max": 2.7373
+        },
+        "workload_efficiency_index": {
+          "mean": -0.4105,
+          "std": 0.8306,
+          "median": -0.6491,
+          "iqr": 1.0871,
+          "min": -1.2854,
+          "max": 1.8629
+        },
+        "prep_intensity_score": {
+          "mean": -0.1187,
+          "std": 1.0338,
+          "median": -0.1747,
+          "iqr": 1.1261,
+          "min": -1.8107,
+          "max": 1.6071
+        },
+        "midterm_per_study_hr": {
+          "mean": 1.1314,
+          "std": 2.9593,
+          "median": 0.3955,
+          "iqr": 2.6077,
+          "min": -1.4629,
+          "max": 11.2615
+        }
+      }
+    },
+    "minmax": {
+      "scaler_class": "MinMaxScaler",
+      "fitted_on": "X_train only",
+      "train_after": {
+        "age": {
+          "mean": 0.5312,
+          "std": 0.3494,
+          "median": 0.5,
+          "iqr": 0.625,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "study_hrs": {
+          "mean": 0.5286,
+          "std": 0.2393,
+          "median": 0.4851,
+          "iqr": 0.3246,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "assignments": {
+          "mean": 0.4896,
+          "std": 0.3147,
+          "median": 0.5556,
+          "iqr": 0.5556,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "midterm": {
+          "mean": 0.5054,
+          "std": 0.2845,
+          "median": 0.5362,
+          "iqr": 0.4275,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.2416,
+          "std": 0.2618,
+          "median": 0.121,
+          "iqr": 0.2871,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "workload_efficiency_index": {
+          "mean": 0.3439,
+          "std": 0.2579,
+          "median": 0.3009,
+          "iqr": 0.3433,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "prep_intensity_score": {
+          "mean": 0.5128,
+          "std": 0.2225,
+          "median": 0.4937,
+          "iqr": 0.3068,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "midterm_per_study_hr": {
+          "mean": 0.3254,
+          "std": 0.2128,
+          "median": 0.2999,
+          "iqr": 0.252,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "test_after": {
+        "age": {
+          "mean": 0.4766,
+          "std": 0.2306,
+          "median": 0.4375,
+          "iqr": 0.25,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "study_hrs": {
+          "mean": 0.437,
+          "std": 0.2842,
+          "median": 0.4328,
+          "iqr": 0.5075,
+          "min": -0.0299,
+          "max": 0.9403
+        },
+        "assignments": {
+          "mean": 0.4236,
+          "std": 0.2893,
+          "median": 0.4444,
+          "iqr": 0.4722,
+          "min": 0.0,
+          "max": 0.8889
+        },
+        "midterm": {
+          "mean": 0.5634,
+          "std": 0.3591,
+          "median": 0.7101,
+          "iqr": 0.6957,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.2622,
+          "std": 0.3002,
+          "median": 0.0958,
+          "iqr": 0.3735,
+          "min": -0.0083,
+          "max": 0.9582
+        },
+        "workload_efficiency_index": {
+          "mean": 0.238,
+          "std": 0.2142,
+          "median": 0.1765,
+          "iqr": 0.2803,
+          "min": 0.0124,
+          "max": 0.8243
+        },
+        "prep_intensity_score": {
+          "mean": 0.4864,
+          "std": 0.23,
+          "median": 0.4739,
+          "iqr": 0.2505,
+          "min": 0.11,
+          "max": 0.8703
+        },
+        "midterm_per_study_hr": {
+          "mean": 0.5661,
+          "std": 0.6296,
+          "median": 0.4095,
+          "iqr": 0.5548,
+          "min": 0.0141,
+          "max": 2.7215
+        }
+      }
+    },
+    "robust": {
+      "scaler_class": "RobustScaler",
+      "fitted_on": "X_train only",
+      "train_after": {
+        "age": {
+          "mean": 0.05,
+          "std": 0.559,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -0.8,
+          "max": 0.8
+        },
+        "study_hrs": {
+          "mean": 0.134,
+          "std": 0.737,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -1.4943,
+          "max": 1.5862
+        },
+        "assignments": {
+          "mean": -0.1187,
+          "std": 0.5665,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -1.0,
+          "max": 0.8
+        },
+        "midterm": {
+          "mean": -0.072,
+          "std": 0.6655,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -1.2542,
+          "max": 1.0847
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.4202,
+          "std": 0.9117,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -0.4213,
+          "max": 3.0614
+        },
+        "workload_efficiency_index": {
+          "mean": 0.1251,
+          "std": 0.7511,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -0.8766,
+          "max": 2.0362
+        },
+        "prep_intensity_score": {
+          "mean": 0.0623,
+          "std": 0.7251,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -1.6091,
+          "max": 1.6505
+        },
+        "midterm_per_study_hr": {
+          "mean": 0.1012,
+          "std": 0.8444,
+          "median": 0.0,
+          "iqr": 1.0,
+          "min": -1.19,
+          "max": 2.7784
+        }
+      },
+      "test_after": {
+        "age": {
+          "mean": -0.0375,
+          "std": 0.3689,
+          "median": -0.1,
+          "iqr": 0.4,
+          "min": -0.8,
+          "max": 0.6
+        },
+        "study_hrs": {
+          "mean": -0.148,
+          "std": 0.8754,
+          "median": -0.1609,
+          "iqr": 1.5632,
+          "min": -1.5862,
+          "max": 1.4023
+        },
+        "assignments": {
+          "mean": -0.2375,
+          "std": 0.5207,
+          "median": -0.2,
+          "iqr": 0.85,
+          "min": -1.0,
+          "max": 0.6
+        },
+        "midterm": {
+          "mean": 0.0636,
+          "std": 0.8399,
+          "median": 0.4068,
+          "iqr": 1.6271,
+          "min": -1.2542,
+          "max": 1.0847
+        },
+        "study_hrs_per_assignment": {
+          "mean": 0.492,
+          "std": 1.0457,
+          "median": -0.0876,
+          "iqr": 1.301,
+          "min": -0.4502,
+          "max": 2.916
+        },
+        "workload_efficiency_index": {
+          "mean": -0.1832,
+          "std": 0.6239,
+          "median": -0.3624,
+          "iqr": 0.8165,
+          "min": -0.8403,
+          "max": 1.5243
+        },
+        "prep_intensity_score": {
+          "mean": -0.0238,
+          "std": 0.7496,
+          "median": -0.0644,
+          "iqr": 0.8165,
+          "min": -1.2506,
+          "max": 1.2276
+        },
+        "midterm_per_study_hr": {
+          "mean": 1.0565,
+          "std": 2.4987,
+          "median": 0.4351,
+          "iqr": 2.2019,
+          "min": -1.134,
+          "max": 9.6101
+        }
+      }
+    }
+  },
+  "leakage_demonstration": {
+    "explanation": "Fitting on the full dataset leaks test-set mean, std, min, and max into training parameters. Under train-only MinMaxScaler, unseen test extremes fall outside [0, 1]; full-dataset scaling artificially clips test bounds into [0, 1].",
+    "standard_scaler_mean_drift_abs": {
+      "age": 0.0875,
+      "study_hrs": 0.1227,
+      "assignments": 0.1188,
+      "midterm": 0.8,
+      "study_hrs_per_assignment": 0.0296,
+      "workload_efficiency_index": 1.3612,
+      "prep_intensity_score": 0.0037,
+      "midterm_per_study_hr": 1.5078
+    },
+    "train_only_minmax_test_bounds": {
+      "age": [
+        0.0,
+        0.875
+      ],
+      "study_hrs": [
+        -0.0299,
+        0.9403
+      ],
+      "assignments": [
+        0.0,
+        0.8889
+      ],
+      "midterm": [
+        0.0,
+        1.0
+      ],
+      "study_hrs_per_assignment": [
+        -0.0083,
+        0.9582
+      ],
+      "workload_efficiency_index": [
+        0.0124,
+        0.8243
+      ],
+      "prep_intensity_score": [
+        0.11,
+        0.8703
+      ],
+      "midterm_per_study_hr": [
+        0.0141,
+        2.7215
+      ]
+    },
+    "leaky_full_minmax_test_bounds": {
+      "age": [
+        0.0,
+        0.875
+      ],
+      "study_hrs": [
+        0.0,
+        0.942
+      ],
+      "assignments": [
+        0.0,
+        0.8889
+      ],
+      "midterm": [
+        0.0,
+        1.0
+      ],
+      "study_hrs_per_assignment": [
+        0.0,
+        0.9586
+      ],
+      "workload_efficiency_index": [
+        0.0124,
+        0.8243
+      ],
+      "prep_intensity_score": [
+        0.11,
+        0.8703
+      ],
+      "midterm_per_study_hr": [
+        0.0052,
+        1.0
+      ]
+    }
+  },
+  "cross_validation_and_holdout": {
+    "standard": {
+      "scaler": "StandardScaler",
+      "estimator": "Ridge(alpha=1.0)",
+      "cv_folds": 5,
+      "cv_rmse_mean": 6.9514,
+      "cv_rmse_std": 2.5783,
+      "cv_r2_mean": 0.7924,
+      "holdout_test_rmse": 7.6402,
+      "holdout_test_r2": 0.8628
+    },
+    "minmax": {
+      "scaler": "MinMaxScaler",
+      "estimator": "Ridge(alpha=1.0)",
+      "cv_folds": 5,
+      "cv_rmse_mean": 7.2546,
+      "cv_rmse_std": 2.3479,
+      "cv_r2_mean": 0.7793,
+      "holdout_test_rmse": 7.7317,
+      "holdout_test_r2": 0.8595
+    },
+    "robust": {
+      "scaler": "RobustScaler",
+      "estimator": "Ridge(alpha=1.0)",
+      "cv_folds": 5,
+      "cv_rmse_mean": 6.9448,
+      "cv_rmse_std": 2.5303,
+      "cv_r2_mean": 0.7927,
+      "holdout_test_rmse": 7.6624,
+      "holdout_test_r2": 0.862
+    }
+  }
+}
