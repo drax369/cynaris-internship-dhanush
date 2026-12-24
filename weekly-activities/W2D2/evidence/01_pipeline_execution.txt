@@ -1,0 +1,46 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 15:26:45 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2
+Exit Code   : 0
+========================================================================
+
+========================================================================
+W2D2 — MISSING DATA HANDLING PIPELINE
+========================================================================
+
+Loaded dataset: 80 rows x 8 columns
+
+Missing values before cleaning:
+age                0
+study_hrs          8
+assignments        0
+midterm            0
+final_score        0
+grade              0
+study_mode         5
+optional_notes    50
+
+Cleaning summary:
+  Dropped columns        : ['optional_notes']
+  Numeric imputations    : {'study_hrs': 4.55}
+  Categorical imputations: {'study_mode': 'Group_Study'}
+  Final shape            : (80, 7)
+  Remaining missing      : 0
+  Plots generated        : {'missingness_before_after': 'missingness_before_after.png', 'imputation_distributions': 'imputation_distributions.png'}
+
+Cleaned dataset (root)     : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2\data\cleaned_dataset.csv
+Cleaned dataset (processed): C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2\data\processed\cleaned_dataset.csv
+Audit report               : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2\data\processed\cleaning_report.json
+
+Artifact checks: 6/6 passed (failed=0)
+  [PASSED] Test 1: Raw Dataset Integrity: shape=(80, 8), nulls={study_hrs:8, study_mode:5, optional_notes:50}
+  [PASSED] Test 2: Cleaned CSVs Zero Nulls & Parity: shape=(80, 7), total_nulls=0, root_equals_processed=True
+  [PASSED] Test 3: Grade vs Final Score Consistency: All 80 grade labels match final_score bins
+  [PASSED] Test 4: Cleaning Report JSON Accuracy: dropped=['optional_notes'], numeric={'study_hrs': 4.55}, cat={'study_mode': 'Group_Study'}
+  [PASSED] Test 5: Plot Verification (missingness_before_after.png): missingness_before_after.png (4191x1778, 349,342 bytes)
+  [PASSED] Test 6: Plot Verification (imputation_distributions.png): imputation_distributions.png (4177x1719, 237,124 bytes)
+
+W2D2 cleaning completed successfully.
