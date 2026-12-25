@@ -1,0 +1,107 @@
+{
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "healthy",
+      "ready": true,
+      "sentiment_model": {
+        "loaded": true,
+        "model_id": "LogisticRegression_TFIDF",
+        "error": null
+      },
+      "rag_service": {
+        "ready": true,
+        "indexed_chunks": 69,
+        "ollama_reachable": true,
+        "error": null
+      },
+      "tabular_model_loaded": true
+    }
+  },
+  "predict_positive": {
+    "status_code": 200,
+    "body": {
+      "sentiment": "positive",
+      "label": 1,
+      "confidence": 0.8745,
+      "probabilities": {
+        "negative": 0.1255,
+        "positive": 0.8745
+      },
+      "model_id": "LogisticRegression_TFIDF"
+    }
+  },
+  "predict_negative": {
+    "status_code": 200,
+    "body": {
+      "sentiment": "negative",
+      "label": 0,
+      "confidence": 0.8099,
+      "probabilities": {
+        "negative": 0.8099,
+        "positive": 0.1901
+      },
+      "model_id": "LogisticRegression_TFIDF"
+    }
+  },
+  "predict_tabular": {
+    "status_code": 200,
+    "body": {
+      "survived": 1,
+      "survival_probability": 0.9672,
+      "model_id": "W4D2_RandomForest_Titanic_Pipeline"
+    }
+  },
+  "query_rag": {
+    "status_code": 200,
+    "body": {
+      "question": "Why was ROC-AUC chosen for W4D1 and W4D2?",
+      "answer": "According to the context, ROC-AUC was chosen for W4D1 and W4D2 as the primary optimization metric because it is a threshold-independent ranking metric that compares probability separation without relying on a single cutoff (0.50). This is stated in the source rag_metrics_reference.md (week=W4D3).",
+      "generation_mode": "ollama_live:llama3.2:latest",
+      "query_generation_mode": "ollama_live:llama3.2:latest",
+      "multi_queries_used": [
+        "Why was ROC-AUC chosen for W4D1 and W4D2?",
+        "ROC-AUC chosen for W4D1 and W4D",
+        "Why ROC-AUC was selected for W4D1 and W4D"
+      ],
+      "retrieved_sources": [
+        "model_performance.md",
+        "model_performance.md",
+        "rag_metrics_reference.md"
+      ],
+      "retrieved_metadata": [
+        {
+          "source": "model_performance.md",
+          "section_header": "W4D3 \u2014 Model Performance & Serialization Report",
+          "week_id": "W4D3",
+          "doc_type": "evaluation_report",
+          "module_name": "docs",
+          "file_path": "model_performance.md"
+        },
+        {
+          "source": "model_performance.md",
+          "week_id": "W4D3",
+          "module_name": "docs",
+          "doc_type": "evaluation_report",
+          "file_path": "model_performance.md",
+          "section_header": "4. Honest Cross-Day Comparison (`W4D1` / `W4D2` / `W3D4`)"
+        },
+        {
+          "week_id": "W4D3",
+          "source": "rag_metrics_reference.md",
+          "section_header": "Choose the Right Metrics \u2014 Classification & Evaluation Reference",
+          "doc_type": "reference_guide",
+          "file_path": "rag_metrics_reference.md",
+          "module_name": "docs"
+        }
+      ],
+      "cosines": [
+        0.2674,
+        0.2631,
+        0.2488
+      ],
+      "filter_fallback_applied": false
+    }
+  },
+  "docs_status_code": 200
+}

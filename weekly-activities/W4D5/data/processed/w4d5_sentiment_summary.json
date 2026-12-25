@@ -1,0 +1,108 @@
+{
+  "dataset_profile": {
+    "dataset_source": "UCI Machine Learning Repository \u2014 Sentiment Labelled Sentences (Kotzias et al., KDD 2015)",
+    "raw_shape": [
+      3000,
+      3
+    ],
+    "raw_missing_counts": {
+      "text": 0,
+      "label": 0,
+      "source_domain": 0
+    },
+    "exact_text_duplicates_removed": 17,
+    "deduplicated_shape": [
+      2983,
+      3
+    ],
+    "raw_class_distribution": {
+      "0": 1500,
+      "1": 1500
+    },
+    "deduplicated_class_distribution": {
+      "0": 1493,
+      "1": 1490
+    },
+    "source_domain_counts": {
+      "amazon_cells": 1000,
+      "imdb": 1000,
+      "yelp": 1000
+    }
+  },
+  "split": {
+    "train_rows": 2386,
+    "test_rows": 597,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "evaluations": {
+    "LogisticRegression": {
+      "metrics": {
+        "accuracy": 0.7956,
+        "precision": 0.7953,
+        "recall": 0.7953,
+        "f1": 0.7953,
+        "roc_auc": 0.893
+      },
+      "confusion_matrix": {
+        "matrix": [
+          [
+            238,
+            61
+          ],
+          [
+            61,
+            237
+          ]
+        ],
+        "tn": 238,
+        "fp": 61,
+        "fn": 61,
+        "tp": 237
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\nNegative (0)     0.7960    0.7960    0.7960       299\nPositive (1)     0.7953    0.7953    0.7953       298\n\n    accuracy                         0.7956       597\n   macro avg     0.7956    0.7956    0.7956       597\nweighted avg     0.7956    0.7956    0.7956       597\n",
+      "train_accuracy": 0.9761
+    },
+    "RandomForestClassifier": {
+      "metrics": {
+        "accuracy": 0.7571,
+        "precision": 0.7742,
+        "recall": 0.7248,
+        "f1": 0.7487,
+        "roc_auc": 0.8429
+      },
+      "confusion_matrix": {
+        "matrix": [
+          [
+            236,
+            63
+          ],
+          [
+            82,
+            216
+          ]
+        ],
+        "tn": 236,
+        "fp": 63,
+        "fn": 82,
+        "tp": 216
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\nNegative (0)     0.7421    0.7893    0.7650       299\nPositive (1)     0.7742    0.7248    0.7487       298\n\n    accuracy                         0.7571       597\n   macro avg     0.7582    0.7571    0.7568       597\nweighted avg     0.7581    0.7571    0.7569       597\n",
+      "train_accuracy": 0.9744
+    }
+  },
+  "selected_model": "LogisticRegression",
+  "model_id": "LogisticRegression_TFIDF",
+  "serialization_parity": {
+    "artifact_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D5\\models\\sentiment_model.pkl",
+    "size_bytes": 79993,
+    "preds_identical": true,
+    "max_prob_abs_diff": 0.0
+  },
+  "artifacts": {
+    "sentiment_model_pkl": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D5\\models\\sentiment_model.pkl",
+    "sentiment_comparison_csv": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D5\\models\\sentiment_comparison.csv",
+    "confusion_matrix_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D5\\docs\\sentiment_confusion_matrix.png",
+    "roc_curve_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D5\\docs\\sentiment_roc_curve.png"
+  }
+}
