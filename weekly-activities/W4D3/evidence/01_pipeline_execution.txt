@@ -1,0 +1,25 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:10:18 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D3
+Exit Code   : 0
+========================================================================
+
+=== W4D3 Model Serialization (joblib vs stdlib pickle) ===
+W4D2 Source Format: pickle protocol 4 (written by joblib.dump uncompressed) (2,001,131 bytes)
+  joblib (compress=0): size=2,001,563 B | preds_identical=True | max_prob_diff=0.0e+00
+  joblib (compress=3): size=520,081 B | preds_identical=True | max_prob_diff=0.0e+00
+  stdlib pickle (HIGHEST_PROTOCOL): size=1,955,629 B | preds_identical=True | max_prob_diff=0.0e+00
+
+=== W4D3 Holdout Evaluation Metrics (n=179) ===
+Metrics: {'accuracy': 0.7821, 'precision': 0.7679, 'recall': 0.6232, 'f1': 0.688, 'roc_auc': 0.83}
+Confusion Matrix: {'matrix': [[97, 13], [26, 43]], 'tn': 97, 'fp': 13, 'fn': 26, 'tp': 43}
+
+=== W4D3 RAG Smoke Test (LangChain + ChromaDB + Ollama) ===
+Docs=3 | Chunks stored/reloaded=40/40
+  Q: Why was ROC-AUC chosen as the optimization metric instead of accuracy alone?
+  Mode: extractive_offline_fallback | Sources: ['rag_metrics_reference.md', 'model_card.md', 'model_performance.md'] | Cosines: [0.3647, 0.3203, 0.3037]
+  Q: How did the W4D2 RandomForest holdout performance compare to W3D4 LogisticRegression?
+  Mode: extractive_offline_fallback | Sources: ['model_card.md', 'model_performance.md', 'model_card.md'] | Cosines: [0.2555, 0.2343, 0.209]
