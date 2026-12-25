@@ -1,0 +1,292 @@
+{
+  "dataset_profile": {
+    "dataset_name": "UCI Adult Income (Census Income)",
+    "source_metadata": {
+      "source_url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+      "dataset_page": "https://archive.ics.uci.edu/dataset/2/adult",
+      "citation": "Kohavi, R. (1996). Census Income / Adult. UCI Machine Learning Repository.",
+      "license": "CC BY 4.0 (per UCI ML Repository)",
+      "downloaded_utc": "2026-12-25T23:11:53.499526+00:00",
+      "files": [
+        "Index",
+        "adult.data",
+        "adult.names",
+        "adult.test",
+        "old.adult.names"
+      ]
+    },
+    "raw_shape": [
+      48842,
+      15
+    ],
+    "raw_missing_question_mark_counts": {
+      "workclass": 2799,
+      "occupation": 2809,
+      "native_country": 857
+    },
+    "exact_duplicates_removed": 52,
+    "cleaned_shape": [
+      48790,
+      17
+    ],
+    "income_distribution": {
+      "<=50K": 37109,
+      ">50K": 11681
+    },
+    "sex_distribution": {
+      "Female": 16176,
+      "Male": 32614
+    },
+    "race_distribution": {
+      "Amer-Indian-Eskimo": 470,
+      "Asian-Pac-Islander": 1517,
+      "Black": 4683,
+      "Other": 406,
+      "White": 41714
+    },
+    "favorable_outcome": ">50K (income_binary=1)",
+    "unfavorable_outcome": "<=50K (income_binary=0)",
+    "protected_attribute": "sex (sex_binary: Male=1 privileged, Female=0 unprivileged)"
+  },
+  "split": {
+    "train_rows": 39032,
+    "test_rows": 9758,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "fairness_audit": {
+    "ground_truth_train": {
+      "privileged_base_rate": 0.3039,
+      "unprivileged_base_rate": 0.1093,
+      "disparate_impact": 0.3598,
+      "statistical_parity_difference": -0.1946
+    },
+    "ground_truth_test": {
+      "privileged_base_rate": 0.3038,
+      "unprivileged_base_rate": 0.1094,
+      "disparate_impact": 0.3601,
+      "statistical_parity_difference": -0.1944
+    },
+    "reweighing_subgroup_weights": {
+      "Male_gt50K": 0.7877,
+      "Male_le50K": 1.0927,
+      "Female_gt50K": 2.1896,
+      "Female_le50K": 0.854
+    },
+    "sample_weight_stats": {
+      "min": 0.7877,
+      "max": 2.1896,
+      "mean": 1.0,
+      "std": 0.266
+    },
+    "baseline_metrics": {
+      "accuracy": 0.8473,
+      "precision": 0.7208,
+      "recall": 0.5912,
+      "f1": 0.6496,
+      "roc_auc": 0.9011,
+      "confusion_matrix": {
+        "tn": 6887,
+        "fp": 535,
+        "fn": 955,
+        "tp": 1381
+      }
+    },
+    "baseline_fairness": {
+      "disparate_impact": 0.3068,
+      "statistical_parity_difference": -0.1767,
+      "equal_opportunity_difference": -0.0842,
+      "average_odds_difference": -0.0814,
+      "privileged_selection_rate": 0.2549,
+      "unprivileged_selection_rate": 0.0782,
+      "privileged_tpr": 0.6039,
+      "unprivileged_tpr": 0.5198
+    },
+    "mitigated_metrics": {
+      "accuracy": 0.8429,
+      "precision": 0.7272,
+      "recall": 0.5501,
+      "f1": 0.6264,
+      "roc_auc": 0.8919,
+      "confusion_matrix": {
+        "tn": 6940,
+        "fp": 482,
+        "fn": 1051,
+        "tp": 1285
+      }
+    },
+    "mitigated_fairness": {
+      "disparate_impact": 0.6706,
+      "statistical_parity_difference": -0.067,
+      "equal_opportunity_difference": 0.2007,
+      "average_odds_difference": 0.1,
+      "privileged_selection_rate": 0.2033,
+      "unprivileged_selection_rate": 0.1363,
+      "privileged_tpr": 0.5197,
+      "unprivileged_tpr": 0.7203
+    },
+    "plot_paths": {
+      "fairness_before_after_metrics": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\fairness_before_after_metrics.png",
+      "fairness_vs_utility_tradeoff": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\fairness_vs_utility_tradeoff.png"
+    },
+    "eighty_percent_heuristic_note": "The 80% rule (Disparate Impact >= 0.80) is used as a regulatory/audit screening heuristic, not definitive proof of legal fairness or causal non-discrimination."
+  },
+  "shap_summary": {
+    "explainer_type": "shap.LinearExplainer",
+    "evaluated_test_samples": 1000,
+    "feature_count": 105,
+    "expected_base_value_log_odds": -1.7474,
+    "shap_matrix_shape": [
+      1000,
+      105
+    ],
+    "top_global_features": [
+      {
+        "feature": "marital_status_Married-civ-spouse",
+        "mean_abs_shap": 0.7681,
+        "model_coefficient": 1.558
+      },
+      {
+        "feature": "capital_gain",
+        "mean_abs_shap": 0.6944,
+        "model_coefficient": 2.3214
+      },
+      {
+        "feature": "education_num",
+        "mean_abs_shap": 0.5227,
+        "model_coefficient": 0.7331
+      },
+      {
+        "feature": "marital_status_Never-married",
+        "mean_abs_shap": 0.4865,
+        "model_coefficient": -1.1106
+      },
+      {
+        "feature": "sex_Female",
+        "mean_abs_shap": 0.4274,
+        "model_coefficient": -0.9144
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.2656,
+        "model_coefficient": 0.3083
+      },
+      {
+        "feature": "relationship_Own-child",
+        "mean_abs_shap": 0.2618,
+        "model_coefficient": -1.0326
+      },
+      {
+        "feature": "hours_per_week",
+        "mean_abs_shap": 0.2423,
+        "model_coefficient": 0.3704
+      },
+      {
+        "feature": "marital_status_Divorced",
+        "mean_abs_shap": 0.1899,
+        "model_coefficient": -0.689
+      },
+      {
+        "feature": "occupation_Exec-managerial",
+        "mean_abs_shap": 0.181,
+        "model_coefficient": 0.8052
+      },
+      {
+        "feature": "occupation_Other-service",
+        "mean_abs_shap": 0.1532,
+        "model_coefficient": -0.8216
+      },
+      {
+        "feature": "relationship_Husband",
+        "mean_abs_shap": 0.1425,
+        "model_coefficient": -0.304
+      }
+    ],
+    "local_instance_summary": {
+      "test_row_index": 308,
+      "raw_profile": {
+        "age": 50,
+        "fnlwgt": 392668,
+        "education_num": 16,
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "workclass": "State-gov",
+        "education": "Doctorate",
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "native_country": "United-States"
+      },
+      "true_label": 1,
+      "predicted_prob_gt50k": 0.7919,
+      "predicted_log_odds": 1.3362,
+      "top_positive_drivers": [
+        {
+          "feature": "education_num",
+          "shap_value": 1.6182
+        },
+        {
+          "feature": "marital_status_Married-civ-spouse",
+          "shap_value": 0.8881
+        },
+        {
+          "feature": "sex_Female",
+          "shap_value": 0.3566
+        },
+        {
+          "feature": "marital_status_Never-married",
+          "shap_value": 0.3443
+        },
+        {
+          "feature": "occupation_Prof-specialty",
+          "shap_value": 0.2307
+        }
+      ],
+      "top_negative_drivers": [
+        {
+          "feature": "capital_gain",
+          "shap_value": -0.4929
+        },
+        {
+          "feature": "workclass_State-gov",
+          "shap_value": -0.4056
+        },
+        {
+          "feature": "relationship_Husband",
+          "shap_value": -0.1976
+        },
+        {
+          "feature": "occupation_Exec-managerial",
+          "shap_value": -0.1047
+        },
+        {
+          "feature": "sex_Male",
+          "shap_value": -0.0902
+        }
+      ]
+    },
+    "plot_paths": {
+      "shap_summary_beeswarm": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_summary_beeswarm.png",
+      "shap_feature_importance_bar": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_feature_importance_bar.png",
+      "shap_local_waterfall": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_local_waterfall.png"
+    },
+    "interpretation_guide": "In LogisticRegression log-odds space, positive SHAP values push f(x) upward toward income >50K, whereas negative SHAP values push f(x) downward toward <=50K relative to E[f(x)]."
+  },
+  "model_card_validation": {
+    "pdf_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\reports\\model_card.pdf",
+    "size_bytes": 4953,
+    "page_count": 1,
+    "extracted_char_count": 3529,
+    "all_12_sections_present": true,
+    "missing_sections": [],
+    "explicit_no_demographic_disclosure": true
+  },
+  "india_bias_case": {
+    "report_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\reports\\india_bias_case.md",
+    "summary_word_count": 217,
+    "verified_source_count": 4
+  }
+}

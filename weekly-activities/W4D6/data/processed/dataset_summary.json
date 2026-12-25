@@ -1,0 +1,49 @@
+{
+  "dataset_name": "UCI Adult Income (Census Income)",
+  "source_metadata": {
+    "source_url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "dataset_page": "https://archive.ics.uci.edu/dataset/2/adult",
+    "citation": "Kohavi, R. (1996). Census Income / Adult. UCI Machine Learning Repository.",
+    "license": "CC BY 4.0 (per UCI ML Repository)",
+    "downloaded_utc": "2026-12-25T23:11:53.499526+00:00",
+    "files": [
+      "Index",
+      "adult.data",
+      "adult.names",
+      "adult.test",
+      "old.adult.names"
+    ]
+  },
+  "raw_shape": [
+    48842,
+    15
+  ],
+  "raw_missing_question_mark_counts": {
+    "workclass": 2799,
+    "occupation": 2809,
+    "native_country": 857
+  },
+  "exact_duplicates_removed": 52,
+  "cleaned_shape": [
+    48790,
+    17
+  ],
+  "income_distribution": {
+    "<=50K": 37109,
+    ">50K": 11681
+  },
+  "sex_distribution": {
+    "Female": 16176,
+    "Male": 32614
+  },
+  "race_distribution": {
+    "Amer-Indian-Eskimo": 470,
+    "Asian-Pac-Islander": 1517,
+    "Black": 4683,
+    "Other": 406,
+    "White": 41714
+  },
+  "favorable_outcome": ">50K (income_binary=1)",
+  "unfavorable_outcome": "<=50K (income_binary=0)",
+  "protected_attribute": "sex (sex_binary: Male=1 privileged, Female=0 unprivileged)"
+}

@@ -1,0 +1,14 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/2/adult",
+  "citation": "Kohavi, R. (1996). Census Income / Adult. UCI Machine Learning Repository.",
+  "license": "CC BY 4.0 (per UCI ML Repository)",
+  "downloaded_utc": "2026-12-25T23:11:53.499526+00:00",
+  "files": [
+    "Index",
+    "adult.data",
+    "adult.names",
+    "adult.test",
+    "old.adult.names"
+  ]
+}
