@@ -1,0 +1,4 @@
+model_name,metric_name,score,date
+LogisticRegression_Baseline,roc_auc,0.8465,2026-12-24
+LogisticRegression_Baseline,accuracy,0.8156,2026-12-24
+LogisticRegression_Baseline,f1,0.7442,2026-12-24
