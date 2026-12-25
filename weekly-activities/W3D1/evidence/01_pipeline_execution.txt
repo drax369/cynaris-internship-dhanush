@@ -1,0 +1,25 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:01:32 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1
+Exit Code   : 0
+========================================================================
+
+=== W3D1 Learning Exercise: LinearRegression / Ridge / Lasso (Diabetes) ===
+Intercept: 153.7365 | Coefficients: {'age': 1.7538, 'sex': -11.5118, 'bmi': 25.6071, 'bp': 16.8289, 's1': -44.4489, 's2': 24.641, 's3': 7.677, 's4': 13.1388, 's5': 35.1612, 's6': 2.3514}
+  LinearRegression: MSE=2900.1936 | RMSE=53.8534 | MAE=42.7941 | R2=0.4526
+  Ridge(alpha=1.0): MSE=2892.0146 | RMSE=53.7775 | MAE=42.812 | R2=0.4541
+  Lasso(alpha=0.1): MSE=2884.6243 | RMSE=53.7087 | MAE=42.8052 | R2=0.4555
+
+=== W3D1 Project Baseline: Titanic LogisticRegression (via W2D5 pipeline) ===
+Train shape=[712, 22] | Test shape=[179, 22]
+Holdout metrics: {'accuracy': 0.8156, 'roc_auc': 0.8465, 'f1': 0.7442, 'precision': 0.8, 'recall': 0.6957}
+Five sample predictions vs actual:
+  row=565 actual=0 pred=0 prob=0.0835
+  row=160 actual=0 pred=0 prob=0.0717
+  row=553 actual=1 pred=0 prob=0.1434
+  row=860 actual=0 pred=0 prob=0.045
+  row=241 actual=1 pred=1 prob=0.7443
+Saved: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1\models\linear_predictions.csv | C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1\models\results.csv

@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:01:32 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W3D1 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Diabetes Regression Comparison: 3 models verified, OLS R2=0.4526
+[PASSED] Test 2: Titanic Linear Predictions CSV: 179 predictions verified, probabilities in [0, 1]
+[PASSED] Test 3: Week 3 Results CSV Schema: rows=3, roc_auc=0.8465, accuracy=0.8156
+[PASSED] Test 4: W3D1 Summary JSON: survived
+[PASSED] Test 5: Plot: w3d1_predicted_vs_actual.png: w3d1_predicted_vs_actual.png (1029x801, 67,804 bytes)
+[PASSED] Test 6: Plot: w3d1_residuals_comparison.png: w3d1_residuals_comparison.png (2227x651, 101,188 bytes)
+[PASSED] Test 7: Notebook Integrity: 5 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 7 | Passed: 7 | Failed: 0
