@@ -1,0 +1,20 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:03:14 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D2
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W3D2 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Scored Records CSV: rows=179, positive_preds=64
+[PASSED] Test 2: Cumulative Results CSV: rows=6, models=['LogisticRegression_Baseline', 'RandomForestClassifier']
+[PASSED] Test 3: Summary JSON & Top-5 Features: 5
+[PASSED] Test 4: Plot: w3d2_sigmoid_and_boundaries.png: w3d2_sigmoid_and_boundaries.png (1934x734, 139,908 bytes)
+[PASSED] Test 5: Plot: w3d2_confusion_matrices.png: w3d2_confusion_matrices.png (1704x704, 60,293 bytes)
+[PASSED] Test 6: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 6 | Passed: 6 | Failed: 0
