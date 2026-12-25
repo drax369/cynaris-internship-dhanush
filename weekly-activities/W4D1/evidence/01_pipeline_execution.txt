@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 20:18:29 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D1
+Exit Code   : 0
+========================================================================
+
+=== W4D1: Stratified 5-Fold CV & Learning Curves (W3D4 Best Pipeline) ===
+Input contract: Raw Titanic DataFrame (with feature_engineering + preprocessor fitted inside every CV fold)
+CV partition: 712 training rows | Untouched holdout: 179 rows
+Fold Accuracies: [0.7902, 0.7832, 0.8239, 0.7746, 0.8099]
+Mean Accuracy: 0.7964 ± 0.0180
+Fold ROC-AUC:    [0.862, 0.8262, 0.8797, 0.8442, 0.8838]
+Mean ROC-AUC:  0.8592 ± 0.0217
+Precision:     0.7409 ± 0.0454
+Recall:        0.7291 ± 0.0301
+F1 Score:      0.7333 ± 0.0160
+OOF PR-AUC:    0.8276
+Learning curve train sizes (8 points): [56, 130, 203, 276, 349, 422, 495, 569]
+Saved: {'results_csv': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\models\\results.csv', 'models_learning_curve_png': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\models\\learning_curve.png', 'evidence_learning_curve_png': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\evidence\\plots\\learning_curve.png', 'cv_metrics_and_curves_png': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\evidence\\plots\\w4d1_cv_metrics_and_curves.png'}

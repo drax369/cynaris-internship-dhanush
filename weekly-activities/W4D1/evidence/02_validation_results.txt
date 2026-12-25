@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 20:18:29 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D1
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W4D1 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: W3D4 Best Model Pipeline Contract: Pipeline steps=['feature_engineering', 'preprocessor', 'classifier'], raw_df_preds=(5,)
+[PASSED] Test 2: W4D1 CV & 8-Size Learning Curve JSON: 5-fold acc=0.7964±0.0180, roc_auc=0.8592, 8 lc_sizes
+[PASSED] Test 3: Cumulative Results CSV (No Duplicates): rows=26, unique_models=8, duplicates=0
+[PASSED] Test 4: Plot: models/learning_curve.png: learning_curve.png (1929x726, 145,593 bytes)
+[PASSED] Test 5: Plot: evidence/plots/learning_curve.png: learning_curve.png (1929x726, 145,593 bytes)
+[PASSED] Test 6: Plot: evidence/plots/w4d1_cv_metrics_and_curves.png: w4d1_cv_metrics_and_curves.png (2226x666, 115,277 bytes)
+[PASSED] Test 7: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 7 | Passed: 7 | Failed: 0
