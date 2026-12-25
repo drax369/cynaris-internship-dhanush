@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:50:25 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D5
+Exit Code   : 0
+========================================================================
+
+=== W4D5 Sentiment Classification Comparison (Untouched Test Split) ===
+Dataset profile: raw=[3000, 3], dedup=[2983, 3], dup_removed=17
+  LogisticRegression: {'accuracy': 0.7956, 'precision': 0.7953, 'recall': 0.7953, 'f1': 0.7953, 'roc_auc': 0.893} (train_acc=0.9761)
+  RandomForestClassifier: {'accuracy': 0.7571, 'precision': 0.7742, 'recall': 0.7248, 'f1': 0.7487, 'roc_auc': 0.8429} (train_acc=0.9744)
+Selected Model: LogisticRegression | Parity OK: True
+
+=== W4D5 FastAPI Endpoint Probe (TestClient) ===
+GET /health -> 200 (healthy)
+POST /predict (pos) -> 200 {'sentiment': 'positive', 'label': 1, 'confidence': 0.8745, 'probabilities': {'negative': 0.1255, 'positive': 0.8745}, 'model_id': 'LogisticRegression_TFIDF'}
+POST /predict (neg) -> 200 {'sentiment': 'negative', 'label': 0, 'confidence': 0.8099, 'probabilities': {'negative': 0.8099, 'positive': 0.1901}, 'model_id': 'LogisticRegression_TFIDF'}
+POST /predict/tabular -> 200 {'survived': 1, 'survival_probability': 0.9672, 'model_id': 'W4D2_RandomForest_Titanic_Pipeline'}
+POST /query -> 200 mode=extractive_offline_fallback sources=['model_performance.md', 'model_performance.md', 'rag_metrics_reference.md']
+GET /docs -> 200

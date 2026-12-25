@@ -1,0 +1,23 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:50:25 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D5
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D5
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8
+collecting ... collected 5 items
+
+tests/test_w4d5.py::test_sentiment_training_and_serialization_parity PASSED [ 20%]
+tests/test_w4d5.py::test_api_health_predict_tabular_and_validation_errors PASSED [ 40%]
+tests/test_w4d5.py::test_api_query_rag_fallback_and_validation PASSED    [ 60%]
+tests/test_w4d5.py::test_api_query_mocked_live_ollama PASSED             [ 80%]
+tests/test_w4d5.py::test_api_model_load_failure_and_shutdown_hygiene PASSED [100%]
+
+============================== 5 passed in 8.08s ==============================
