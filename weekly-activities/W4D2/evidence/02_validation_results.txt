@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 20:48:06 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D2
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W4D2 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Parameter Search Spaces (3-5 params, 2-3 vals): estimators=['LogisticRegression', 'RandomForestClassifier'], 4 params each (2-3 candidates)
+[PASSED] Test 2: Tuning Results CSV (40 Trials): rows=40, top_auc=0.8835
+[PASSED] Test 3: Serialized tuned_model.pkl Raw-Input Contract: loaded Pipeline, raw_df_unseen=(5,), clf=RandomForestClassifier
+[PASSED] Test 4: Cumulative Results CSV (No Duplicates): rows=34, models=10, duplicates=0
+[PASSED] Test 5: Model Card Consistency: bytes=5363, lines=50, winner=RandomForestClassifier
+[PASSED] Test 6: Plot: w4d2_tuning_comparison.png: w4d2_tuning_comparison.png (1930x696, 129,874 bytes)
+[PASSED] Test 7: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 7 | Passed: 7 | Failed: 0
