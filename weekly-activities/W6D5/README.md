@@ -36,3 +36,13 @@ Unify W6D1 (configurable `ChatOllama`, LCEL chains, AST/stub tools), W6D2 (`Conv
 
 - **Test Result:** `2 passed` (`0` warnings, `tests/test_w6d5.py`, including Streamlit `AppTest`).
 - **Artifacts:** [`reports/w6d5_chatbot_report.md`](reports/w6d5_chatbot_report.md), [`evidence/01_chatbot_rag_followup_qa.txt`](evidence/01_chatbot_rag_followup_qa.txt), [`evidence/02_shared_chains_memory_agent_check.txt`](evidence/02_shared_chains_memory_agent_check.txt), [`evidence/03_final_week6_pytest.txt`](evidence/03_final_week6_pytest.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W6D5.html`](evidence/CIA_review_W6D5.html) and [`evidence/CIA_review_W6D5.png`](evidence/CIA_review_W6D5.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W6D5/tests`, `0` warnings, includes `AppTest`).
+- **Pending Manual Evidence:** VS Code & Streamlit UI screenshots (`evidence/`) and external CIA mentor interactions (`evidence/W6D5_CIA_review_requests.md`).
