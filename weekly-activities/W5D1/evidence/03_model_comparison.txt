@@ -1,0 +1,77 @@
+W5D1 MODEL COMPARISON (llama3.2:3b vs qwen2.5:3b)
+============================================================
+Aggregates:
+{
+  "llama3.2:3b": {
+    "latency_ms": 1957.52,
+    "tokens_per_second": 82.28,
+    "keyword_coverage": 0.42,
+    "word_count": 104.33
+  },
+  "qwen2.5:3b": {
+    "latency_ms": 10542.75,
+    "tokens_per_second": 84.34,
+    "keyword_coverage": 0.42,
+    "word_count": 110.67
+  }
+}
+
+Per-Question Results:
+[Q1_rag_grounding | llama3.2:3b] latency=2753.21ms tps=81.52 kw_cov=0.0 json_ok=True
+In a local RAG (Risk Assessment and Review) system, setting a low temperature (e.g., 0.1-0.2) instead of 0.9 when answering compliance questions from PDFs is a deliberate approach to ensure conservative and cautious decision-making. Here's why:
+
+1. **Error tolerance**: By setting a lower temperature, the RAG system is more likely to err on the side of caution, reducing the risk of incorrect conclusions or non-compliance. This approach acknowledges that there may be uncertainties or limitations in the data or analysis.
+2. **Risk aversion**: A lower temperature threshold implies a more conservative approach, which is essential in regulatory environments where non-compliance can have severe consequences. By being more cautious, the RAG system demonstrates a commitment to safety and adherence to regulations.
+3. **Data quality and uncertainty**: When dealing with uncertain or incomplete data, a lower temperature threshold helps to mitigate the impact of potential errors or biases. This approach recognizes that data quality and uncertainty can affect the accuracy of the analysis.
+4. **Regulatory requirements**: In some
+
+[Q1_rag_grounding | qwen2.5:3b] latency=28542.55ms tps=83.7 kw_cov=0.25 json_ok=True
+Setting a low temperature (e.g., 0.1-0.2) for a Retrieval-Augmented Generation (RAG) system when answering compliance questions from PDFs is generally not recommended. The temperature parameter in a model like T5 or GPT, which is used to control the randomness of the generated text, is typically set between 0 and 1. A low temperature value (e.g., 0.1-0.2) would result in the model generating text that is more deterministic and less varied, which could lead to overly conservative or rigid responses that may not capture the nuances of the compliance questions from PDFs.
+
+Instead, a higher temperature value (e.g., 0.9) would allow the model to explore a wider range of possible answers, increasing the likelihood that it can generate more flexible and contextually appropriate responses. This is crucial for compliance questions, where the context and specific requirements of the regulations need to be accurately conveyed.
+
+In summary, using a low temperature value would likely result in less accurate and less contextually relevant answers, which could be
+
+[Q2_chunk_overlap | llama3.2:3b] latency=2754.34ms tps=81.2 kw_cov=0.25 json_ok=True
+**Chunk Overlap Trade-off Analysis**
+
+When indexing 450-character PDF chunks, increasing chunk overlap from 50 characters to 250 characters can significantly impact the trade-off between:
+
+1. **Indexing Speed**: Reduced indexing speed due to increased overlap, resulting in slower query performance.
+2. **Index Size**: Larger index size due to more overlapping chunks, leading to increased storage requirements.
+3. **Query Performance**: Potential improvement in query performance due to:
+	* Reduced number of index entries (fewer unique chunks).
+	* Improved locality of adjacent chunks, reducing disk I/O.
+
+**Key Factors:**
+
+* **Chunk Size**: 450 characters.
+* **Original Overlap**: 50 characters.
+* **New Overlap**: 250 characters.
+
+**Analysis:**
+
+1. **Indexing Speed**:
+	* Original overlap (50 characters): 9 chunks (450 / 50) ≈ 9 index entries.
+	* New overlap (250 characters): 1.8 chunks (450 / 250) ≈ 1.8 index entries.
+	* New overlap reduces indexing speed
+
+[Q2_chunk_overlap | qwen2.5:3b] latency=2682.87ms tps=83.71 kw_cov=0.0 json_ok=True
+Increasing the chunk overlap from 50 characters to 250 characters in indexing 450-character PDF chunks involves a trade-off between overlap efficiency and indexing speed.
+
+**Overlap Efficiency:**
+- **50 Character Overlap:** With a 50-character overlap, each chunk overlaps with its neighbor by 50 characters. This means that the second chunk starts 50 characters after the first chunk ends, and the third chunk starts 50 characters after the second chunk ends, and so on. This ensures that the overlap is consistent and efficient.
+- **250 Character Overlap:** With a 250-character overlap, each chunk overlaps with its neighbor by 250 characters. This is a larger overlap, which can potentially improve the accuracy of the indexing by reducing the likelihood of missing important text due to chunking. However, it also increases the time required to process and index each chunk, as more data needs to be processed to find the overlap.
+
+**Indexing Speed:**
+- **50 Character Overlap:** The indexing process is faster because
+
+[Q3_structured_compare | llama3.2:3b] latency=365.01ms tps=84.13 kw_cov=1.0 json_ok=True
+{"metric": "cosine similarity", "range": "0 to 1", "ideal_match": 1}
+
+[Q3_structured_compare | qwen2.5:3b] latency=402.82ms tps=85.62 kw_cov=1.0 json_ok=True
+{
+  "metric": "cosine_similarity",
+  "range": "[-1, 1]",
+  "ideal_match": 1
+}
