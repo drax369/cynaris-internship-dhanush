@@ -1,0 +1,80 @@
+W6D4 PDF INGESTION, TOP-3 CHUNKS & GROUNDED OLLAMA RAG VERIFICATION
+====================================================================
+Question: Which chunk_size, chunk_overlap, and similarity floor are documented in the Week 6 guide?
+
+Answer (llama3.2:3b):
+The chunk_size, chunk_overlap, and similarity floor are documented in the Week 6 guide as follows:
+
+- chunk_size: 400 [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736]
+- chunk_overlap: 60 characters [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736]
+- similarity floor: Not explicitly stated in the provided documents, but the document mentions that cosine similarity equals 1 minus cosine distance, which implies a similarity floor of 0.
+
+Citations:
+[
+  {
+    "source": "cynaris_w6_langchain_guide.pdf",
+    "page_number": 2,
+    "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+    "cosine_similarity": 0.6784
+  },
+  {
+    "source": "cynaris_w6_langchain_guide.pdf",
+    "page_number": 2,
+    "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+    "cosine_similarity": 0.6615
+  },
+  {
+    "source": "cynaris_w6_langchain_guide.pdf",
+    "page_number": 1,
+    "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+    "cosine_similarity": 0.6154
+  }
+]
+
+Top-3 Retrieved Chunks:
+[
+  {
+    "rank": 1,
+    "cosine_distance": 0.3216,
+    "cosine_similarity": 0.6784,
+    "text": "Section 2: ChromaDB Cosine Index & Ingestion Specification\nDocument embeddings in Week 6 use nomic-embed-text (768 dimensions) consistently across\ningestion and similarity queries. ChromaDB PersistentClient stores vectors with hnsw:space explicitly\nconfigured to 'cosine', meaning cosine similarity equals 1 minus cosine distance. PDF text splitting",
+    "metadata": {
+      "doc_id": "cynaris_w6_langchain_guide",
+      "source": "cynaris_w6_langchain_guide.pdf",
+      "category": "w6_pdf_guide",
+      "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+      "page_number": 2,
+      "content_hash": "021ebccaeeae79c7"
+    }
+  },
+  {
+    "rank": 2,
+    "cosine_distance": 0.3385,
+    "cosine_similarity": 0.6615,
+    "text": "uses RecursiveCharacterTextSplitter with chunk_size=400 and chunk_overlap=60 characters,\ntagging every chunk with source, doc_id, category, page_number, chunk_id, and SHA-256\ncontent_hash.",
+    "metadata": {
+      "category": "w6_pdf_guide",
+      "page_number": 2,
+      "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+      "source": "cynaris_w6_langchain_guide.pdf",
+      "doc_id": "cynaris_w6_langchain_guide",
+      "content_hash": "82b736dfca656535"
+    }
+  },
+  {
+    "rank": 3,
+    "cosine_distance": 0.3846,
+    "cosine_similarity": 0.6154,
+    "text": "Section 1: Week 6 LangChain 1.x Architecture\nThe Cynaris Week 6 LangChain platform composes PromptTemplate, ChatOllama (llama3.2:3b at\n1.88 GB Q4_K_M quantization), and StrOutputParser using LCEL pipe syntax. Conversational\nmemory stores HumanMessage and AIMessage buffers per session_id so multi-turn follow-up\nqueries preserve entity context without invoking deprecated LangChain 0.x APIs.",
+    "metadata": {
+      "source": "cynaris_w6_langchain_guide.pdf",
+      "category": "w6_pdf_guide",
+      "content_hash": "537007562e49be99",
+      "doc_id": "cynaris_w6_langchain_guide",
+      "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+      "page_number": 1
+    }
+  }
+]
+
+Verified Against Actual PDF: {"mentions_400": true, "mentions_60": true, "mentions_0.35": false, "cites_pdf": true}
