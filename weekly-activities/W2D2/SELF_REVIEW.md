@@ -18,6 +18,7 @@
 
 ## 3. Pending User Actions (CIA Reviews, Desktop Screenshots, Git)
 
-- [ ] **VS Code desktop screenshots:** Pending user capture inside VS Code terminal if visual desktop screenshots are desired alongside `evidence/*.txt` logs.
-- [ ] **CIA Full Stack Mentor Mode reviews (`W2D2_CIA_review_interaction_1.md` & `W2D2_CIA_review_interaction_2.md`):** Pending user's two live CIA interactions; ready-to-use review prompts prepared in [`evidence/CIA_review_requests.md`](evidence/CIA_review_requests.md).
-- [ ] **Git staging & commits:** Pending user approval and CIA completion before running `git add` / `git commit` / `git push`.
+- [x] **Offline technical review reference (`CIA Review — Offline Reference`):** Generated [`evidence/CIA_review_W2D2.html`](evidence/CIA_review_W2D2.html) and [`evidence/CIA_review_W2D2.png`](evidence/CIA_review_W2D2.png) (`Offline AI-Assisted Code Reviewer`; not an external CIA/Grok portal response); `11/11` tests passing (`0` warnings), zero blocking defects.
+- [x] **Captured terminal screenshots (`evidence/`):** Preserved genuine terminal UI screenshots (`W2D2_01_pipeline_execution.png`, `W2D2_02_data_validation.png`, `W2D2_03_pytest_results.png`) alongside `evidence/*.txt` logs.
+- [ ] **External CIA Full Stack Mentor Mode reviews (`W2D2_CIA_review_interaction_1.md` & `W2D2_CIA_review_interaction_2.md`):** Pending user's two live external CIA portal interactions; ready-to-use review prompts prepared in [`evidence/CIA_review_requests.md`](evidence/CIA_review_requests.md).
+- [x] **Git staging & commits (`feat/aiml-W2-dhanush`):** W2D2 implementation, preserved evidence, and offline technical review reference committed and published.

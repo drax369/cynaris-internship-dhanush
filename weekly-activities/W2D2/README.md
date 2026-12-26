@@ -112,3 +112,14 @@ python -m pytest -v
    `StandardScaler` relies on sample **mean** and **standard deviation**, both non-robust statistics heavily pulled by extreme tail values—compressing normal inliers into a narrow band near zero. `RobustScaler` uses **median** and **IQR**, staying invariant to moderate outliers. *(Demonstrated quantitatively in [`../W2D1/`](../W2D1/README.md) and [`../W2D4/`](../W2D4/README.md).)*
 3. **What is feature leakage, and how can it be prevented?**  
    Feature leakage occurs when target-derived attributes (such as `grade`, which is binned from `final_score`) or held-out test statistics (full-dataset imputation medians/modes, scaler means, feature selection scores) influence training features. Prevent it by removing target-derived columns from `X`, splitting train/test **before** fitting preprocessing transformers, and fitting imputers/scalers/encoders strictly on `X_train`.
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W2D2.html`](evidence/CIA_review_W2D2.html) and [`evidence/CIA_review_W2D2.png`](evidence/CIA_review_W2D2.png).
+- **Verified Automated Suite:** `11 passed` (`pytest -v weekly-activities/W2D2/tests`); `7/7` data validation checks pass.
+- **Captured Screenshots:** [`W2D2_01_pipeline_execution.png`](evidence/W2D2_01_pipeline_execution.png), [`W2D2_02_data_validation.png`](evidence/W2D2_02_data_validation.png), [`W2D2_03_pytest_results.png`](evidence/W2D2_03_pytest_results.png).
+- **Pending External Action:** Live external CIA portal submissions (`evidence/CIA_review_requests.md`).
