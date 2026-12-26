@@ -1,0 +1,11 @@
+question_id,category,relevant_source,bm25_top1,dense_top1,bm25_p1,dense_p1,bm25_p3,dense_p3,bm25_p5,dense_p5,bm25_r5,dense_r5,bm25_rr,dense_rr,bm25_latency_ms,dense_latency_ms,winner
+Q01,factual_exact,01_rag_chunking_and_indexing.pdf,01_rag_chunking_and_indexing.pdf,01_rag_chunking_and_indexing.pdf,1.0,1.0,0.3333,0.3333,0.3333,0.3333,1.0,1.0,1.0,1.0,0.39,301.23,tie
+Q02,lexical_identifier,02_hybrid_retrieval_bm25_dense.pdf,02_hybrid_retrieval_bm25_dense.pdf,02_hybrid_retrieval_bm25_dense.pdf,1.0,1.0,0.3333,0.3333,0.3333,0.3333,1.0,1.0,1.0,1.0,0.3,15.97,tie
+Q03,semantic_paraphrase,01_rag_chunking_and_indexing.pdf,01_rag_chunking_and_indexing.pdf,01_rag_chunking_and_indexing.pdf,1.0,1.0,0.3333,0.5,0.25,0.5,1.0,1.0,1.0,1.0,0.28,27.35,tie
+Q04,factual_exact,02_hybrid_retrieval_bm25_dense.pdf,02_hybrid_retrieval_bm25_dense.pdf,02_hybrid_retrieval_bm25_dense.pdf,1.0,1.0,0.5,0.3333,0.5,0.3333,1.0,1.0,1.0,1.0,0.39,20.9,tie
+Q05,hardware_constraint,03_local_llm_quantization_vram.pdf,03_local_llm_quantization_vram.pdf,03_local_llm_quantization_vram.pdf,1.0,1.0,0.3333,0.5,0.3333,0.5,1.0,1.0,1.0,1.0,0.3,16.24,tie
+Q06,semantic_paraphrase,03_local_llm_quantization_vram.pdf,03_local_llm_quantization_vram.pdf,03_local_llm_quantization_vram.pdf,1.0,1.0,0.3333,0.3333,0.3333,0.3333,1.0,1.0,1.0,1.0,0.32,16.26,tie
+Q07,api_architecture,04_llamaindex_chroma_architecture.pdf,04_llamaindex_chroma_architecture.pdf,04_llamaindex_chroma_architecture.pdf,1.0,1.0,0.3333,0.3333,0.3333,0.3333,1.0,1.0,1.0,1.0,0.28,17.55,tie
+Q08,factual_exact,05_mlops_rag_evaluation_security.pdf,05_mlops_rag_evaluation_security.pdf,05_mlops_rag_evaluation_security.pdf,1.0,1.0,0.3333,0.5,0.3333,0.5,1.0,1.0,1.0,1.0,0.4,18.46,tie
+Q09,semantic_paraphrase,05_mlops_rag_evaluation_security.pdf,05_mlops_rag_evaluation_security.pdf,05_mlops_rag_evaluation_security.pdf,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1.0,1.0,0.31,17.91,tie
+Q10,conceptual_benchmarking,04_llamaindex_chroma_architecture.pdf,04_llamaindex_chroma_architecture.pdf,04_llamaindex_chroma_architecture.pdf,1.0,1.0,0.3333,0.3333,0.3333,0.3333,1.0,1.0,1.0,1.0,0.32,19.12,tie
