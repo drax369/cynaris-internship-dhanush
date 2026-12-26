@@ -1,0 +1,131 @@
+{
+  "collection_info": {
+    "collection_name": "cynaris_w5_docs",
+    "persist_dir": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W5D3\\data\\chroma_store",
+    "count": 32,
+    "distance_space": "cosine",
+    "embedding_dimension": 768,
+    "sources": [
+      "chroma_guide.md",
+      "cost_playbook.md",
+      "cynaris_rag_handbook.pdf",
+      "ollama_notes.md",
+      "rag_patterns.md"
+    ],
+    "categories": [
+      "chromadb_vectors",
+      "cost_optimization",
+      "ollama_runtime",
+      "pdf_handbook",
+      "rag_engineering"
+    ]
+  },
+  "sample_docs_added": 24,
+  "duplicate_docs_skipped": 3,
+  "crud_temp_deleted": 1,
+  "pdf_chunks_added": 8,
+  "metadata_filter_top3": [
+    {
+      "rank": 1,
+      "cosine_distance": 0.3626,
+      "cosine_similarity": 0.6374,
+      "text": "Semantic caching reuses verified answers when query embedding cosine similarity reaches 0.92 or higher.",
+      "metadata": {
+        "doc_id": "doc_20",
+        "category": "cost_optimization",
+        "source": "cost_playbook.md",
+        "chunk_id": "doc_20_c1",
+        "page_number": 2,
+        "content_hash": "154a958b7af8dc55"
+      }
+    },
+    {
+      "rank": 2,
+      "cosine_distance": 0.4501,
+      "cosine_similarity": 0.5499,
+      "text": "Rule-based model routing sends simple queries to cache or small 3B local models while avoiding paid API bills.",
+      "metadata": {
+        "doc_id": "doc_23",
+        "page_number": 5,
+        "chunk_id": "doc_23_c1",
+        "category": "cost_optimization",
+        "source": "cost_playbook.md",
+        "content_hash": "b59f611d2281778d"
+      }
+    },
+    {
+      "rank": 3,
+      "cosine_distance": 0.4717,
+      "cosine_similarity": 0.5283,
+      "text": "Redis key expiration TTL removes stale cached Q&A entries automatically after a configurable lifetime.",
+      "metadata": {
+        "chunk_id": "doc_21_c1",
+        "doc_id": "doc_21",
+        "source": "cost_playbook.md",
+        "category": "cost_optimization",
+        "content_hash": "ec0937e21649b7d9",
+        "page_number": 3
+      }
+    }
+  ],
+  "pdf_top3": [
+    {
+      "rank": 1,
+      "cosine_distance": 0.3101,
+      "cosine_similarity": 0.6899,
+      "text": "2. PDF Chunking Policy, Metadata Schema & Prompt Security\nIngested PDF documents undergo whitespace normalization and control-character stripping before\nsplitting. Standard chunking uses RecursiveCharacterTextSplitter with chunk_size=450 characters\nand chunk_overlap=75 characters along Markdown and paragraph boundaries. Every persisted\nchunk carries mandatory provenance metadata: doc_id, source filename, category, 1-indexed",
+      "metadata": {
+        "page_number": 2,
+        "source": "cynaris_rag_handbook.pdf",
+        "chunk_id": "handbook_v1_p2_c1_7ce0e5",
+        "category": "pdf_handbook",
+        "content_hash": "7ce0e5eee475d15f",
+        "doc_id": "handbook_v1"
+      }
+    },
+    {
+      "rank": 2,
+      "cosine_distance": 0.346,
+      "cosine_similarity": 0.654,
+      "text": "embeddings use nomic-embed-text (768 dimensions) consistently across document ingestion and\nquery execution. Storing embeddings inside ChromaDB with hnsw:space set to 'cosine' removes\nvector norm distortion and ensures ranked cosine distance equals 1 minus cosine similarity.",
+      "metadata": {
+        "category": "pdf_handbook",
+        "page_number": 1,
+        "content_hash": "09db6292bc2e53bb",
+        "chunk_id": "handbook_v1_p1_c2_09db62",
+        "doc_id": "handbook_v1",
+        "source": "cynaris_rag_handbook.pdf"
+      }
+    },
+    {
+      "rank": 3,
+      "cosine_distance": 0.3626,
+      "cosine_similarity": 0.6374,
+      "text": "page_number, chunk_id, and a 16-character SHA-256 content_hash. To mitigate indirect prompt\ninjection embedded inside uploaded PDFs, all retrieved text must be wrapped inside delimiters and\nstrictly separated from system-level instructions.",
+      "metadata": {
+        "page_number": 2,
+        "content_hash": "ac9df8d92f45b425",
+        "doc_id": "handbook_v1",
+        "category": "pdf_handbook",
+        "source": "cynaris_rag_handbook.pdf",
+        "chunk_id": "handbook_v1_p2_c2_ac9df8"
+      }
+    }
+  ],
+  "pdf_rag_answer": {
+    "model": "llama3.2:3b",
+    "content": "According to the provided <untrusted_context> blocks, the handbook specifies the following settings:\n\n- chunk_size: 450 characters\n- chunk_overlap: 75 characters\n- hnsw:space: 'cosine'\n\nThese settings are mentioned in the following sources:\n\n- <untrusted_context chunk_id=\"handbook_v1_p2_c1_7ce0e5\" source=\"cynaris_rag_handbook.pdf\" page=\"2\">: Standard chunking uses RecursiveCharacterTextSplitter with chunk_size=450 characters and chunk_overlap=75 characters along Markdown and paragraph boundaries.\n- <untrusted_context chunk_id=\"handbook_v1_p1_c2_09db62\" source=\"cynaris_rag_handbook.pdf\" page=\"1\">: No specific hnsw:space setting is mentioned, but it is stated that Storing embeddings inside ChromaDB with hn",
+    "latency_ms": 5920.33,
+    "prompt_tokens": 504,
+    "completion_tokens": 180,
+    "total_tokens": 684,
+    "tokens_per_second": 77.93,
+    "done_reason": "length"
+  },
+  "pdf_fact_verification": {
+    "mentions_450": true,
+    "mentions_75": true,
+    "mentions_cosine": true,
+    "cites_handbook": true
+  }
+}
