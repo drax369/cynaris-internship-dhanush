@@ -1,0 +1,181 @@
+{
+  "k": 3,
+  "min_similarity": 0.45,
+  "evaluated_queries": 6,
+  "positive_queries": 5,
+  "unfiltered_macro": {
+    "precision_at_k": 0.6,
+    "recall_at_k": 0.8,
+    "mrr": 0.8
+  },
+  "filtered_macro": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 0.6,
+    "mrr": 0.9
+  },
+  "per_query": [
+    {
+      "query_id": "E1_semantic_paraphrase_gpu",
+      "query_type": "paraphrase_no_exact_keywords",
+      "query": "What happens if too many heavy language models are loaded onto limited graphics memory simultaneously?",
+      "expected_doc_ids": [
+        "doc_06",
+        "handbook_v1"
+      ],
+      "category_filter": "ollama_runtime",
+      "unfiltered_doc_ids": [
+        "doc_06",
+        "handbook_v1",
+        "doc_05"
+      ],
+      "unfiltered_top_similarity": 0.7167,
+      "unfiltered_p_at_k": 0.6667,
+      "unfiltered_r_at_k": 1.0,
+      "unfiltered_rr": 1.0,
+      "filtered_doc_ids": [
+        "doc_06",
+        "doc_05",
+        "doc_01"
+      ],
+      "filtered_top_similarity": 0.7167,
+      "filtered_p_at_k": 0.3333,
+      "filtered_r_at_k": 0.5,
+      "filtered_rr": 1.0,
+      "latency_ms": 65.46
+    },
+    {
+      "query_id": "E2_semantic_paraphrase_direction",
+      "query_type": "paraphrase_no_exact_keywords",
+      "query": "How can angular similarity avoid rewarding longer passages unfairly over brief answers?",
+      "expected_doc_ids": [
+        "doc_08",
+        "handbook_v1"
+      ],
+      "category_filter": "chromadb_vectors",
+      "unfiltered_doc_ids": [
+        "doc_20",
+        "handbook_v1",
+        "handbook_v1"
+      ],
+      "unfiltered_top_similarity": 0.6468,
+      "unfiltered_p_at_k": 0.5,
+      "unfiltered_r_at_k": 0.5,
+      "unfiltered_rr": 0.5,
+      "filtered_doc_ids": [
+        "doc_08",
+        "doc_12",
+        "doc_10"
+      ],
+      "filtered_top_similarity": 0.6013,
+      "filtered_p_at_k": 0.3333,
+      "filtered_r_at_k": 0.5,
+      "filtered_rr": 1.0,
+      "latency_ms": 62.93
+    },
+    {
+      "query_id": "E3_semantic_paraphrase_security",
+      "query_type": "paraphrase_no_exact_keywords",
+      "query": "How do we stop malicious instructions hidden inside uploaded PDFs from hijacking assistant behavior?",
+      "expected_doc_ids": [
+        "doc_17",
+        "handbook_v1"
+      ],
+      "category_filter": "rag_engineering",
+      "unfiltered_doc_ids": [
+        "handbook_v1",
+        "doc_10",
+        "handbook_v1"
+      ],
+      "unfiltered_top_similarity": 0.7219,
+      "unfiltered_p_at_k": 0.5,
+      "unfiltered_r_at_k": 0.5,
+      "unfiltered_rr": 1.0,
+      "filtered_doc_ids": [
+        "doc_17",
+        "doc_16",
+        "doc_13"
+      ],
+      "filtered_top_similarity": 0.604,
+      "filtered_p_at_k": 0.3333,
+      "filtered_r_at_k": 0.5,
+      "filtered_rr": 1.0,
+      "latency_ms": 75.86
+    },
+    {
+      "query_id": "E4_semantic_paraphrase_cache",
+      "query_type": "paraphrase_no_exact_keywords",
+      "query": "Reusing stored answers when a fresh user prompt means virtually the same thing as an older query",
+      "expected_doc_ids": [
+        "doc_20",
+        "doc_21"
+      ],
+      "category_filter": "cost_optimization",
+      "unfiltered_doc_ids": [
+        "doc_13",
+        "doc_21",
+        "doc_20"
+      ],
+      "unfiltered_top_similarity": 0.5844,
+      "unfiltered_p_at_k": 0.6667,
+      "unfiltered_r_at_k": 1.0,
+      "unfiltered_rr": 0.5,
+      "filtered_doc_ids": [
+        "doc_21",
+        "doc_20",
+        "doc_22"
+      ],
+      "filtered_top_similarity": 0.5686,
+      "filtered_p_at_k": 0.6667,
+      "filtered_r_at_k": 1.0,
+      "filtered_rr": 1.0,
+      "latency_ms": 37.31
+    },
+    {
+      "query_id": "E5_semantic_paraphrase_refusal",
+      "query_type": "paraphrase_no_exact_keywords",
+      "query": "What should the chatbot reply if retrieved evidence scores poorly and lacks the requested fact?",
+      "expected_doc_ids": [
+        "doc_18",
+        "handbook_v1"
+      ],
+      "category_filter": "rag_engineering",
+      "unfiltered_doc_ids": [
+        "handbook_v1",
+        "doc_13",
+        "doc_18"
+      ],
+      "unfiltered_top_similarity": 0.646,
+      "unfiltered_p_at_k": 0.6667,
+      "unfiltered_r_at_k": 1.0,
+      "unfiltered_rr": 1.0,
+      "filtered_doc_ids": [
+        "doc_13",
+        "doc_18",
+        "doc_16"
+      ],
+      "filtered_top_similarity": 0.6229,
+      "filtered_p_at_k": 0.3333,
+      "filtered_r_at_k": 0.5,
+      "filtered_rr": 0.5,
+      "latency_ms": 62.48
+    },
+    {
+      "query_id": "E6_irrelevant_out_of_domain",
+      "query_type": "irrelevant_query",
+      "query": "How do I bake a sourdough brioche loaf with French butter at home?",
+      "expected_doc_ids": [],
+      "category_filter": null,
+      "unfiltered_doc_ids": [],
+      "unfiltered_top_similarity": 0.0,
+      "unfiltered_p_at_k": 1.0,
+      "unfiltered_r_at_k": 1.0,
+      "unfiltered_rr": 1.0,
+      "filtered_doc_ids": [],
+      "filtered_top_similarity": 0.0,
+      "filtered_p_at_k": 1.0,
+      "filtered_r_at_k": 1.0,
+      "filtered_rr": 1.0,
+      "latency_ms": 47.85
+    }
+  ]
+}
