@@ -40,3 +40,13 @@ Verify the local Ollama installation (`0.40.25`) on Windows (`NVIDIA GeForce RTX
 ## 6. Viva Preparation
 - **Why Q4_K_M quantization?** Compresses 3B weights to ~1.8–2.0 GB so KV cache and embedding models co-exist cleanly inside 6 GB VRAM.
 - **Why check HTTP timeouts and 404 status?** Production wrappers must convert model-missing or stalled generations into actionable errors rather than hanging UI threads.
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W5D1.html`](evidence/CIA_review_W5D1.html) and [`evidence/CIA_review_W5D1.png`](evidence/CIA_review_W5D1.png).
+- **Verified Automated Suite:** `5 passed` (`pytest -v weekly-activities/W5D1/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W5D1_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W5D1_CIA_review_requests.md`).
