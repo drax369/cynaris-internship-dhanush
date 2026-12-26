@@ -20,3 +20,14 @@
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W3D2.html`](evidence/CIA_review_W3D2.html) and [`evidence/CIA_review_W3D2.png`](evidence/CIA_review_W3D2.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W3D2/tests`); `6/6` data validation checks pass.
+- **Captured Screenshot:** [`evidence/W3D2_VSCode_Terminal_Execution.png`](evidence/W3D2_VSCode_Terminal_Execution.png).
+- **Pending External Action:** Live external CIA portal mentor review interactions.
