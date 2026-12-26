@@ -32,3 +32,13 @@ Evaluated `W4D2/models/tuned_model.pkl` (`RandomForestClassifier` inside end-to-
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W4D3.html`](evidence/CIA_review_W4D3.html) and [`evidence/CIA_review_W4D3.png`](evidence/CIA_review_W4D3.png).
+- **Verified Automated Suite:** `3 passed` (`pytest -v weekly-activities/W4D3/tests`); `5/5` data validation checks pass.
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W4D3_VSCode_Terminal_Execution.png`) and external CIA portal mentor review interactions.
