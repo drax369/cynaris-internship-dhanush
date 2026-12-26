@@ -1,0 +1,66 @@
+[
+  {
+    "question_id": "DEV01",
+    "domain": "indexing_chunking",
+    "target_doc": "01_vector_indexing_and_chunking.md",
+    "question": "How are deterministic chunk identifiers constructed before ChromaDB insertion to block duplicate spans?",
+    "reference": "Normalized chunk text is hashed with SHA-256 and chunk IDs combine doc_id, chunk_index, and the first 12 hex characters of that hash.",
+    "expected_keywords": [
+      "sha-256",
+      "doc_id",
+      "chunk_index",
+      "12"
+    ]
+  },
+  {
+    "question_id": "DEV02",
+    "domain": "retrieval_architecture",
+    "target_doc": "02_hybrid_retrieval_and_reranking.md",
+    "question": "What are the Okapi BM25 k1 and b constants and which error strings highlight BM25 exact matching?",
+    "reference": "Okapi BM25 uses k1 = 1.5 and b = 0.75, excelling on exact codes such as ERR-VEC-409 and ERR-IDX-768.",
+    "expected_keywords": [
+      "1.5",
+      "0.75",
+      "err-vec-409",
+      "err-idx-768"
+    ]
+  },
+  {
+    "question_id": "DEV03",
+    "domain": "local_inference",
+    "target_doc": "03_ollama_quantization_and_vram.md",
+    "question": "How many parameters and Q4_K_M memory gigabytes does llama3.2:3b require on the RTX 4050?",
+    "reference": "llama3.2:3b has 3.2B parameters and occupies approximately 2.02 GB in Q4_K_M quantization.",
+    "expected_keywords": [
+      "3.2b",
+      "2.02",
+      "q4_k_m"
+    ]
+  },
+  {
+    "question_id": "DEV04",
+    "domain": "production_serving",
+    "target_doc": "05_fastapi_serving_and_slos.md",
+    "question": "What HTTP endpoints and batch document cap are enforced by the FastAPI serving layer?",
+    "reference": "The API exposes GET /health, GET /metrics, POST /ingest, and POST /query, capping /ingest batches at 50 documents.",
+    "expected_keywords": [
+      "/health",
+      "/metrics",
+      "/ingest",
+      "/query",
+      "50"
+    ]
+  },
+  {
+    "question_id": "DEV05",
+    "domain": "security_grounding",
+    "target_doc": "08_prompt_security_and_grounding.md",
+    "question": "Which exact GitHub Actions GITHUB_TOKEN permissions are recommended for pushing container images safely?",
+    "reference": "GitHub Actions CI workflows push to GHCR using ephemeral GITHUB_TOKEN scoped to contents:read and packages:write.",
+    "expected_keywords": [
+      "github_token",
+      "contents:read",
+      "packages:write"
+    ]
+  }
+]
