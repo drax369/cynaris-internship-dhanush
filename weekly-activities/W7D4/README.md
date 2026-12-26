@@ -35,3 +35,13 @@ cd weekly-activities
 
 - **Test Result (`evidence/02_w7d4_pytest.txt`):** `1 passed` (`0` warnings in W7D4 code; mocked `OllamaAPIClient` + sequential eviction assertions).
 - **Artifacts:** [`src/ollama_benchmark.py`](src/ollama_benchmark.py), [`data/processed/w7d4_ollama_comparison.json`](data/processed/w7d4_ollama_comparison.json), [`reports/w7d4_ollama_comparison_report.md`](reports/w7d4_ollama_comparison_report.md).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W7D4.html`](evidence/CIA_review_W7D4.html) and [`evidence/CIA_review_W7D4.png`](evidence/CIA_review_W7D4.png).
+- **Verified Automated Suite:** `1 passed` (`W7 10/10` total across Week 7).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W7D4_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W7D4_CIA_review_requests.md`).
