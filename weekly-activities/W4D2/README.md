@@ -33,3 +33,13 @@ Rather than blindly replacing W3D4/W4D1's `LogisticRegression` champion (`0.8592
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W4D2.html`](evidence/CIA_review_W4D2.html) and [`evidence/CIA_review_W4D2.png`](evidence/CIA_review_W4D2.png).
+- **Verified Automated Suite:** `4 passed` (`pytest -v weekly-activities/W4D2/tests`); `7/7` data validation checks pass.
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W4D2_VSCode_Terminal_Execution.png`) and external CIA portal mentor review interactions.
