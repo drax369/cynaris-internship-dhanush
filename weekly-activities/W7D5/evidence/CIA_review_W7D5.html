@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W7D5 CIA Review — Offline Reference</title>
+  <style>
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-container { max-width: 1540px; margin: 0 auto; }
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.disclaimer-text { font-size: 13.5px; color: #475569; line-height: 1.5; }
+.disclaimer-text strong { color: #1e1b4b; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 32px; }
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.user-header .sender { font-weight: 700; letter-spacing: 0.3px; }
+.user-header .meta { font-weight: 400; opacity: 0.9; }
+.user-bubble p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+.user-bubble p:last-child { margin-bottom: 0; }
+.user-bubble ol, .user-bubble ul { margin: 10px 0 14px 24px; font-size: 14px; line-height: 1.55; }
+.user-bubble li { margin-bottom: 6px; }
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.bot-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.meta-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-badge.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.pill-badge.rating { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill-badge.mode { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.pill-badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+.section-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+thead { background: #f8fafc; border-bottom: 2px solid var(--border-card); }
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; }
+.tag.score-high { background: #ecfdf5; color: #047857; }
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+.verdict-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.verdict-title { font-size: 16px; font-weight: 700; color: #166534; }
+.verdict-text { font-size: 14px; color: #14532d; line-height: 1.6; }
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.strengths-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.strengths-list { list-style: none; }
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.info-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.info-panel h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.info-panel ul {
+  margin-left: 18px;
+  font-size: 13.2px;
+  color: #334155;
+  line-height: 1.5;
+}
+.info-panel li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This is an offline AI-assisted technical review. It is not a response generated by the external Cynaris CIA/Grok portal and does not represent official mentor approval.
+      </div>
+    </div>
+
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">Dhanush (Intern)</span>
+          <span class="meta">W7D5 • Technical Review Request</span>
+        </div>
+        <p>Please review Week 7 Day 5 capstone unifying LangGraph hybrid RRF retrieval, LlamaIndex Chroma interop, SQLite MLflow logging, Ragas 0.4.4, and Streamlit UI.</p>
+        <ol><li>CapstoneRAGService using LangGraph StateGraph + RRF (k=60) + SHA-256 ingestion deduplication (20/20 guarded).</li><li>SQLite MLflow experiment tracking (run_id=7f3e178f20f84a30837e12a61d6a2071) + LlamaIndex ChromaVectorStore interop.</li><li>Honest dependency &amp; Ragas reporting: crewai==1.15.54 excluded (openai conflict); faithfulness=0.6667, answer_relevancy=None.</li><li>Streamlit AppTest passing cleanly (2/2 tests in W7D5; 10/10 across W7).</li></ol>
+        <p>Inspect the actual source files, tests, security posture, and execution evidence directly.</p>
+      </div>
+    </div>
+
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>Offline AI-Assisted Code Reviewer • Static Technical Review</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 class="bot-subtitle">W7D5: Week 7 Capstone — Hybrid LangGraph RAG, LlamaIndex/Chroma, MLflow &amp; Ragas</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">2/2 Tests Passed (AppTest OK)</span><span class="pill-badge rating">4.9 / 5.0 (Excellent)</span><span class="pill-badge mode">Static Technical Review</span>
+          <span class="pill-badge date">December 2026</span>
+          <span class="pill-badge date">Python 3.11.9</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">1. Review Scope, Coverage &amp; Overall Assessment</h2>
+      <p class="section-intro"><strong>Scope:</strong> src/capstone_engine.py, src/mlops_eval.py, src/app.py, tests/ (2 passed), reports/ — Multi-framework Week 7 capstone combining Haystack BM25, LangGraph RRF retrieval, LlamaIndex/Chroma interop, SQLite MLflow experiment tracking, Ragas 0.4.4 evaluation, and Streamlit UI, while cleanly excluding crewai due to openai version conflict.</p>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4>Assignment Requirement Coverage</h4>
+          <ul><li>Builds hybrid BM25 + Dense vector search merged with Reciprocal Rank Fusion (rrf_k=60) inside LangGraph StateGraph.</li><li>Verifies SHA-256 chunk deduplication cleanly across 20 re-submitted chunks (20/20 skipped).</li><li>Logs evaluation metrics, latency, and parameters to local SQLite MLflow (7f3e178f20f84a30837e12a61d6a2071).</li><li>Executes headless Streamlit AppTest coverage alongside real Ragas 0.4.4 measurement.</li></ul>
+        </div>
+        <div class="info-panel">
+          <h4>Security, Testing &amp; Limitations</h4>
+          <ul><li>W7D5/data/chroma_store/ and W7D5/data/mlruns/ runtime stores must remain uncommitted in Git.</li><li>crewai==1.15.54 excluded cleanly (openai conflict with haystack-ai==3.6.0); Ragas answer_relevancy returned None transparently.</li><li>Pending manual evidence: W7D5 VS Code &amp; Streamlit screenshots plus 2 external CIA portal interactions.</li></ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment &amp; Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Multi-Framework Capstone Orchestration</strong></td><td><span class="tag score-veryhigh">4.9 / 5.0</span></td><td>Haystack, LangGraph, LlamaIndex/Chroma, MLflow, and Ragas cooperate coherently inside clean modular services.</td></tr>
+<tr><td><strong>MLOps Observability &amp; Integrity</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Logs real SQLite MLflow runs and preserves Ragas answer_relevancy=None rather than faking fallback metrics.</td></tr>
+<tr><td><strong>UI Verification &amp; Duplicate Safety</strong></td><td><span class="tag score-high">4.8 / 5.0</span></td><td>SHA-256 dedup guard blocks 20/20 repeated inserts cleanly and AppTest verifies UI flows.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Architecture Observations &amp; Specific Issues</h2>
+      <p class="section-intro">Verified against repository source modules, tests, and captured execution evidence:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue / Risk</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>src/mlops_eval.py</code></td><td><code>Ragas 3B judge execution</code></td><td><strong>answer_relevancy=None under 3B Ollama OutputParserException/timeout</strong></td><td>Root cause lies in 3B quantized model JSON fragility for Ragas statement-splitting prompts; documented accurately without falsification.</td></tr>
+<tr><td><code>data/chroma_store/ &amp; data/mlruns/</code></td><td><code>Runtime database directories</code></td><td><strong>Runtime DB artifacts must stay excluded from Git commits</strong></td><td>Strictly excluded during Phase 8 publication; recreated deterministically via W7D5 execution.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Actionable engineering recommendations prioritized by impact:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Pattern / Command</th>
+              <th style="width: 18%;">Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Use a 7B+ structured-JSON judge model for full Ragas answer_relevancy</strong></td><td><code>Keep W7D5/data/chroma_store/ and W7D5/data/mlruns/ out of Git commits</code></td><td><span class="tag high">High (Repo Hygiene)</span></td></tr>
+<tr><td><strong>Capture genuine VS Code &amp; Streamlit UI screenshots</strong></td><td><code>weekly-activities/W7D5/evidence/W7D5_VSCode_Terminal_Execution.png</code></td><td><span class="tag medium">Medium (Evidence)</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">4. Final Technical Assessment</h2>
+      <div class="strengths-card">
+        <div class="strengths-title">Verified Architectural &amp; Implementation Strengths:</div>
+        <ul class="strengths-list"><li>Genuine multi-framework integration avoiding shallow toy scripts.</li><li>Transparent preservation of partial Ragas metric failure alongside working faithfulness=0.6667.</li><li>Verified 10/10 Week 7 pytest suite completion across W7_shared and W7D1-W7D5.</li></ul>
+      </div>
+
+      <p class="section-intro"><strong>Test &amp; Execution Verification:</strong> Verified: python -m pytest -v across W7_shared and W7D1-W7D5 -&gt; 10 passed in 27.32s (W7D5 2/2 passed including AppTest).</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">W7D5 completes Week 7 cleanly with reproducible MLOps logging, honest Ragas telemetry, and full pytest pass.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

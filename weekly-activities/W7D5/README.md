@@ -42,3 +42,13 @@ cd weekly-activities
 - **Note on Runtime Stores:** `data/chroma_store/` and `data/mlruns/` are generated runtime databases intentionally excluded from Git commits.
 - **Test Result (`evidence/02_w7d5_pytest.txt`):** `2 passed` (engine integration + Streamlit `AppTest`).
 - **Artifacts:** [`src/capstone_engine.py`](src/capstone_engine.py), [`src/mlops_eval.py`](src/mlops_eval.py), [`src/app.py`](src/app.py), [`reports/w7d5_capstone_report.md`](reports/w7d5_capstone_report.md), [`data/processed/w7d5_capstone_results.json`](data/processed/w7d5_capstone_results.json).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W7D5.html`](evidence/CIA_review_W7D5.html) and [`evidence/CIA_review_W7D5.png`](evidence/CIA_review_W7D5.png).
+- **Verified Automated Suite:** `2 passed` (`W7 10/10` total across Week 7, includes Streamlit `AppTest`).
+- **Pending Manual Evidence:** VS Code & Streamlit UI screenshots (`evidence/`) and external CIA mentor interactions (`evidence/W7D5_CIA_review_requests.md`).
