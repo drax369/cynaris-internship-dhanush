@@ -1,0 +1,18 @@
+W6D5 INTEGRATED DOCUMENT CHATBOT RAG & FOLLOW-UP MEMORY
+====================================================================
+Ingest: {"total_added": 5, "total_skipped": 0, "errors": [], "files": [{"file": "cynaris_w6_langchain_guide.pdf", "status": "ingested", "chunks": 5, "added": 5, "skipped": 0}], "collection_count": 5} | Dup Check: {"total_added": 0, "total_skipped": 5, "errors": [], "files": [{"file": "cynaris_w6_langchain_guide.pdf", "status": "ingested", "chunks": 5, "added": 0, "skipped": 5}], "collection_count": 5}
+
+[Turn 1 | refusal=False | citations=3]
+Q: What embedding model, vector dimension, and hnsw:space does the Week 6 guide specify?
+A: The Week 6 guide specifies the nomic-embed-text embedding model with a vector dimension of 768 dimensions [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c1_021ebc]. The hnsw:space is explicitly configured to 'cosine' [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c1_021ebc].
+Sources: [{"source": "cynaris_w6_langchain_guide.pdf", "page_number": 2, "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc", "cosine_similarity": 0.7001}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 1, "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007", "cosine_similarity": 0.5782}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 3, "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb", "cosine_similarity": 0.5193}]
+
+[Turn 2 | refusal=False | citations=3]
+Q: What chunk_size and chunk_overlap does that guide recommend?
+A: The guide recommends a chunk_size of 400 characters [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736] and a chunk_overlap of 60 characters [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736].
+Sources: [{"source": "cynaris_w6_langchain_guide.pdf", "page_number": 2, "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736", "cosine_similarity": 0.71}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 2, "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc", "cosine_similarity": 0.6117}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 3, "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb", "cosine_similarity": 0.5688}]
+
+[Turn 3 | refusal=True | citations=3]
+Q: What is Cynaris Solutions' quarterly server electricity bill in Tokyo? (context clarification: What chunk_size and chunk_overlap does that guide recommend?)
+A: Insufficient information in the supplied documents.
+Sources: [{"source": "cynaris_w6_langchain_guide.pdf", "page_number": 2, "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc", "cosine_similarity": 0.5768}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 1, "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007", "cosine_similarity": 0.5661}, {"source": "cynaris_w6_langchain_guide.pdf", "page_number": 2, "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736", "cosine_similarity": 0.5542}]
