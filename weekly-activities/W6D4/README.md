@@ -24,3 +24,13 @@ Build and verify a persistent cosine-similarity LangChain + ChromaDB RAG pipelin
 
 - **Test Result:** `1 passed` (`tests/test_w6d4.py`).
 - **Artifacts:** [`reports/w6d4_rag_report.md`](reports/w6d4_rag_report.md), [`evidence/01_chromadb_20docs_and_filters.txt`](evidence/01_chromadb_20docs_and_filters.txt), [`evidence/02_pdf_top3_rag_verification.txt`](evidence/02_pdf_top3_rag_verification.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W6D4.html`](evidence/CIA_review_W6D4.html) and [`evidence/CIA_review_W6D4.png`](evidence/CIA_review_W6D4.png).
+- **Verified Automated Suite:** `1 passed` (`pytest -v weekly-activities/W6D4/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W6D4_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W6D4_CIA_review_requests.md`).

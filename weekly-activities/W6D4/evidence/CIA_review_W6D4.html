@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W6D4 CIA Review — Offline Reference</title>
+  <style>
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-container { max-width: 1540px; margin: 0 auto; }
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.disclaimer-text { font-size: 13.5px; color: #475569; line-height: 1.5; }
+.disclaimer-text strong { color: #1e1b4b; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 32px; }
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.user-header .sender { font-weight: 700; letter-spacing: 0.3px; }
+.user-header .meta { font-weight: 400; opacity: 0.9; }
+.user-bubble p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+.user-bubble p:last-child { margin-bottom: 0; }
+.user-bubble ol, .user-bubble ul { margin: 10px 0 14px 24px; font-size: 14px; line-height: 1.55; }
+.user-bubble li { margin-bottom: 6px; }
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.bot-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.meta-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-badge.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.pill-badge.rating { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill-badge.mode { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.pill-badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+.section-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+thead { background: #f8fafc; border-bottom: 2px solid var(--border-card); }
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; }
+.tag.score-high { background: #ecfdf5; color: #047857; }
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+.verdict-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.verdict-title { font-size: 16px; font-weight: 700; color: #166534; }
+.verdict-text { font-size: 14px; color: #14532d; line-height: 1.6; }
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.strengths-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.strengths-list { list-style: none; }
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.info-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.info-panel h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.info-panel ul {
+  margin-left: 18px;
+  font-size: 13.2px;
+  color: #334155;
+  line-height: 1.5;
+}
+.info-panel li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This is an offline AI-assisted technical review. It is not a response generated by the external Cynaris CIA/Grok portal and does not represent official mentor approval.
+      </div>
+    </div>
+
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">Dhanush (Intern)</span>
+          <span class="meta">W6D4 • Technical Review Request</span>
+        </div>
+        <p>Please review Week 6 Day 4 building LangChainChromaRAG with cosine PersistentClient, 20-document corpus, PDF chunking, metadata filtering, and top-3 grounded QA.</p>
+        <ol><li>Cosine distance verification (hnsw:space=&#x27;cosine&#x27;) with 768-D nomic-embed-text.</li><li>20 structured docs + 5 PDF chunks (25 total persisted vectors) with SHA-256 deduplication.</li><li>Metadata filter where={&#x27;category&#x27;: &#x27;memory&#x27;} retrieval &amp; top-3 PDF citation QA.</li><li>Isolated test suite (DeterministicTestEmbeddings).</li></ol>
+        <p>Inspect the actual source files, tests, security posture, and execution evidence directly.</p>
+      </div>
+    </div>
+
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>Offline AI-Assisted Code Reviewer • Static Technical Review</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 class="bot-subtitle">W6D4: Persistent ChromaDB RAG Pipeline (20 Sample Docs + PDF + Filters)</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">1/1 Tests Passed (5.62s)</span><span class="pill-badge rating">4.9 / 5.0 (Excellent)</span><span class="pill-badge mode">Static Technical Review</span>
+          <span class="pill-badge date">December 2026</span>
+          <span class="pill-badge date">Python 3.11.9</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">1. Review Scope, Coverage &amp; Overall Assessment</h2>
+      <p class="section-intro"><strong>Scope:</strong> src/rag_store.py, src/main.py, reports/w6d4_rag_report.md, tests/test_w6d4.py (1 test) — Clean LangChain 1.7 + ChromaDB 1.5.9 RAG store indexing 20 curated technical docs plus 5 PDF chunks (`25` total), demonstrating exact cosine rankings, category filtering, and honest rank-#4 similarity miss disclosure.</p>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4>Assignment Requirement Coverage</h4>
+          <ul><li>Uses chromadb.PersistentClient with hnsw:space=&#x27;cosine&#x27; and SHA-256 deduplication.</li><li>Verifies similarity search (`w6_doc_12_c1` score=0.8016) &amp; category metadata filter (`w6_doc_07_c1` 0.6798).</li><li>Top-3 PDF QA correctly answers chunk_size=400/overlap=60 and honestly refuses absent floor 0.35 when ranked #4.</li><li>Test test_w6d4.py passes cleanly in 5.62s using DeterministicTestEmbeddings.</li></ul>
+        </div>
+        <div class="info-panel">
+          <h4>Security, Testing &amp; Limitations</h4>
+          <ul><li>Generated W6D4/data/chroma_store/ binary directory must stay excluded from Git publication.</li><li>Offline unit test covers core flow cleanly; VS Code screenshot &amp; external CIA reviews remain pending.</li></ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment &amp; Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ChromaDB Design &amp; Grounding</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Honest top-3 retrieval experiment proves refusal when target fact (similarity floor 0.35) sits at rank #4.</td></tr>
+<tr><td><strong>Corpus &amp; PDF Processing</strong></td><td><span class="tag score-veryhigh">4.9 / 5.0</span></td><td>Tags every chunk with source, doc_id, category, page_number, chunk_id, and SHA-256 content_hash.</td></tr>
+<tr><td><strong>Tests &amp; Reuse</strong></td><td><span class="tag score-high">4.8 / 5.0</span></td><td>Provides reusable DeterministicTestEmbeddings fixture cleanly imported by W6D5 tests.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Architecture Observations &amp; Specific Issues</h2>
+      <p class="section-intro">Verified against repository source modules, tests, and captured execution evidence:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue / Risk</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>data/chroma_store/</code></td><td><code>Runtime SQLite/HNSW store</code></td><td><strong>Untracked runtime Chroma database on disk</strong></td><td>Intentionally excluded from Git commits; regenerated cleanly via python -m W6D4.src.main.</td></tr>
+<tr><td><code>evidence/</code></td><td><code>Missing VS Code terminal PNG</code></td><td><strong>VS Code execution screenshot pending manual capture</strong></td><td>01_chromadb_20docs_and_filters.txt &amp; 02_pdf_top3_rag_verification.txt preserve verified telemetry.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Actionable engineering recommendations prioritized by impact:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Pattern / Command</th>
+              <th style="width: 18%;">Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Keep W6D4/data/chroma_store/ out of Git staging</strong></td><td><code>Verified during Phase 8 publication checks</code></td><td><span class="tag high">High (Repo Hygiene)</span></td></tr>
+<tr><td><strong>Capture VS Code terminal screenshot executing W6D4 RAG pipeline</strong></td><td><code>evidence/W6D4_VSCode_Terminal_Execution.png</code></td><td><span class="tag medium">Medium (Evidence)</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">4. Final Technical Assessment</h2>
+      <div class="strengths-card">
+        <div class="strengths-title">Verified Architectural &amp; Implementation Strengths:</div>
+        <ul class="strengths-list"><li>Honest rank-#4 top-3 refusal observation strengthens scientific RAG validation.</li><li>Provides clean DeterministicTestEmbeddings shared by W6D5.</li><li>0 warnings across 1/1 pytest run.</li></ul>
+      </div>
+
+      <p class="section-intro"><strong>Test &amp; Execution Verification:</strong> Executed `python -m pytest -q tests` inside W6D4 -&gt; `1 passed in 5.62s` (0 warnings, exit code 0).</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">W6D4 provides a clean, thoroughly verified LangChain + ChromaDB vector RAG baseline.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
