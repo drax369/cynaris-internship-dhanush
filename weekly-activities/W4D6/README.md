@@ -44,3 +44,13 @@ Comprehensive Responsible AI workflow covering IBM AIF360 demographic fairness a
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W4D6.html`](evidence/CIA_review_W4D6.html) and [`evidence/CIA_review_W4D6.png`](evidence/CIA_review_W4D6.png).
+- **Verified Automated Suite:** `6 passed, 3 warnings` (`pytest -v weekly-activities/W4D6/tests`); `10/10` validation checks pass.
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W4D6_VSCode_Terminal_Execution.png`) and external CIA portal mentor review interactions (`evidence/CIA_review_requests.md`).
