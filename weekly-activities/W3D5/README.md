@@ -21,3 +21,14 @@ Generated a mentor-ready Week 4 proposal targeting **metadata filtering** and **
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W3D5.html`](evidence/CIA_review_W3D5.html) and [`evidence/CIA_review_W3D5.png`](evidence/CIA_review_W3D5.png).
+- **Verified Automated Suite:** `1 passed` (`pytest -v weekly-activities/W3D5/tests`); `5/5` data validation checks pass.
+- **Captured Screenshot:** [`evidence/W3D5_VSCode_Terminal_Execution.png`](evidence/W3D5_VSCode_Terminal_Execution.png).
+- **Pending External Action:** Live external CIA portal mentor review interactions.
