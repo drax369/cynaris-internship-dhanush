@@ -254,3 +254,13 @@ Expanded schema checks in `validate_raw_dataset()` enforce `study_hrs > 0` (non-
 - **Synthetic Data Scope:** `n = 80` records generated from an explicit linear additive equation cannot capture complex non-linear academic interactions or real-world missingness mechanisms.
 - **Univariate Redundancy:** `SelectKBest(f_regression)` ignores inter-feature correlation; incorporating multivariate embedded/wrapper selection (e.g., LassoCV or RFE inside a scikit-learn `Pipeline` + `ColumnTransformer`) is a natural next step.
 - **Small Test Split Variance:** With `test_size = 0.2`, `X_test` contains `16` records (`1` missing `study_hrs`), so cross-validated evaluation (`KFold`) inside a `Pipeline` would reduce split sensitivity when moving to predictive modeling.
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; distinct from the completed external portal records `W2D1_CIA_review_interaction_1.md` and `W2D1_CIA_review_interaction_2.md`).
+- **Artifacts:** [`evidence/CIA_review_W2D1.html`](evidence/CIA_review_W2D1.html) and [`evidence/CIA_review_W2D1.png`](evidence/CIA_review_W2D1.png).
+- **Verified Automated Suite:** `31 passed, 44 warnings` (`pytest -v weekly-activities/W2D1/tests`).
+- **Captured Screenshots:** 3 baseline + 3 final VS Code PNGs preserved in `evidence/`.

@@ -23,5 +23,6 @@
 - [x] **CIA Full Stack Mentor Mode review (Interactions 1 & 2):**
   - Interaction 1 ([`evidence/W2D1_CIA_review_interaction_1.md`](evidence/W2D1_CIA_review_interaction_1.md)) returned **Conditional — Changes Requested Before Final Commit (Follow-Up Review Needed)** with 8 technical findings.
   - All 8 findings were addressed and reassessed in Interaction 2 ([`evidence/W2D1_CIA_review_interaction_2.md`](evidence/W2D1_CIA_review_interaction_2.md)), which returned **PASS WITH WARNINGS — Ready for final commit**.
-- [ ] **Git staging & commits:** User to stage and commit changes (`feat: feature engineering — encoding and scaling` plus `docs: add W2D1 review and execution evidence`) — pending actual commits.
+- [x] **Offline technical review reference (`CIA Review — Offline Reference`):** Generated [`evidence/CIA_review_W2D1.html`](evidence/CIA_review_W2D1.html) and [`evidence/CIA_review_W2D1.png`](evidence/CIA_review_W2D1.png) (`Offline AI-Assisted Code Reviewer`; clearly distinct from external portal interactions `1` and `2`).
+- [x] **Git staging & commits (`feat/aiml-W2-dhanush`):** W2D1 implementation, review evidence, and offline technical review reference committed and published.
 - [x] **AI usage transparency:** AI assistance used strictly for modular scaffolding, review-driven corrections, documentation updates, and verification; all outputs, test counts, and plots verified against actual Python command execution.
