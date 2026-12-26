@@ -1,0 +1,73 @@
+W5D3 PERSISTENT CHROMADB COLLECTION & CRUD VERIFICATION
+================================================================
+Collection Summary:
+{
+  "collection_name": "cynaris_w5_docs",
+  "persist_dir": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W5D3\\data\\chroma_store",
+  "count": 32,
+  "distance_space": "cosine",
+  "embedding_dimension": 768,
+  "sources": [
+    "chroma_guide.md",
+    "cost_playbook.md",
+    "cynaris_rag_handbook.pdf",
+    "ollama_notes.md",
+    "rag_patterns.md"
+  ],
+  "categories": [
+    "chromadb_vectors",
+    "cost_optimization",
+    "ollama_runtime",
+    "pdf_handbook",
+    "rag_engineering"
+  ]
+}
+
+Sample Docs Added: 24 | Duplicate Resubmission Skipped: 3
+Temporary CRUD Deleted: 1 | PDF Chunks Added: 8
+
+Metadata Filter Demo (where category='cost_optimization'):
+[
+  {
+    "rank": 1,
+    "cosine_distance": 0.3626,
+    "cosine_similarity": 0.6374,
+    "text": "Semantic caching reuses verified answers when query embedding cosine similarity reaches 0.92 or higher.",
+    "metadata": {
+      "doc_id": "doc_20",
+      "category": "cost_optimization",
+      "source": "cost_playbook.md",
+      "chunk_id": "doc_20_c1",
+      "page_number": 2,
+      "content_hash": "154a958b7af8dc55"
+    }
+  },
+  {
+    "rank": 2,
+    "cosine_distance": 0.4501,
+    "cosine_similarity": 0.5499,
+    "text": "Rule-based model routing sends simple queries to cache or small 3B local models while avoiding paid API bills.",
+    "metadata": {
+      "doc_id": "doc_23",
+      "page_number": 5,
+      "chunk_id": "doc_23_c1",
+      "category": "cost_optimization",
+      "source": "cost_playbook.md",
+      "content_hash": "b59f611d2281778d"
+    }
+  },
+  {
+    "rank": 3,
+    "cosine_distance": 0.4717,
+    "cosine_similarity": 0.5283,
+    "text": "Redis key expiration TTL removes stale cached Q&A entries automatically after a configurable lifetime.",
+    "metadata": {
+      "chunk_id": "doc_21_c1",
+      "doc_id": "doc_21",
+      "source": "cost_playbook.md",
+      "category": "cost_optimization",
+      "content_hash": "ec0937e21649b7d9",
+      "page_number": 3
+    }
+  }
+]
