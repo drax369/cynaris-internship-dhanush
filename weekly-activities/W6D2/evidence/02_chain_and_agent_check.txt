@@ -1,0 +1,52 @@
+W6D2 SHARED CHAIN (5 INPUTS) & AGENT (3 TASKS) CHECK
+================================================================
+Chain inputs executed: 5
+Agent tasks executed: 3
+{
+  "chains": [
+    {
+      "id": "C1_rag_concept",
+      "latency_ms": 1009.03
+    },
+    {
+      "id": "C2_lcel_pipes",
+      "latency_ms": 964.0
+    },
+    {
+      "id": "C3_cosine_norm",
+      "latency_ms": 1012.21
+    },
+    {
+      "id": "C4_chunk_overlap",
+      "latency_ms": 951.65
+    },
+    {
+      "id": "C5_memory_tradeoff",
+      "latency_ms": 1034.76
+    }
+  ],
+  "agents": [
+    {
+      "id": "T1_calculator_budget",
+      "tools": [
+        "calculator"
+      ],
+      "latency_ms": 708.04
+    },
+    {
+      "id": "T2_web_stub_lookup",
+      "tools": [
+        "web_search_stub"
+      ],
+      "latency_ms": 1302.33
+    },
+    {
+      "id": "T3_multi_tool_synthesis",
+      "tools": [
+        "calculator",
+        "web_search_stub"
+      ],
+      "latency_ms": 1036.98
+    }
+  ]
+}

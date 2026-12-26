@@ -1,0 +1,41 @@
+W6D2 5-TURN CONTEXT-DEPENDENT MEMORY & SESSION ISOLATION
+================================================================
+Mean Follow-Up Recall: 1.0
+
+[Turn 1 | recall=None matched=[]]
+Human: My project codename is Project Sentinel, built on ChromaDB with vector dimension 768.
+AI: I've taken note of the details for Project Sentinel. To confirm, you mentioned that:
+
+* Project Sentinel is the codename for your project.
+* It is built on top of ChromaDB.
+* The vector dimension is 768.
+
+I'll retain this information and use it accurately throughout our conversation. Is there anything specific you'd like to discuss or ask about Project Sentinel?
+
+[Turn 2 | recall=None matched=[]]
+Human: We deploy it on an RTX 4050 GPU using llama3.2:3b with chunk_size 450.
+AI: I've added the additional deployment details to the information I previously retained. To recap, I have the following information about Project Sentinel:
+
+* Project Sentinel is the codename for your project.
+* It is built on top of ChromaDB.
+* The vector dimension is 768.
+* It is deployed on an RTX 4050 GPU.
+* The deployment uses the llama3.2:3b version.
+* The chunk_size is set to 450.
+
+I'll make sure to accurately reference these details throughout our conversation. Is there anything else you'd like to share or discuss about Project Sentinel's deployment or architecture?
+
+[Turn 3 | recall=1.0 matched=['sentinel', '768']]
+Human: What codename and embedding vector dimension did I specify earlier?
+AI: Earlier, you specified that Project Sentinel is built on ChromaDB with a vector dimension of 768.
+
+[Turn 4 | recall=1.0 matched=['4050', '450']]
+Human: Which GPU and chunk size does it run on?
+AI: You mentioned that Project Sentinel is deployed on an RTX 4050 GPU and uses a chunk_size of 450.
+
+[Turn 5 | recall=1.0 matched=['sentinel', '768', '4050', '450']]
+Human: Give a concise two-line recap linking the codename, vector dimension, GPU, and chunk size.
+AI: Project Sentinel is a ChromaDB-based project with a vector dimension of 768. It is deployed on an RTX 4050 GPU with a chunk size of 450.
+
+Session Isolation Check (session_b clean? leak=False):
+We haven't discussed any project codename or GPU hardware in this session yet. Our conversation has just started. What would you like to talk about? I can summarize our conversation at the end, if you'd like.
