@@ -24,3 +24,13 @@ Extend W6D1's AST-safe `calculator` and explicit `web_search_stub` inside [`src/
 
 - **Test Result:** `2 passed` (`tests/test_w6d3.py`).
 - **Artifacts:** [`reports/w6d3_agent_report.md`](reports/w6d3_agent_report.md), [`evidence/01_react_agent_traces.txt`](evidence/01_react_agent_traces.txt), [`evidence/02_tool_error_handling_and_logs.txt`](evidence/02_tool_error_handling_and_logs.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W6D3.html`](evidence/CIA_review_W6D3.html) and [`evidence/CIA_review_W6D3.png`](evidence/CIA_review_W6D3.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W6D3/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W6D3_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W6D3_CIA_review_requests.md`).
