@@ -105,3 +105,14 @@ Run from `weekly-activities/W2D5/`:
 ## Known Non-Blocking Warnings
 
 `pytest` reports `2` non-blocking upstream `MatplotlibDeprecationWarning` notices inside `seaborn/categorical.py:700` (`vert: bool` deprecated in Matplotlib 3.11) during `sns.boxplot` rendering in `test_end_to_end_workflow_and_pickle_roundtrip_in_tmp_path`. Warnings are intentionally preserved without suppression.
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W2D5.html`](evidence/CIA_review_W2D5.html) and [`evidence/CIA_review_W2D5.png`](evidence/CIA_review_W2D5.png).
+- **Verified Automated Suite:** `11 passed, 2 warnings` (`pytest -v weekly-activities/W2D5/tests`); `8/8` data validation checks pass.
+- **Captured Screenshots:** [`W2D5_01_pipeline_execution.png`](evidence/W2D5_01_pipeline_execution.png), [`W2D5_02_data_validation.png`](evidence/W2D5_02_data_validation.png), [`W2D5_03_pytest_results.png`](evidence/W2D5_03_pytest_results.png).
+- **Pending External Action:** Live external CIA portal submissions (`evidence/CIA_review_requests.md`).
