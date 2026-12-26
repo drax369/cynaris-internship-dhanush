@@ -26,3 +26,13 @@ Establish the modular Week 6 LangChain 1.x foundation: `PromptTemplate -> ChatOl
 
 - **Test Result:** `4 passed` (`0` warnings, `tests/test_w6d1.py`).
 - **Artifacts:** [`reports/w6d1_execution_report.md`](reports/w6d1_execution_report.md), [`evidence/01_chain_outputs.txt`](evidence/01_chain_outputs.txt), [`evidence/02_memory_five_turns.txt`](evidence/02_memory_five_turns.txt), [`evidence/03_agent_tool_execution.txt`](evidence/03_agent_tool_execution.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W6D1.html`](evidence/CIA_review_W6D1.html) and [`evidence/CIA_review_W6D1.png`](evidence/CIA_review_W6D1.png).
+- **Verified Automated Suite:** `4 passed` (`pytest -v weekly-activities/W6D1/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W6D1_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W6D1_CIA_review_requests.md`).
