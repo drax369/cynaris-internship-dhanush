@@ -115,3 +115,14 @@ python -m pytest -v
 
 - **Why is train/test splitting before scaling essential?** Fitting scalers on the full dataset leaks test `mean`, `std`, `min`, and `max` into training representations (demonstrated in `scaling_report.json`), inflating offline optimism on unseen evaluation data.
 - **How does `Pipeline` prevent cross-validation leakage?** Passing `Pipeline([("preprocessor", ...), ("regressor", ...)])` into `cross_validate(..., cv=5)` fits the scaler and one-hot encoder independently inside each fold's 4 training partitions before transforming the 5th validation partition.
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W2D4.html`](evidence/CIA_review_W2D4.html) and [`evidence/CIA_review_W2D4.png`](evidence/CIA_review_W2D4.png).
+- **Verified Automated Suite:** `4 passed, 32 warnings` (`pytest -v weekly-activities/W2D4/tests`); `8/8` data validation checks pass.
+- **Captured Screenshots:** [`W2D4_01_pipeline_execution.png`](evidence/W2D4_01_pipeline_execution.png), [`W2D4_02_data_validation.png`](evidence/W2D4_02_data_validation.png), [`W2D4_03_pytest_results.png`](evidence/W2D4_03_pytest_results.png).
+- **Pending External Action:** Live external CIA portal submissions (`evidence/CIA_review_requests.md`).
