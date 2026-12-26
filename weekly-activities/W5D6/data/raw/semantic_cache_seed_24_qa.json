@@ -1,0 +1,98 @@
+[
+  {
+    "question": "What embedding model does Cynaris Week 5 use?",
+    "answer": "Cynaris Week 5 uses nomic-embed-text (768 dimensions) for both ingestion and retrieval."
+  },
+  {
+    "question": "What ChromaDB distance metric is configured for vector search?",
+    "answer": "ChromaDB uses hnsw:space='cosine', where similarity equals 1 minus cosine distance."
+  },
+  {
+    "question": "What chunk size and overlap are used for PDF splitting?",
+    "answer": "RecursiveCharacterTextSplitter splits PDFs using chunk_size=450 and chunk_overlap=75 characters."
+  },
+  {
+    "question": "What GPU VRAM hardware runs local Week 5 Ollama models?",
+    "answer": "Local inference runs on an NVIDIA GeForce RTX 4050 Laptop GPU with 6,141 MiB VRAM."
+  },
+  {
+    "question": "How are indirect prompt injections mitigated in retrieved chunks?",
+    "answer": "Retrieved passages are wrapped in <untrusted_context> tags and treated as passive non-executable data."
+  },
+  {
+    "question": "What happens when no retrieved chunk exceeds minimum similarity?",
+    "answer": "The RAG pipeline declines extrapolation and states insufficient context in the supplied documents."
+  },
+  {
+    "question": "What similarity threshold controls the Week 5 semantic cache?",
+    "answer": "The semantic cache requires cosine similarity >= 0.92 before returning a cached answer."
+  },
+  {
+    "question": "Which tokenizer is used for GPT-4o token cost estimation?",
+    "answer": "Token cost audits use tiktoken with the o200k_base encoding."
+  },
+  {
+    "question": "What is Llama 3.2 3B's quantization and disk size in Ollama?",
+    "answer": "llama3.2:3b uses Q4_K_M quantization at roughly 2.0 GB on disk."
+  },
+  {
+    "question": "What is the context length of llama3.2:3b?",
+    "answer": "llama3.2:3b supports up to 131,072 context tokens."
+  },
+  {
+    "question": "How are duplicate PDF uploads prevented during ChromaDB ingestion?",
+    "answer": "Content hashing computes a 16-char SHA-256 fingerprint per chunk so duplicate uploads are skipped."
+  },
+  {
+    "question": "Where is persistent ChromaDB stored on disk?",
+    "answer": "ChromaDB PersistentClient persists SQLite metadata and HNSW index files inside data/chroma_store/."
+  },
+  {
+    "question": "Why keep external API routing disabled by default?",
+    "answer": "Keeping paid external APIs disabled preserves privacy, offline operation, and zero API billing."
+  },
+  {
+    "question": "What prompt role presets exist in W5D2?",
+    "answer": "W5D2 defines general_assistant, technical_tutor, document_analyst, and rag_qa_assistant."
+  },
+  {
+    "question": "Which three metrics evaluate W5D4 semantic search?",
+    "answer": "W5D4 evaluates retrieval quality using Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)."
+  },
+  {
+    "question": "How are citations formatted in grounded W5D5 responses?",
+    "answer": "Citations follow [Source: <filename>, p.<page>, chunk:<chunk_id>]."
+  },
+  {
+    "question": "What exchange rate benchmark converts USD estimates to INR?",
+    "answer": "The cost audit uses the FBIL/RBI reference benchmark rate of 92.8311 INR per USD."
+  },
+  {
+    "question": "Why load 3B models sequentially on a 6 GB GPU?",
+    "answer": "Sequential loading keeps peak VRAM well under 6,141 MiB and avoids CPU offloading slowdown."
+  },
+  {
+    "question": "How are uploaded PDFs validated before parsing?",
+    "answer": "Files are checked for non-zero bytes, 25 MB size limits, valid PDF headers, and non-empty text."
+  },
+  {
+    "question": "What is the default time-to-live for semantic cache entries?",
+    "answer": "The default configurable semantic cache TTL is 3600 seconds (1 hour)."
+  },
+  {
+    "question": "What happens when llama3.2:3b is compared with qwen2.5:3b?",
+    "answer": "W5D1 measures latency, tokens/sec, JSON validity, and keyword coverage across identical questions."
+  },
+  {
+    "question": "Why strip closing untrusted_context tags from retrieved chunks?",
+    "answer": "Escaping closing delimiter tags blocks malicious PDF text from breaking out of untrusted boundaries."
+  },
+  {
+    "question": "What role does metadata filtering play in ChromaDB queries?",
+    "answer": "The where filter constrains semantic search strictly to a matching category, source, or page."
+  },
+  {
+    "question": "How does compression reduce token usage before inference?",
+    "answer": "Prompt compression at rate=0.4 prunes redundant filler sentences while aiming to retain key facts."
+  }
+]

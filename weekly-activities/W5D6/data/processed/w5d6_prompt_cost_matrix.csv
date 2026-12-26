@@ -1,0 +1,21 @@
+prompt_id,prompt_label,prompt_chars,tiktoken_input_tokens,measured_output_tokens,local_ollama_actual_billed_usd,local_ollama_tokens,commercial_model_equivalent,estimated_input_cost_usd,estimated_output_cost_usd,total_cost_usd,total_cost_inr
+P1_cache_eligible_short,Short Factual Cache/RAG Query (~95 tok),219,57,42,0.0,99,GPT-4o,0.0001425,0.00042,0.0005625,0.052217
+P1_cache_eligible_short,Short Factual Cache/RAG Query (~95 tok),219,57,42,0.0,99,GPT-4o mini,8.55e-06,2.52e-05,3.375e-05,0.003133
+P1_cache_eligible_short,Short Factual Cache/RAG Query (~95 tok),219,57,42,0.0,99,Claude Sonnet 4,0.000171,0.00063,0.000801,0.074358
+P1_cache_eligible_short,Short Factual Cache/RAG Query (~95 tok),219,57,42,0.0,99,Gemini 2.0 Flash,5.7e-06,1.68e-05,2.25e-05,0.002089
+P2_single_chunk_qa,Single-Page Handbook Q&A (~240 tok),508,113,95,0.0,208,GPT-4o,0.0002825,0.00095,0.0012325,0.114414
+P2_single_chunk_qa,Single-Page Handbook Q&A (~240 tok),508,113,95,0.0,208,GPT-4o mini,1.695e-05,5.7e-05,7.395e-05,0.006865
+P2_single_chunk_qa,Single-Page Handbook Q&A (~240 tok),508,113,95,0.0,208,Claude Sonnet 4,0.000339,0.001425,0.001764,0.163754
+P2_single_chunk_qa,Single-Page Handbook Q&A (~240 tok),508,113,95,0.0,208,Gemini 2.0 Flash,1.13e-05,3.8e-05,4.93e-05,0.004577
+P3_injection_defended_rag,Injection-Defended Top-3 RAG (~480 tok),1198,276,110,0.0,386,GPT-4o,0.00069,0.0011,0.00179,0.166168
+P3_injection_defended_rag,Injection-Defended Top-3 RAG (~480 tok),1198,276,110,0.0,386,GPT-4o mini,4.14e-05,6.6e-05,0.0001074,0.00997
+P3_injection_defended_rag,Injection-Defended Top-3 RAG (~480 tok),1198,276,110,0.0,386,Claude Sonnet 4,0.000828,0.00165,0.002478,0.230035
+P3_injection_defended_rag,Injection-Defended Top-3 RAG (~480 tok),1198,276,110,0.0,386,Gemini 2.0 Flash,2.76e-05,4.4e-05,7.16e-05,0.006647
+P4_multi_doc_synthesis,Cross-PDF Cost & Security Synthesis (~920 tok),2624,564,185,0.0,749,GPT-4o,0.00141,0.00185,0.00326,0.302629
+P4_multi_doc_synthesis,Cross-PDF Cost & Security Synthesis (~920 tok),2624,564,185,0.0,749,GPT-4o mini,8.46e-05,0.000111,0.0001956,0.018158
+P4_multi_doc_synthesis,Cross-PDF Cost & Security Synthesis (~920 tok),2624,564,185,0.0,749,Claude Sonnet 4,0.001692,0.002775,0.004467,0.414677
+P4_multi_doc_synthesis,Cross-PDF Cost & Security Synthesis (~920 tok),2624,564,185,0.0,749,Gemini 2.0 Flash,5.64e-05,7.4e-05,0.0001304,0.012105
+P5_long_rag_context_2k,"Long-Context Uncompressed RAG (~2,000 tok)",11473,1903,150,0.0,2053,GPT-4o,0.0047575,0.0015,0.0062575,0.580891
+P5_long_rag_context_2k,"Long-Context Uncompressed RAG (~2,000 tok)",11473,1903,150,0.0,2053,GPT-4o mini,0.00028545,9e-05,0.00037545,0.034853
+P5_long_rag_context_2k,"Long-Context Uncompressed RAG (~2,000 tok)",11473,1903,150,0.0,2053,Claude Sonnet 4,0.005709,0.00225,0.007959,0.738843
+P5_long_rag_context_2k,"Long-Context Uncompressed RAG (~2,000 tok)",11473,1903,150,0.0,2053,Gemini 2.0 Flash,0.0001903,6e-05,0.0002503,0.023236
