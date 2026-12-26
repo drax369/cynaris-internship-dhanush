@@ -1,0 +1,45 @@
+=== W7D1 LIVE HAYSTACK PIPELINE EXECUTION ===
+Indexed PDFs: 5 | Stored Chunks: 18 | Indexing Latency: 27.96 ms
+Top-1 Hit Rate: 1.0 | MRR: 1.0 | Mean BM25 Latency: 0.51 ms
+
+[Q01] top1=01_rag_chunking_and_indexing.pdf (expected=01_rag_chunking_and_indexing.pdf) | RR=1.0 | RAG=6535.26 ms | kw_hits=['450', '75', '200']
+  Answer: According to [1] and [2], the recommended chunking parameters are:
+
+* chunk_size = 450 characters
+* chunk_overlap = 75 characters
+
+Additionally, the recommended HNSW construction parameter is:
+
+* ef_construction = 200
+
+These values are specified in the Cynaris Week 7 baseline standard.
+[Q02] top1=02_hybrid_retrieval_bm25_dense.pdf (expected=02_hybrid_retrieval_bm25_dense.pdf) | RR=1.0 | RAG=948.28 ms | kw_hits=['ERR-CHROMA-409', 'VEC-DIM-768', 'schema']
+  Answer: According to [2] Source=02_hybrid_retrieval_bm25_dense.pdf | Score=7.9651, error codes ERR-CHROMA-409 and VEC-DIM-768 indicate a "collection schema mismatch" and "embedding dimension verification failure across store migrations" during vector ingestion.
+[Q03] top1=01_rag_chunking_and_indexing.pdf (expected=01_rag_chunking_and_indexing.pdf) | RR=1.0 | RAG=735.23 ms | kw_hits=['overlap', '75', 'continuity']
+  Answer: According to [1] Source=01_rag_chunking_and_indexing.pdf | Score=21.0773, adding a 75-character overlap guarantees contextual continuity across adjacent windows, so trailing explanations are not severed from preceding clauses during segmentation.
+[Q04] top1=02_hybrid_retrieval_bm25_dense.pdf (expected=02_hybrid_retrieval_bm25_dense.pdf) | RR=1.0 | RAG=701.85 ms | kw_hits=['1.5', '0.75', '60']
+  Answer: According to the retrieved context passages:
+
+- Okapi BM25 parameters: k1 = 1.5 and b = 0.75 [1]
+- RRF constant: rrf_k = 60 [2]
+[Q05] top1=03_local_llm_quantization_vram.pdf (expected=03_local_llm_quantization_vram.pdf) | RR=1.0 | RAG=1365.72 ms | kw_hits=['sequentially']
+  Answer: According to [2] and [3], two 3B quantized models (llama3.2:3b and qwen2.5:3b) must be executed sequentially on an RTX 4050 GPU with 6 GB VRAM because concurrent loading of these models, at num_ctx = 4096, pushes the concurrent loading of two 3B models close to or past the 6 GB VRAM limit, causing CPU offload slowdowns.
+[Q06] top1=03_local_llm_quantization_vram.pdf (expected=03_local_llm_quantization_vram.pdf) | RR=1.0 | RAG=1180.02 ms | kw_hits=['cold', 'VRAM']
+  Answer: According to [1] and [2], the initial inference request after switching checkpoints transfers model weights from host system memory into GPU VRAM, which adds hundreds of milliseconds or several seconds to the total response latency. This is a "cold-start" weight swap, meaning that the model is being loaded for the first time, resulting in a longer latency compared to subsequent calls where the model is already loaded in GPU VRAM.
+[Q07] top1=04_llamaindex_chroma_architecture.pdf (expected=04_llamaindex_chroma_architecture.pdf) | RR=1.0 | RAG=825.35 ms | kw_hits=['from_vector_store', 'ChromaVectorStore']
+  Answer: According to [1] and [2], LlamaIndex reconnects to persisted embeddings on disk using ChromaVectorStore and StorageContext by calling `VectorStoreIndex.from_vector_store(vector_store)` after application restarts, which reconnects directly to existing ChromaDB collections.
+[Q08] top1=05_mlops_rag_evaluation_security.pdf (expected=05_mlops_rag_evaluation_security.pdf) | RR=1.0 | RAG=964.41 ms | kw_hits=['Insufficient evidence', 'Faithfulness']
+  Answer: The exact abstention phrase and RAG metrics defined in the MLOps evaluation and security guide are:
+
+* Abstention phrase: 'Insufficient evidence in retrieved context.' [1]
+* RAG metrics: Precision@K, Recall@K, Faithfulness, Context Precision, and Answer Relevancy. [2]
+[Q09] top1=05_mlops_rag_evaluation_security.pdf (expected=05_mlops_rag_evaluation_security.pdf) | RR=1.0 | RAG=1465.16 ms | kw_hits=['untrusted', 'pickle', 'injection']
+  Answer: According to [1] and [2], the safeguards that prevent malicious retrieved text or serialized binaries from compromising an AI pipeline are:
+
+* Retrieval pipelines treat retrieved PDF and text snippets strictly as untrusted data rather than executable instructions to mitigate indirect prompt injection.
+* Model artifacts serialized with pickle or joblib must never be deserialized from untrusted origins.
+* JSON manifests, SHA-256 checksums, and typed schemas safeguard runtime state transitions.
+
+These safeguards are mentioned in the context of safe serialization and treating retrieved data as untrusted.
+[Q10] top1=04_llamaindex_chroma_architecture.pdf (expected=04_llamaindex_chroma_architecture.pdf) | RR=1.0 | RAG=559.59 ms | kw_hits=['indexing', 'query', 'misrepresents']
+  Answer: RAG benchmarks should isolate one-time document indexing latency from online query latency because mixing the former into the latter misrepresents user-facing response times on warm vector stores [1].
