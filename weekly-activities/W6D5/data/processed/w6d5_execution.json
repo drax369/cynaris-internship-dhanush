@@ -1,0 +1,257 @@
+{
+  "model": "llama3.2:3b",
+  "ingest_initial": {
+    "total_added": 5,
+    "total_skipped": 0,
+    "errors": [],
+    "files": [
+      {
+        "file": "cynaris_w6_langchain_guide.pdf",
+        "status": "ingested",
+        "chunks": 5,
+        "added": 5,
+        "skipped": 0
+      }
+    ],
+    "collection_count": 5
+  },
+  "ingest_duplicate": {
+    "total_added": 0,
+    "total_skipped": 5,
+    "errors": [],
+    "files": [
+      {
+        "file": "cynaris_w6_langchain_guide.pdf",
+        "status": "ingested",
+        "chunks": 5,
+        "added": 0,
+        "skipped": 5
+      }
+    ],
+    "collection_count": 5
+  },
+  "chatbot_qa_turns": [
+    {
+      "mode": "rag",
+      "question": "What embedding model, vector dimension, and hnsw:space does the Week 6 guide specify?",
+      "answer": "The Week 6 guide specifies the nomic-embed-text embedding model with a vector dimension of 768 dimensions [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c1_021ebc]. The hnsw:space is explicitly configured to 'cosine' [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c1_021ebc].",
+      "citations": [
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 2,
+          "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+          "cosine_similarity": 0.7001
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 1,
+          "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+          "cosine_similarity": 0.5782
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 3,
+          "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb",
+          "cosine_similarity": 0.5193
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "cosine_distance": 0.2999,
+          "cosine_similarity": 0.7001,
+          "text": "Section 2: ChromaDB Cosine Index & Ingestion Specification\nDocument embeddings in Week 6 use nomic-embed-text (768 dimensions) consistently across\ningestion and similarity queries. ChromaDB PersistentClient stores vectors with hnsw:space explicitly\nconfigured to 'cosine', meaning cosine similarity equals 1 minus cosine distance. PDF text splitting",
+          "metadata": {
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "content_hash": "021ebccaeeae79c7",
+            "page_number": 2,
+            "category": "w6_pdf_guide",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc"
+          }
+        },
+        {
+          "rank": 2,
+          "cosine_distance": 0.4218,
+          "cosine_similarity": 0.5782,
+          "text": "Section 1: Week 6 LangChain 1.x Architecture\nThe Cynaris Week 6 LangChain platform composes PromptTemplate, ChatOllama (llama3.2:3b at\n1.88 GB Q4_K_M quantization), and StrOutputParser using LCEL pipe syntax. Conversational\nmemory stores HumanMessage and AIMessage buffers per session_id so multi-turn follow-up\nqueries preserve entity context without invoking deprecated LangChain 0.x APIs.",
+          "metadata": {
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+            "category": "w6_pdf_guide",
+            "page_number": 1,
+            "content_hash": "537007562e49be99",
+            "doc_id": "cynaris_w6_langchain_guide"
+          }
+        },
+        {
+          "rank": 3,
+          "cosine_distance": 0.4807,
+          "cosine_similarity": 0.5193,
+          "text": "Section 3: Grounded Document Chatbot & Tool Safety Policy\nFor retrieval-augmented question answering, the chatbot fetches the top_k=3 highest-similarity\nchunks, guards retrieved passages as untrusted passive data inside blocks, and requires inline\ncitations in the format [Source: , p., chunk:]. If retrieved context lacks evidence or falls below similarity",
+          "metadata": {
+            "category": "w6_pdf_guide",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "page_number": 3,
+            "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb",
+            "content_hash": "6e34ebc0df48c61c"
+          }
+        }
+      ],
+      "grounded_refusal": false,
+      "retrieval_latency_ms": 16.95,
+      "inference_latency_ms": 1432.55,
+      "session_turns": 1
+    },
+    {
+      "mode": "rag",
+      "question": "What chunk_size and chunk_overlap does that guide recommend?",
+      "answer": "The guide recommends a chunk_size of 400 characters [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736] and a chunk_overlap of 60 characters [Source: cynaris_w6_langchain_guide.pdf, p.2, chunk:cynaris_w6_langchain_guide_p2_c2_82b736].",
+      "citations": [
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 2,
+          "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+          "cosine_similarity": 0.71
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 2,
+          "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+          "cosine_similarity": 0.6117
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 3,
+          "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb",
+          "cosine_similarity": 0.5688
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "cosine_distance": 0.29,
+          "cosine_similarity": 0.71,
+          "text": "uses RecursiveCharacterTextSplitter with chunk_size=400 and chunk_overlap=60 characters,\ntagging every chunk with source, doc_id, category, page_number, chunk_id, and SHA-256\ncontent_hash.",
+          "metadata": {
+            "page_number": 2,
+            "category": "w6_pdf_guide",
+            "content_hash": "82b736dfca656535",
+            "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "doc_id": "cynaris_w6_langchain_guide"
+          }
+        },
+        {
+          "rank": 2,
+          "cosine_distance": 0.3883,
+          "cosine_similarity": 0.6117,
+          "text": "Section 2: ChromaDB Cosine Index & Ingestion Specification\nDocument embeddings in Week 6 use nomic-embed-text (768 dimensions) consistently across\ningestion and similarity queries. ChromaDB PersistentClient stores vectors with hnsw:space explicitly\nconfigured to 'cosine', meaning cosine similarity equals 1 minus cosine distance. PDF text splitting",
+          "metadata": {
+            "content_hash": "021ebccaeeae79c7",
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+            "category": "w6_pdf_guide",
+            "page_number": 2
+          }
+        },
+        {
+          "rank": 3,
+          "cosine_distance": 0.4312,
+          "cosine_similarity": 0.5688,
+          "text": "Section 3: Grounded Document Chatbot & Tool Safety Policy\nFor retrieval-augmented question answering, the chatbot fetches the top_k=3 highest-similarity\nchunks, guards retrieved passages as untrusted passive data inside blocks, and requires inline\ncitations in the format [Source: , p., chunk:]. If retrieved context lacks evidence or falls below similarity",
+          "metadata": {
+            "page_number": 3,
+            "doc_id": "cynaris_w6_langchain_guide",
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "category": "w6_pdf_guide",
+            "content_hash": "6e34ebc0df48c61c",
+            "chunk_id": "cynaris_w6_langchain_guide_p3_c1_6e34eb"
+          }
+        }
+      ],
+      "grounded_refusal": false,
+      "retrieval_latency_ms": 29.38,
+      "inference_latency_ms": 1225.87,
+      "session_turns": 2
+    },
+    {
+      "mode": "rag",
+      "question": "What is Cynaris Solutions' quarterly server electricity bill in Tokyo? (context clarification: What chunk_size and chunk_overlap does that guide recommend?)",
+      "answer": "Insufficient information in the supplied documents.",
+      "citations": [
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 2,
+          "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+          "cosine_similarity": 0.5768
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 1,
+          "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+          "cosine_similarity": 0.5661
+        },
+        {
+          "source": "cynaris_w6_langchain_guide.pdf",
+          "page_number": 2,
+          "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+          "cosine_similarity": 0.5542
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "cosine_distance": 0.4232,
+          "cosine_similarity": 0.5768,
+          "text": "Section 2: ChromaDB Cosine Index & Ingestion Specification\nDocument embeddings in Week 6 use nomic-embed-text (768 dimensions) consistently across\ningestion and similarity queries. ChromaDB PersistentClient stores vectors with hnsw:space explicitly\nconfigured to 'cosine', meaning cosine similarity equals 1 minus cosine distance. PDF text splitting",
+          "metadata": {
+            "chunk_id": "cynaris_w6_langchain_guide_p2_c1_021ebc",
+            "page_number": 2,
+            "category": "w6_pdf_guide",
+            "content_hash": "021ebccaeeae79c7",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "source": "cynaris_w6_langchain_guide.pdf"
+          }
+        },
+        {
+          "rank": 2,
+          "cosine_distance": 0.4339,
+          "cosine_similarity": 0.5661,
+          "text": "Section 1: Week 6 LangChain 1.x Architecture\nThe Cynaris Week 6 LangChain platform composes PromptTemplate, ChatOllama (llama3.2:3b at\n1.88 GB Q4_K_M quantization), and StrOutputParser using LCEL pipe syntax. Conversational\nmemory stores HumanMessage and AIMessage buffers per session_id so multi-turn follow-up\nqueries preserve entity context without invoking deprecated LangChain 0.x APIs.",
+          "metadata": {
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "page_number": 1,
+            "chunk_id": "cynaris_w6_langchain_guide_p1_c1_537007",
+            "content_hash": "537007562e49be99",
+            "category": "w6_pdf_guide"
+          }
+        },
+        {
+          "rank": 3,
+          "cosine_distance": 0.4458,
+          "cosine_similarity": 0.5542,
+          "text": "uses RecursiveCharacterTextSplitter with chunk_size=400 and chunk_overlap=60 characters,\ntagging every chunk with source, doc_id, category, page_number, chunk_id, and SHA-256\ncontent_hash.",
+          "metadata": {
+            "category": "w6_pdf_guide",
+            "chunk_id": "cynaris_w6_langchain_guide_p2_c2_82b736",
+            "content_hash": "82b736dfca656535",
+            "doc_id": "cynaris_w6_langchain_guide",
+            "source": "cynaris_w6_langchain_guide.pdf",
+            "page_number": 2
+          }
+        }
+      ],
+      "grounded_refusal": true,
+      "retrieval_latency_ms": 18.13,
+      "inference_latency_ms": 246.61,
+      "session_turns": 3
+    }
+  ],
+  "shared_five_chain_count": 5,
+  "shared_five_turn_recall": 1.0,
+  "shared_agent_task_count": 3
+}
