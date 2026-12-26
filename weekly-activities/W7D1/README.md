@@ -29,3 +29,13 @@ cd weekly-activities
 
 - **Test Result (`evidence/02_w7d1_pytest.txt`):** Verified passing offline unit test (`FakeChatReader`).
 - **Artifacts:** [`src/haystack_pipeline.py`](src/haystack_pipeline.py), [`src/main.py`](src/main.py), [`data/processed/w7d1_bm25_results.json`](data/processed/w7d1_bm25_results.json), [`reports/w7d1_pipeline_report.md`](reports/w7d1_pipeline_report.md).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W7D1.html`](evidence/CIA_review_W7D1.html) and [`evidence/CIA_review_W7D1.png`](evidence/CIA_review_W7D1.png).
+- **Verified Automated Suite:** `1 passed` (`W7 10/10` total across Week 7).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W7D1_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W7D1_CIA_review_requests.md`).
