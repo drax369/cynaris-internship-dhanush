@@ -1,0 +1,21 @@
+Technical Guide 01: RAG Chunking and Vector Indexing
+Topic: chunking_indexing
+DocID: doc_01
+
+--- Section / Page 1 ---
+Document 01: RAG Chunking Strategy and HNSW Index Design
+1. Chunking Parameters for Technical Retrieval
+In production technical documentation pipelines, fixed-window word splitting breaks
+sentences across arbitrary boundaries. Recursive character and word splitting preserves
+paragraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters
+with chunk_overlap = 75 characters across structured technical manuals.
+Adding a 75-character overlap guarantees contextual continuity across adjacent windows
+so trailing explanations are not severed from preceding clauses during segmentation.
+
+--- Section / Page 2 ---
+2. Vector Index Configuration and Page Metadata
+ChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine,
+paired with HNSW construction parameter ef_construction = 200 and M = 16 neighbors.
+Every indexed chunk stores metadata keys: doc_id, source, page_number, and topic.
+Explicit page_number tracking lets downstream generation chains verify source grounding
+and reject unverified assertions before sending answers to end users.

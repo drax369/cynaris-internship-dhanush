@@ -1,0 +1,93 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (Cynaris AI/ML Internship W7) /CreationDate (D:20261226215850+05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261226215850+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 604
+>>
+stream
+Gat%_?Z4XP'ZJu,.F'0/=;LM3FAa2]fVV5gW7n1sWJ!rm"(!!0MG70drGJ-a6"(9P_@kJB4hl>k/<KEIigQ4LD2(jD"N1:C!AR29aR8OT]86-rah$\>N(:Ar:6Ch*AX'C#cDAAONE1^SoGMjBQL]f2oS0kj]7RBsZZYY-3PWNreR&,<2Q'2Y^Q<lr#n(!.h)(OkckRb8Sr@mQpMr]-Fp/*=qsXS02B!opdfZC[lnN_[VBd,;P<Vnc>lD`.C(&8h47LT+KB<?73*UheD<44'*j*Kgm;2f@\!aRRhEl_<[65KlOE"1oA*ZN$2?0F2BbgASN,<fVNis$_iJcb.nZ$ji>ul^B\rOqf#El_7M(2YTnkblu*nggB0$U>kd1(n:)M3*hI"Iu+ZH/TE/5$>d+cci+Ab+1GRF07s1ml>W0]KVsK,3UrrhSJt$Uod)R,FT`Y>Jfg)j-Wg5L5\p8<:4C;73'9(/"IjjBS3-RU:s!3*oU>03Al!e/T0*#N%b'B+'&OeN7=&O#pRl:!U8lWesq5gZD?-<c_mK@dbplmYp+A`q9&._\ujJg;mHQm39&TnU_\gj,VjsLA=C%P*FrIqu5O5%hY(8o`~>endstream
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 544
+>>
+stream
+Gat%^c#28i&;9LtME*^dU54]d3'!jc.%gPmWhV4([C4_DUe4O.r:XDnY#2R?(^B]<P%VM"O[.2VOesnL99$P:!hqrnJLIi;FbS07<SA7%pYmUk:u_"oJ_FL4PA74#ZGY9[2h\hk7b('T^Y+@uOf#Qk8DE'4l^a01?Eb[sFGOHB?).CUqSUEWi$nKag#@so&D>P1iFKZe>=&A"61M,g+!?`nI9)k&+O?6@Ol6Q<d`XUZSp2bGiZ573A:,K?+9&A@-PguJ3q"k39Kl,<RR'C0/ClB$)X6,\A@In\!)Lc5#''+)R@koK2BlnR8NgQ@PH/JJZDEWc`\@(JoMV4TK[WZ9ggK#SeUlXL%?U]3GClDK)Q*cq64A:[mijfS=]<5Z*E5,Q[r@Nr<jO[$3SS7@pbaC@.8i/Lp"^0U<Nk&<V6LQFoSAokL;9SI55LZ*<Mu:UV;!`$M60@M*Vl#^Qr%mkU(e7Js-3o#XkiLm864iU/\pT.WV7)dRuj"T2c>XT]^)*tP\M/$`*RbB*NA6b!Y5Xk?U2-t%8hN\,Q~>endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000708 00000 n 
+0000000776 00000 n 
+0000001111 00000 n 
+0000001176 00000 n 
+0000001870 00000 n 
+trailer
+<<
+/ID 
+[<1a478696d03dc0088f60b1c1bb5402f7><1a478696d03dc0088f60b1c1bb5402f7>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
+>>
+startxref
+2505
+%%EOF

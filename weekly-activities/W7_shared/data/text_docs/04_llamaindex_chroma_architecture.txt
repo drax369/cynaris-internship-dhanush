@@ -1,0 +1,19 @@
+Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence
+Topic: llamaindex_chroma
+DocID: doc_04
+
+--- Section / Page 1 ---
+Document 04: LlamaIndex VectorStoreIndex and Persistent Chroma Storage
+1. Ingestion, StorageContext, and ChromaVectorStore Reloads
+LlamaIndex loads local text folders via SimpleDirectoryReader and parses documents into
+indexable nodes. When connected to chromadb.PersistentClient via ChromaVectorStore and
+StorageContext.from_defaults(vector_store=vector_store), node vectors persist on disk.
+After application restarts, VectorStoreIndex.from_vector_store(vector_store) reconnects
+directly to existing ChromaDB collections with similarity_top_k = 3 without re-embedding.
+
+--- Section / Page 2 ---
+2. Separating Indexing Latency from Query Latency
+Production benchmarks always record two independent timers: (a) ingestion and indexing
+latency, which executes once per document update to embed all chunks, and (b) online query
+plus LLM generation latency per user prompt. Mixing one-time embedding overhead into
+interactive query averages misrepresents user-facing response times on warm vector stores.

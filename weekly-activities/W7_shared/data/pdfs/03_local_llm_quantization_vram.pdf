@@ -1,0 +1,93 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (Cynaris AI/ML Internship W7) /CreationDate (D:20261226215850+05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261226215850+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 665
+>>
+stream
+Gat$s?#SFN'RfGR302f^ZT&(g.d[7/=!=5PBg@#4Y2_?F'0GkWC%prV\.kWr9gX[\q-(>lP9BQ0$"$^8UC<d0&Wd,u!Koo$Z5G:$P;#cBcH15u0?':G)6t/&1<rK@(p.c=7*ZBgcS8Acq0Q,hRc;mqBuM`?Kp&)a7iteWX;8]6/sJ1n;^&:=M!QLp:HNrU6%G#kZNK]M7"]r,a5Mb:E'IA,P!A\c*@*3$7`f'ZE?'.\'lu7!2@*DE.><.okK`\$UtKR%0Ti4I\s%+jAH2!*P!lh?:X4S"^O*,(?K(I/1Dd.`miqX[2"&>MdDi0j=#\;)7Zf['r<',#L,G4*?;8G'iM!)][!MG7%/M4qR#;QXZCXuF0A:L+2I0,1F0Lh6a$q)pmJh:V2`f[Y(7Kk6*r8=TeFMl>8JJY2(.ofn`uB9[]apt0J\PPTD7E96?@1.#c="4EA^jY9NocF?Xg*tj?8MJ1YMP[5^B;a8Lj^/</)7b2i7\;L(X)=[g3GVl%e\%ga_?dTR1`1bk-T#UWYE^+H]Fr//Y[0gh'dA8W7scYYY#f$"+f(\:h*qW^%S-4[BLZ*l:bF8$Ql8rMO"?<V)Gm<89:ji]kp-CP&'JKk8i'TZJm];_EF6eXJpY*QnRn`n5*<f=(lqPR9e4@f6oP:q$kKr6^I~>endstream
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 634
+>>
+stream
+Gat%^;/ao;'SYH=/']@^aHEn\*JarTTL.A>!?"!Dcb=*e*BVnk]CP9u:=9J8KiD'Pg=u7kn"+S-jSUM(GM*%!(!]#X-q[GrMJ4t;FcH.G=[+R#cAQ\]`=ssQF&X`_<$WE`V(c#Q[3F[q=1EG<qlMTI(&5-O2X4WnC1e]k_@2>QI/X!:#4J&kd0jf$G`(bkWb2S8!ggTJT$<>;(I`L-]/VM"M'\jKX&8l0L[QYf7?af8IRg"(43EM%N5CQQAFO.\3a@S6<pm0upa1BHO1$C]'AEKW06E?N@`P<Wo0KBk#hnRBfd)!ul07B"6A29^H%`;[ZI*h%foTH]/sui#b6Ir55hfdd8M;$SfA<p5_TW4O`j'..Kh*e!C7X6:;fl-sh=i)+7Vm0sA8be-."!"'R?0!58d.%eX$#nW%\V@lkWmR!FX5H9'28]Ua4Jdp4M*C%!qSerH/L,n>T/23'$,$]]\E>AWT?$($8tWK*?d9q?1IhlQ?$@>l\CRBZ$^_p^_fs7=Qp;fLXgZ"nn<l"6D_b$b<=C1A43p#`:,:_:j``DKT8T7VZMi8]am\B7FZ`%7W/QNp^)95N0ZMn*GD2oj,(#`W>L&JA$cbG46G4K7W+rsa#H3[-POdS"6mBU_Z~>endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000708 00000 n 
+0000000776 00000 n 
+0000001118 00000 n 
+0000001183 00000 n 
+0000001938 00000 n 
+trailer
+<<
+/ID 
+[<eeefa5e64635699ddb93fcaefaec9d88><eeefa5e64635699ddb93fcaefaec9d88>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
+>>
+startxref
+2663
+%%EOF

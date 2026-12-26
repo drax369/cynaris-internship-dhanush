@@ -1,0 +1,142 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "What chunk_size, chunk_overlap, and HNSW ef_construction values are recommended for technical RAG indexing?",
+    "relevant_filenames": [
+      "01_rag_chunking_and_indexing.pdf"
+    ],
+    "expected_keywords": [
+      "450",
+      "75",
+      "200"
+    ],
+    "category": "factual_exact",
+    "rationale": "Exact configuration numerals in Document 01."
+  },
+  {
+    "question_id": "Q02",
+    "question": "What do error codes ERR-CHROMA-409 and VEC-DIM-768 indicate during vector ingestion?",
+    "relevant_filenames": [
+      "02_hybrid_retrieval_bm25_dense.pdf"
+    ],
+    "expected_keywords": [
+      "ERR-CHROMA-409",
+      "VEC-DIM-768",
+      "schema"
+    ],
+    "category": "lexical_identifier",
+    "rationale": "Alphanumeric error identifiers showcase BM25 lexical strength."
+  },
+  {
+    "question_id": "Q03",
+    "question": "How can trailing explanations avoid being severed from preceding clauses when splitting long technical manuals?",
+    "relevant_filenames": [
+      "01_rag_chunking_and_indexing.pdf"
+    ],
+    "expected_keywords": [
+      "overlap",
+      "75",
+      "continuity"
+    ],
+    "category": "semantic_paraphrase",
+    "rationale": "Tests semantic phrasing around boundary overlap in Document 01."
+  },
+  {
+    "question_id": "Q04",
+    "question": "What Okapi BM25 parameters k1 and b and RRF constant rrf_k are specified in the retrieval guide?",
+    "relevant_filenames": [
+      "02_hybrid_retrieval_bm25_dense.pdf"
+    ],
+    "expected_keywords": [
+      "1.5",
+      "0.75",
+      "60"
+    ],
+    "category": "factual_exact",
+    "rationale": "Exact BM25 and RRF hyper-parameters in Document 02."
+  },
+  {
+    "question_id": "Q05",
+    "question": "Why must two 3B quantized models be executed sequentially on an RTX 4050 GPU with 6 GB VRAM?",
+    "relevant_filenames": [
+      "03_local_llm_quantization_vram.pdf"
+    ],
+    "expected_keywords": [
+      "6141",
+      "KV",
+      "sequentially"
+    ],
+    "category": "hardware_constraint",
+    "rationale": "VRAM capacity and KV-cache budget documented in Document 03."
+  },
+  {
+    "question_id": "Q06",
+    "question": "Why does the very first inference call take longer than subsequent calls once a local model stays loaded?",
+    "relevant_filenames": [
+      "03_local_llm_quantization_vram.pdf"
+    ],
+    "expected_keywords": [
+      "cold",
+      "VRAM",
+      "warm"
+    ],
+    "category": "semantic_paraphrase",
+    "rationale": "Paraphrases cold-start weight transfer vs warm GPU residency in Document 03."
+  },
+  {
+    "question_id": "Q07",
+    "question": "How does LlamaIndex reconnect to persisted embeddings on disk using ChromaVectorStore and StorageContext?",
+    "relevant_filenames": [
+      "04_llamaindex_chroma_architecture.pdf"
+    ],
+    "expected_keywords": [
+      "from_vector_store",
+      "PersistentClient",
+      "ChromaVectorStore"
+    ],
+    "category": "api_architecture",
+    "rationale": "Exact persistence API workflow in Document 04."
+  },
+  {
+    "question_id": "Q08",
+    "question": "What exact abstention phrase and RAG metrics are defined in the MLOps evaluation and security guide?",
+    "relevant_filenames": [
+      "05_mlops_rag_evaluation_security.pdf"
+    ],
+    "expected_keywords": [
+      "Insufficient evidence",
+      "Faithfulness",
+      "MLflow"
+    ],
+    "category": "factual_exact",
+    "rationale": "Exact abstention phrase and telemetry list in Document 05."
+  },
+  {
+    "question_id": "Q09",
+    "question": "What safeguards prevent malicious retrieved text or serialized binaries from compromising an AI pipeline?",
+    "relevant_filenames": [
+      "05_mlops_rag_evaluation_security.pdf"
+    ],
+    "expected_keywords": [
+      "untrusted",
+      "pickle",
+      "injection"
+    ],
+    "category": "semantic_paraphrase",
+    "rationale": "Security controls described in Document 05 page 2."
+  },
+  {
+    "question_id": "Q10",
+    "question": "Why should RAG benchmarks isolate one-time document indexing latency from online query latency?",
+    "relevant_filenames": [
+      "04_llamaindex_chroma_architecture.pdf"
+    ],
+    "expected_keywords": [
+      "indexing",
+      "query",
+      "misrepresents"
+    ],
+    "category": "conceptual_benchmarking",
+    "rationale": "Latency separation rationale in Document 04 page 2."
+  }
+]

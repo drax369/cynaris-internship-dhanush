@@ -1,0 +1,20 @@
+Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints
+Topic: ollama_vram
+DocID: doc_03
+
+--- Section / Page 1 ---
+Document 03: Running Quantized Local LLMs Inside 6 GB VRAM
+1. Sequential Model Execution on RTX 4050 Laptop GPUs
+An NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM. Quantized Q4_K_M checkpoints
+require approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.
+At num_ctx = 4096, resident KV buffers and CUDA runtime overhead push concurrent loading
+of two 3B models close to or past the 6 GB VRAM limit, causing CPU offload slowdowns.
+Therefore, multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially.
+
+--- Section / Page 2 ---
+2. Cold Model Swap Latency vs Warm Inference Latency
+The initial inference request after switching checkpoints transfers model weights from
+host system memory into GPU VRAM; this cold-start weight swap adds hundreds of milliseconds
+or several seconds to total response latency. Once weights remain cached inside VRAM,
+subsequent warm requests skip disk/RAM weight loading and reflect pure token decode speed.
+Using keep_alive = 0 explicitly evicts a model from GPU memory before loading the next model.
