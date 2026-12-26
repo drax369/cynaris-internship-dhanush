@@ -8,6 +8,7 @@
 - [x] Appended CV rows cleanly to `models/results.csv` preserving schema `model_name,metric_name,score,date` (`26` rows, `0` duplicates).
 - [x] Automated validation (`7/7`), live notebook execution (`4` cells, `3` code cells, `0` errors), and pytest (`3/3`, `0` warnings) passed cleanly.
 - [x] Genuine UTF-8-BOM execution, validation, and pytest evidence logs captured (`evidence/01`–`03`).
+- [x] Offline technical review reference (`CIA Review — Offline Reference`) generated at [`evidence/CIA_review_W4D1.html`](evidence/CIA_review_W4D1.html) and [`evidence/CIA_review_W4D1.png`](evidence/CIA_review_W4D1.png) (`Offline AI-Assisted Code Reviewer`; not an external CIA/Grok portal response); `3/3` pytest passed (`7/7` validation checks).
 - [ ] Manual VS Code terminal screenshot captured (`evidence/W4D1_VSCode_Terminal_Execution.png`).
-- [ ] CIA Full Stack Mentor Mode reviews (Interactions 1 & 2) submitted and completed via portal.
-- [ ] Git stage, commit, and push performed after mentor approval.
+- [ ] External CIA Full Stack Mentor Mode reviews (Interactions 1 & 2) submitted and completed via portal.
+- [x] Git stage, commit, and push performed on `feat/aiml-W4-dhanush`.

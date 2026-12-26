@@ -36,3 +36,13 @@ This module evaluates the approved Week 3 best model ([`W3D4/models/best_model.p
 ..\..\.venv\Scripts\python.exe -m src.data_validation --execute-notebook
 ..\..\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W4D1.html`](evidence/CIA_review_W4D1.html) and [`evidence/CIA_review_W4D1.png`](evidence/CIA_review_W4D1.png).
+- **Verified Automated Suite:** `3 passed` (`pytest -v weekly-activities/W4D1/tests`); `7/7` data validation checks pass.
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W4D1_VSCode_Terminal_Execution.png`) and external CIA portal mentor review interactions.
