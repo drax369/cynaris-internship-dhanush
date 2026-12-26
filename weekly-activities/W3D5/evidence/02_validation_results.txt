@@ -1,0 +1,19 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:26:24 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D5
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W3D5 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Cumulative Results CSV (Tuned + Untuned): rows=21, models=7
+[PASSED] Test 2: Enhancement Plan Document: bytes=5842, lines=95
+[PASSED] Test 3: Summary JSON: LogisticRegression_Baseline
+[PASSED] Test 4: Plot: w3d5_tuned_vs_untuned.png: w3d5_tuned_vs_untuned.png (1931x698, 110,984 bytes)
+[PASSED] Test 5: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 5 | Passed: 5 | Failed: 0

@@ -1,0 +1,65 @@
+W5D5 MULTI-PDF INGESTION & RESTART PERSISTENCE
+================================================================
+Initial Ingest:
+{
+  "total_added": 12,
+  "total_skipped": 0,
+  "errors": [],
+  "files": [
+    {
+      "file": "cynaris_rag_handbook.pdf",
+      "status": "ingested",
+      "chunks_extracted": 8,
+      "added": 8,
+      "skipped_duplicates": 0
+    },
+    {
+      "file": "llm_cost_optimization_guide.pdf",
+      "status": "ingested",
+      "chunks_extracted": 4,
+      "added": 4,
+      "skipped_duplicates": 0
+    }
+  ],
+  "collection_count": 12
+}
+
+Duplicate Resubmission:
+{
+  "total_added": 0,
+  "total_skipped": 12,
+  "errors": [],
+  "files": [
+    {
+      "file": "cynaris_rag_handbook.pdf",
+      "status": "ingested",
+      "chunks_extracted": 8,
+      "added": 0,
+      "skipped_duplicates": 8
+    },
+    {
+      "file": "llm_cost_optimization_guide.pdf",
+      "status": "ingested",
+      "chunks_extracted": 4,
+      "added": 0,
+      "skipped_duplicates": 4
+    }
+  ],
+  "collection_count": 12
+}
+
+Reopened Collection Status:
+{
+  "collection_name": "cynaris_w5d5_qa",
+  "persist_dir": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W5D5\\data\\chroma_store",
+  "count": 12,
+  "distance_space": "cosine",
+  "embedding_dimension": 768,
+  "sources": [
+    "cynaris_rag_handbook.pdf",
+    "llm_cost_optimization_guide.pdf"
+  ],
+  "categories": [
+    "w5_reference"
+  ]
+}

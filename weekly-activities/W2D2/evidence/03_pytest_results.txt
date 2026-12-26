@@ -1,0 +1,29 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 15:26:45 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D2
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 11 items
+
+tests/test_missing_data.py::test_preserves_original_dataframe_and_cleans_sample PASSED [  9%]
+tests/test_missing_data.py::test_strict_greater_than_drop_threshold_boundary PASSED [ 18%]
+tests/test_missing_data.py::test_all_missing_categorical_falls_back_to_unknown PASSED [ 27%]
+tests/test_missing_data.py::test_all_missing_numeric_column_raises_when_not_dropped PASSED [ 36%]
+tests/test_missing_data.py::test_invalid_threshold_raises[-0.01] PASSED  [ 45%]
+tests/test_missing_data.py::test_invalid_threshold_raises[1.01] PASSED   [ 54%]
+tests/test_missing_data.py::test_invalid_threshold_raises[True] PASSED   [ 63%]
+tests/test_missing_data.py::test_invalid_threshold_raises[False] PASSED  [ 72%]
+tests/test_missing_data.py::test_invalid_threshold_raises[0.4] PASSED    [ 81%]
+tests/test_missing_data.py::test_empty_dataframe_raises PASSED           [ 90%]
+tests/test_validation.py::test_end_to_end_pipeline_isolated_tmp_path PASSED [100%]
+
+============================= 11 passed in 4.50s ==============================

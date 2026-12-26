@@ -1,0 +1,111 @@
+{
+  "model_class": "Pipeline",
+  "final_estimator": "RandomForestClassifier",
+  "resolved_model_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D2\\models\\tuned_model.pkl",
+  "day1_message": "W4D4 Day 1 Enhancement skeleton loaded model and RAG foundation successfully.",
+  "tabular_compatibility": {
+    "mode": "tabular_prediction",
+    "n_records": 5,
+    "predictions": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "probabilities": [
+      0.1318,
+      0.9755,
+      0.4838,
+      0.9693,
+      0.1103
+    ]
+  },
+  "rag_day1_chunks_indexed": 69,
+  "rag_filtered_query": {
+    "mode": "rag_day1_skeleton",
+    "original_query": "What baseline ROC-AUC did W3D4 and W4D2 achieve?",
+    "multi_queries": [
+      "What baseline ROC-AUC did W3D4 and W4D2 achieve?",
+      "What is the baseline ROC-AUC for W3D4?",
+      "ROC-AUC results for W4D"
+    ],
+    "query_generation_mode": "ollama_live:llama3.2:latest",
+    "metadata_filter": {
+      "week_id": "W4D2"
+    },
+    "filter_fallback_applied": false,
+    "retrieved_sources": [
+      "model_card.md",
+      "model_card.md",
+      "model_card.md"
+    ],
+    "retrieved_week_ids": [
+      "W4D2",
+      "W4D2",
+      "W4D2"
+    ],
+    "cosines": [
+      0.3177,
+      0.3157,
+      0.3042
+    ],
+    "retrieved_excerpts": [
+      "| Model | 5-Fold CV ROC-AUC | Holdout ROC-AUC | Holdout Accuracy | Holdout Precision | Holdout Recall | Holdout F1 |\n|---|---:|---:|---:|---:|---:|---:|\n| W3D4/W4D1 `LogisticRegres",
+      "## 4. Baseline Metrics (W3D4 & W4D1)\n- **W3D4 Holdout Baseline (`LogisticRegression_Baseline`):** ROC-AUC `0.8465`, Accuracy `0.8156`, F1 `0.7442`.\n- **W4D1 5-Fold Train CV Baselin",
+      "- **Holdout Generalization Reality Check:** Evaluated post-selection on the untouched `179`-row holdout split, selected `RandomForestClassifier` achieved `0.8300` ROC-AUC \u2014 a measu"
+    ]
+  },
+  "rag_filter_fallback_query": {
+    "mode": "rag_day1_skeleton",
+    "original_query": "Why choose ROC-AUC instead of accuracy alone?",
+    "multi_queries": [
+      "Why choose ROC-AUC instead of accuracy alone?",
+      "Why is ROC-AUC a better metric than accuracy for evaluating model performance?",
+      "What are the advantages of using ROC-AUC over accuracy in machine learning?"
+    ],
+    "query_generation_mode": "ollama_live:llama3.2:latest",
+    "metadata_filter": {
+      "week_id": "NONEXISTENT_WEEK"
+    },
+    "filter_fallback_applied": true,
+    "retrieved_sources": [
+      "model_card.md",
+      "model_card.md"
+    ],
+    "retrieved_week_ids": [
+      "W4D2",
+      "W4D2"
+    ],
+    "cosines": [
+      0.3671,
+      0.3308
+    ],
+    "retrieved_excerpts": [
+      "- **Holdout Generalization Reality Check:** Evaluated post-selection on the untouched `179`-row holdout split, selected `RandomForestClassifier` achieved `0.8300` ROC-AUC \u2014 a measu",
+      "(`0.8465` ROC-AUC / `0.8156` accuracy)**. Meanwhile tuned `LogisticRegression(C=0.1)` reached `0.8491` holdout ROC-AUC (`+0.0026`)."
+    ]
+  },
+  "evaluate_status": {
+    "status": "day1_skeleton_ready_todos_pending",
+    "model_loaded": true,
+    "model_class": "Pipeline",
+    "final_estimator": "RandomForestClassifier",
+    "rag_index_ready": true,
+    "indexed_chunks": 69,
+    "implemented": [
+      "W4D2 tuned_model.pkl loading & raw-DataFrame preprocessing compatibility",
+      "Subtask 1 foundation: structured metadata schema (week_id, module_name, doc_type, section_header, file_path)",
+      "Metadata filter validation and ChromaDB where-clause query interface",
+      "Multi-query reformulation interface with offline deterministic fallback"
+    ],
+    "todos_pending": [
+      "TODO (W4D4+ / Subtask 2): Implement Reciprocal Rank Fusion (RRF) weighted ranking & citation verifier",
+      "TODO (W4D5 / Subtask 3): Build 20-question golden Q&A set & run baseline vs filtered vs multi-query ablation"
+    ]
+  },
+  "w4d3_backward_compatibility": {
+    "chunks_reloaded": 6,
+    "query_count": 2
+  }
+}

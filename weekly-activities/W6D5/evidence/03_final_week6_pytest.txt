@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8
+collecting ... collected 10 items
+
+weekly-activities/W6D1/tests/test_w6d1.py::test_lcel_chain_five_inputs_and_json_parser PASSED [ 10%]
+weekly-activities/W6D1/tests/test_w6d1.py::test_conversation_buffer_memory_five_turns_retention PASSED [ 20%]
+weekly-activities/W6D1/tests/test_w6d1.py::test_calculator_safety_and_web_search_stub PASSED [ 30%]
+weekly-activities/W6D1/tests/test_w6d1.py::test_extract_agent_trace_and_three_tasks PASSED [ 40%]
+weekly-activities/W6D2/tests/test_w6d2.py::test_five_turn_followup_memory_and_session_isolation PASSED [ 50%]
+weekly-activities/W6D3/tests/test_w6d3.py::test_tool_error_handling_probes PASSED [ 60%]
+weekly-activities/W6D3/tests/test_w6d3.py::test_react_trace_formatting_and_mocked_suite PASSED [ 70%]
+weekly-activities/W6D4/tests/test_w6d4.py::test_20_docs_cosine_filter_and_pdf_rag_grounded PASSED [ 80%]
+weekly-activities/W6D5/tests/test_w6d5.py::test_document_chatbot_pdf_followup_refusal_and_empty_states PASSED [ 90%]
+weekly-activities/W6D5/tests/test_w6d5.py::test_streamlit_chatbot_ui_loads_cleanly PASSED [100%]
+
+============================= 10 passed in 10.54s =============================

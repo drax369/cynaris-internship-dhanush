@@ -1,0 +1,68 @@
+W5D4 REPRESENTATIVE SEARCH EXAMPLES & THRESHOLD GUARD
+================================================================
+Paraphrase Non-Keyword Search:
+{
+  "query": "Keep private enterprise records strictly on-device without hitting cloud billing",
+  "top_k": 3,
+  "min_similarity": 0.4,
+  "where_filter": null,
+  "latency_ms": 64.5,
+  "raw_candidate_count": 3,
+  "returned_count": 3,
+  "results": [
+    {
+      "rank": 1,
+      "cosine_distance": 0.4125,
+      "cosine_similarity": 0.5875,
+      "text": "Confidential compliance documents should never leave the local machine unless an explicit approved API is enabled.",
+      "metadata": {
+        "doc_id": "doc_24",
+        "source": "cost_playbook.md",
+        "content_hash": "366cdb829dafd607",
+        "category": "cost_optimization",
+        "chunk_id": "doc_24_c1",
+        "page_number": 6
+      }
+    },
+    {
+      "rank": 2,
+      "cosine_distance": 0.4877,
+      "cosine_similarity": 0.5123,
+      "text": "disabled by default unless an explicit environment API key is supplied. Prompt compression\nexperiments measure token reduction at target rate=0.4 and log USD and INR audit figures.",
+      "metadata": {
+        "doc_id": "handbook_v1",
+        "page_number": 4,
+        "category": "pdf_handbook",
+        "content_hash": "30ba8456ac4c5601",
+        "source": "cynaris_rag_handbook.pdf",
+        "chunk_id": "handbook_v1_p4_c2_30ba84"
+      }
+    },
+    {
+      "rank": 3,
+      "cosine_distance": 0.4998,
+      "cosine_similarity": 0.5002,
+      "text": "4. Model Routing Rules & LLM Cost Governance\nDefault routing keeps all private, sensitive, or short-context queries inside the local Ollama daemon\nto preserve confidentiality and zero marginal API billing. Simple verified queries hit the\nRedis/in-memory semantic cache first; cache misses route factual lookups to llama3.2:3b and\nstructured code or multi-hop synthesis queries to qwen2.5:3b. External paid API endpoints remain",
+      "metadata": {
+        "page_number": 4,
+        "category": "pdf_handbook",
+        "content_hash": "1d51a520b2406f06",
+        "chunk_id": "handbook_v1_p4_c1_1d51a5",
+        "source": "cynaris_rag_handbook.pdf",
+        "doc_id": "handbook_v1"
+      }
+    }
+  ]
+}
+
+Irrelevant Query Guard (threshold=0.55):
+{
+  "query": "Baking chocolate souffles in a convection oven",
+  "top_k": 3,
+  "min_similarity": 0.55,
+  "where_filter": null,
+  "latency_ms": 63.52,
+  "raw_candidate_count": 3,
+  "returned_count": 0,
+  "results": []
+}

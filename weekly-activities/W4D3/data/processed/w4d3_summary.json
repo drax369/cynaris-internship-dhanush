@@ -1,0 +1,157 @@
+{
+  "serialization": {
+    "source_artifact": {
+      "path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D2\\models\\tuned_model.pkl",
+      "size_bytes": 2001131,
+      "header_hex": "80049523020000000000008c10736b6c",
+      "detected_format": "pickle protocol 4 (written by joblib.dump uncompressed)"
+    },
+    "comparisons": [
+      {
+        "method": "joblib (compress=0)",
+        "size_bytes": 2001563,
+        "save_sec": 0.0695,
+        "load_sec": 0.0482,
+        "preds_identical": true,
+        "probs_close": true,
+        "max_prob_abs_diff": 0.0
+      },
+      {
+        "method": "joblib (compress=3)",
+        "size_bytes": 522512,
+        "save_sec": 0.086,
+        "load_sec": 0.0559,
+        "preds_identical": true,
+        "probs_close": true,
+        "max_prob_abs_diff": 0.0
+      },
+      {
+        "method": "stdlib pickle (HIGHEST_PROTOCOL)",
+        "size_bytes": 1955629,
+        "save_sec": 0.0087,
+        "load_sec": 0.0087,
+        "preds_identical": true,
+        "probs_close": true,
+        "max_prob_abs_diff": 0.0
+      }
+    ],
+    "security_note": "SECURITY NOTICE: Never deserialize untrusted .pkl or .joblib files. Both pickle and joblib rely on Python's pickle VM, which can execute arbitrary code via __reduce__ opcodes during loading. Only load artifacts produced inside verified, integrity-checked environments."
+  },
+  "holdout_evaluation": {
+    "train_rows_split": 712,
+    "holdout_rows": 179,
+    "holdout_class_counts": {
+      "0": 110,
+      "1": 69
+    },
+    "metrics": {
+      "accuracy": 0.7821,
+      "precision": 0.7679,
+      "recall": 0.6232,
+      "f1": 0.688,
+      "roc_auc": 0.83
+    },
+    "confusion_matrix": {
+      "matrix": [
+        [
+          97,
+          13
+        ],
+        [
+          26,
+          43
+        ]
+      ],
+      "tn": 97,
+      "fp": 13,
+      "fn": 26,
+      "tp": 43
+    },
+    "classification_report_text": "                     precision    recall  f1-score   support\n\nDid Not Survive (0)     0.7886    0.8818    0.8326       110\n       Survived (1)     0.7679    0.6232    0.6880        69\n\n           accuracy                         0.7821       179\n          macro avg     0.7782    0.7525    0.7603       179\n       weighted avg     0.7806    0.7821    0.7769       179\n",
+    "classification_report_dict": {
+      "0": {
+        "precision": 0.7886178861788617,
+        "recall": 0.8818181818181818,
+        "f1-score": 0.8326180257510729,
+        "support": 110.0
+      },
+      "1": {
+        "precision": 0.7678571428571429,
+        "recall": 0.6231884057971014,
+        "f1-score": 0.688,
+        "support": 69.0
+      },
+      "accuracy": 0.7821229050279329,
+      "macro avg": {
+        "precision": 0.7782375145180023,
+        "recall": 0.7525032938076417,
+        "f1-score": 0.7603090128755364,
+        "support": 179.0
+      },
+      "weighted avg": {
+        "precision": 0.7806151415464674,
+        "recall": 0.7821229050279329,
+        "f1-score": 0.7768714124727263,
+        "support": 179.0
+      }
+    }
+  },
+  "rag_smoke_test": {
+    "documents_ingested": 3,
+    "chunks_created": 40,
+    "chunk_count_stored": 40,
+    "chunk_count_reloaded": 40,
+    "persist_directory": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D3\\data\\processed\\chroma_db",
+    "embedding_backend": "LocalDeterministicEmbeddings(384-d HashingVectorizer l2)",
+    "queries": [
+      {
+        "query": "Why was ROC-AUC chosen as the optimization metric instead of accuracy alone?",
+        "top_k": 3,
+        "generation_mode": "ollama_live:llama3.2:latest",
+        "retrieved_sources": [
+          "rag_metrics_reference.md",
+          "model_card.md",
+          "model_performance.md"
+        ],
+        "cosine_similarities": [
+          0.3647,
+          0.3203,
+          0.3037
+        ],
+        "retrieved_chunks": [
+          "- **ROC-AUC:** Evaluates probability ranking across every possible decision threshold (`0.0` to `1.0`). Chosen as the primary optimization metric in W4D1 and W4D2 so model selection does not depend on an arbitrary `0.50` cutoff.",
+          "(`0.8465` ROC-AUC / `0.8156` accuracy)**. Meanwhile tuned `LogisticRegression(C=0.1)` reached `0.8491` holdout ROC-AUC (`+0.0026`).",
+          "## 4. Honest Cross-Day Comparison (`W4D1` / `W4D2` / `W3D4`)\n- **Tuning Optimization Metric (`roc_auc`):** `W4D2_RandomForest_Tuned` achieved **`0.8835`** 5-fold Train CV ROC-AUC (up `+0.0243` over `W4D1` LogisticRegression CV `0.8592`), which justified selecting it cleanly from training CV alone."
+        ],
+        "answer": "According to the context in `rag_metrics_reference.md`, ROC-AUC was chosen as the primary optimization metric in W4D1 and W4D2 because it evaluates probability ranking across every possible decision threshold (0.0 to 1.0), making it a more robust metric than accuracy alone."
+      },
+      {
+        "query": "How did the W4D2 RandomForest holdout performance compare to W3D4 LogisticRegression?",
+        "top_k": 3,
+        "generation_mode": "ollama_live:llama3.2:latest",
+        "retrieved_sources": [
+          "model_card.md",
+          "model_performance.md",
+          "model_card.md"
+        ],
+        "cosine_similarities": [
+          0.2555,
+          0.2343,
+          0.209
+        ],
+        "retrieved_chunks": [
+          "- **Holdout Generalization Reality Check:** Evaluated post-selection on the untouched `179`-row holdout split, selected `RandomForestClassifier` achieved `0.8300` ROC-AUC \u2014 a measured `+0.0052` gain over W3D2 untuned RandomForest (`0.8248`), **but a `-0.0165` holdout ROC-AUC regression (`-0.0165`) and `-0.0335` accuracy delta relative to W3D4 `LogisticRegression_Baseline` (`0.8465` ROC-AUC / `0.8156` accuracy)**. Meanwhile tuned",
+          "- **Holdout Comparison:** On the untouched `179`-row holdout split, `W4D2` RandomForest scores **`0.8300`** ROC-AUC (`-0.0165` vs W3D4 `LogisticRegression_Baseline` `0.8465`), confirming small-sample CV variance (`n = 712`) and showing why both CV and holdout reporting are essential before claiming production gains.",
+          "| Model | 5-Fold CV ROC-AUC | Holdout ROC-AUC | Holdout Accuracy | Holdout Precision | Holdout Recall | Holdout F1 |\n|---|---:|---:|---:|---:|---:|---:|\n| W3D4/W4D1 `LogisticRegression` Baseline | 0.8592 | 0.8465 | 0.8156 | \u2014 | \u2014 | 0.7442 |\n| W4D2 Tuned `LogisticRegression` | 0.8601 | 0.8491 | 0.8101 | 0.7778 | 0.7101 | 0.7424 |"
+        ],
+        "answer": "According to the provided context, the W4D2 RandomForest holdout performance compared to W3D4 LogisticRegression is as follows:\n\n- Holdout ROC-AUC: W4D2 RandomForest achieved **0.8300**, while W3D4 LogisticRegression achieved **0.8465**.\n- Holdout Accuracy: W4D2 RandomForest achieved **0.8101**, while W3D4 LogisticRegression achieved **0.8156**.\n\nNote that the W4D2 RandomForest achieved a smaller holdout ROC-AUC and accuracy compared to W3D4 LogisticRegression."
+      }
+    ]
+  },
+  "artifacts": {
+    "confusion_matrix_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D3\\docs\\confusion_matrix.png",
+    "model_performance_md": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D3\\docs\\model_performance.md",
+    "rag_metrics_reference_md": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D3\\docs\\rag_metrics_reference.md",
+    "chroma_persist_dir": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D3\\data\\processed\\chroma_db"
+  }
+}

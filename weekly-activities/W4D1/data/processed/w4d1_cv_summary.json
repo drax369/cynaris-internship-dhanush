@@ -1,0 +1,140 @@
+{
+  "train_rows": 712,
+  "untouched_holdout_rows": 179,
+  "n_splits": 5,
+  "pipeline_input_contract": "Raw Titanic DataFrame (with feature_engineering + preprocessor fitted inside every CV fold)",
+  "pipeline_steps": [
+    "feature_engineering",
+    "preprocessor",
+    "classifier"
+  ],
+  "classifier": "LogisticRegression(max_iter=1000, random_state=42)",
+  "fold_scores": {
+    "accuracy": [
+      0.7902,
+      0.7832,
+      0.8239,
+      0.7746,
+      0.8099
+    ],
+    "roc_auc": [
+      0.862,
+      0.8262,
+      0.8797,
+      0.8442,
+      0.8838
+    ],
+    "precision": [
+      0.7193,
+      0.7308,
+      0.8125,
+      0.6774,
+      0.7647
+    ],
+    "recall": [
+      0.7455,
+      0.6909,
+      0.7091,
+      0.7778,
+      0.7222
+    ],
+    "f1": [
+      0.7321,
+      0.7103,
+      0.7573,
+      0.7241,
+      0.7429
+    ]
+  },
+  "cv_summary": {
+    "cv_accuracy_mean": 0.7964,
+    "cv_accuracy_std": 0.018,
+    "cv_roc_auc_mean": 0.8592,
+    "cv_roc_auc_std": 0.0217,
+    "cv_precision_mean": 0.7409,
+    "cv_precision_std": 0.0454,
+    "cv_recall_mean": 0.7291,
+    "cv_recall_std": 0.0301,
+    "cv_f1_mean": 0.7333,
+    "cv_f1_std": 0.016,
+    "oof_pr_auc": 0.8276
+  },
+  "learning_curve": {
+    "train_sizes": [
+      56,
+      130,
+      203,
+      276,
+      349,
+      422,
+      495,
+      569
+    ],
+    "train_acc_mean": [
+      0.8321,
+      0.8415,
+      0.8187,
+      0.808,
+      0.8069,
+      0.8123,
+      0.8238,
+      0.8186
+    ],
+    "train_acc_std": [
+      0.0432,
+      0.0231,
+      0.024,
+      0.0168,
+      0.0064,
+      0.0085,
+      0.0094,
+      0.007
+    ],
+    "val_acc_mean": [
+      0.7767,
+      0.7823,
+      0.795,
+      0.8006,
+      0.7992,
+      0.7964,
+      0.795,
+      0.7964
+    ],
+    "val_acc_std": [
+      0.0173,
+      0.0279,
+      0.0341,
+      0.0313,
+      0.0285,
+      0.0176,
+      0.0229,
+      0.018
+    ],
+    "train_auc_mean": [
+      0.856,
+      0.8767,
+      0.8574,
+      0.8475,
+      0.8552,
+      0.8592,
+      0.8688,
+      0.8708
+    ],
+    "val_auc_mean": [
+      0.8024,
+      0.8419,
+      0.8468,
+      0.8502,
+      0.8545,
+      0.8568,
+      0.8583,
+      0.8593
+    ]
+  },
+  "artifacts": {
+    "results_csv": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\models\\results.csv",
+    "models_learning_curve_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\models\\learning_curve.png",
+    "evidence_learning_curve_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\evidence\\plots\\learning_curve.png",
+    "cv_metrics_and_curves_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D1\\evidence\\plots\\w4d1_cv_metrics_and_curves.png"
+  }
+}

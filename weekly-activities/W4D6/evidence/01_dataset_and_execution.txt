@@ -1,0 +1,20 @@
+W4D6 DATASET ACQUISITION, CLEANING & PIPELINE EXECUTION
+================================================================
+Dataset Name: UCI Adult Income (Census Income)
+Source URL: https://archive.ics.uci.edu/static/public/2/adult.zip
+Dataset Page: https://archive.ics.uci.edu/dataset/2/adult
+Citation: Kohavi, R. (1996). Census Income / Adult. UCI Machine Learning Repository.
+License: CC BY 4.0 (per UCI ML Repository)
+Download Timestamp (UTC): 2026-12-25T23:11:53.499526+00:00
+Raw Shape: [48842, 15]
+Raw Missing ('?') Counts: {"workclass": 2799, "occupation": 2809, "native_country": 857}
+Exact Duplicate Rows Removed: 52
+Cleaned Shape: [48790, 17]
+Income Distribution: {"<=50K": 37109, ">50K": 11681}
+Sex Distribution: {"Female": 16176, "Male": 32614}
+Favorable Outcome: >50K (income_binary=1)
+Unfavorable Outcome: <=50K (income_binary=0)
+Protected Attribute: sex (sex_binary: Male=1 privileged, Female=0 unprivileged)
+Stratified Split: 39032 train / 9758 test (test_size=0.2, random_state=42)
+Baseline Test Metrics: {"accuracy": 0.8473, "precision": 0.7208, "recall": 0.5912, "f1": 0.6496, "roc_auc": 0.9011, "confusion_matrix": {"tn": 6887, "fp": 535, "fn": 955, "tp": 1381}}
+Reweighed Test Metrics: {"accuracy": 0.8429, "precision": 0.7272, "recall": 0.5501, "f1": 0.6264, "roc_auc": 0.8919, "confusion_matrix": {"tn": 6940, "fp": 482, "fn": 1051, "tp": 1285}}

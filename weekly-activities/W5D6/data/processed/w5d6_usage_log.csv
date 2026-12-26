@@ -1,0 +1,8 @@
+timestamp,request_id,model,reference_commercial_model,input_tokens,output_tokens,estimated_input_cost_usd,estimated_output_cost_usd,total_cost_usd,estimated_cost_inr,currency,cache_hit,compression_enabled,latency_ms,actual_local_billed_usd
+2026-12-26T11:57:14.357167+00:00,c69a6381e646,semantic_cache,GPT-4o,0,0,0.0,0.0,0.0,0.0,USD (INR converted @ 92.8311),True,False,68.96,0.0
+2026-12-26T11:57:14.427262+00:00,04b1921cabf1,semantic_cache,GPT-4o,0,0,0.0,0.0,0.0,0.0,USD (INR converted @ 92.8311),True,False,61.37,0.0
+2026-12-26T11:57:15.680128+00:00,72607e9dbf42,llama3.2:3b,GPT-4o,48,62,0.00012,0.00062,0.00074,0.068695,USD (INR converted @ 92.8311),False,False,1189.56,0.0
+2026-12-26T11:57:16.398472+00:00,27d690ac10a4,llama3.2:3b,GPT-4o,52,50,0.00013,0.0005,0.00063,0.058484,USD (INR converted @ 92.8311),False,False,694.62,0.0
+2026-12-26T11:57:17.169503+00:00,3128a337b352,llama3.2:3b,GPT-4o,49,56,0.0001225,0.00056,0.0006825,0.063357,USD (INR converted @ 92.8311),False,False,730.57,0.0
+2026-12-26T11:57:17.170032+00:00,c0215711a61d,llama3.2:3b,GPT-4o,1937,82,0.0048425,0.00082,0.0056625,0.525656,USD (INR converted @ 92.8311),False,False,1882.39,0.0
+2026-12-26T11:57:17.170570+00:00,14ecd7763bcc,llama3.2:3b,GPT-4o,775,81,0.0019375,0.00081,0.0027475,0.255053,USD (INR converted @ 92.8311),False,True,1322.85,0.0

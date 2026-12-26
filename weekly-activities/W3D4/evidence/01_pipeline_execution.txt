@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:12:11 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D4
+Exit Code   : 0
+========================================================================
+
+=== W3D4 Learning Exercise: SVM, KNN Scaling Impact & RandomForest Bagging ===
+Scaling impact: {'SVC_RBF_unscaled_acc': 0.9298, 'SVC_RBF_scaled_acc': 0.9825, 'KNN_k5_unscaled_acc': 0.9123, 'KNN_k5_scaled_acc': 0.9561}
+Bagging vs RF: {'SingleDecisionTree_acc': 0.9123, 'BaggingClassifier_acc': 0.9386, 'RandomForest_sqrt_acc': 0.9561}
+
+=== W3D4 Project Task: Final Model Selection & Joblib Pipeline ===
+Selected best model (by compatible ROC-AUC): LogisticRegression_Baseline
+Verified holdout ROC-AUC=0.8465 | Accuracy=0.8156
+Saved: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D4\models\best_model.pkl | C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D4\models\model_card.md
+
+[STDERR]
+C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(

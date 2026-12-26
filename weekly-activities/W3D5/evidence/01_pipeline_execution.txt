@@ -1,0 +1,17 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:26:24 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D5
+Exit Code   : 0
+========================================================================
+
+=== W3D5 Learning Exercise: GridSearchCV & RandomizedSearchCV (Breast Cancer) ===
+{'SVM_Untuned_Test_Acc': 0.9825, 'SVM_GridSearch_CV_AUC': 0.9964, 'SVM_GridSearch_Test_Acc': 0.9825, 'SVM_RandomSearch_Test_Acc': 0.9825, 'KNN_Untuned_Test_Acc': 0.9561, 'KNN_GridSearch_CV_AUC': 0.9928, 'KNN_GridSearch_Test_Acc': 0.9737, 'KNN_RandomSearch_Test_Acc': 0.9737, 'SVM_best_params': {'svm__C': 10.0, 'svm__gamma': 0.01, 'svm__kernel': 'rbf'}, 'KNN_best_params': {'knn__metric': 'euclidean', 'knn__n_neighbors': 13, 'knn__weights': 'distance'}}
+
+=== W3D5 Titanic Train-Only CV Tuning ===
+{'SVC_GridSearchCV_Tuned': {'best_params': {'C': 1.0, 'gamma': 0.01, 'kernel': 'rbf'}, 'cv_roc_auc': 0.8666, 'roc_auc': 0.8427, 'accuracy': 0.7989, 'f1': 0.7188}, 'KNN_GridSearchCV_Tuned': {'best_params': {'n_neighbors': 15, 'weights': 'uniform'}, 'cv_roc_auc': 0.8434, 'roc_auc': 0.7945, 'accuracy': 0.7542, 'f1': 0.6765}}
+
+=== W3D5 Enhancement Plan Generated ===
+{'best_model_observed': 'LogisticRegression_Baseline', 'best_roc_auc_observed': 0.8465, 'best_accuracy_observed': 0.8156, 'plan_path': 'C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D5\\docs\\enhancement_plan.md'}

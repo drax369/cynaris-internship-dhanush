@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:10:18 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D3
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D3
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8
+collecting ... collected 3 items
+
+tests/test_w4d3.py::test_serialization_save_load_and_prediction_equivalence PASSED [ 33%]
+tests/test_w4d3.py::test_holdout_metrics_confusion_matrix_and_no_leakage PASSED [ 66%]
+tests/test_w4d3.py::test_rag_ingestion_chunking_chroma_persistence_and_smoke_test PASSED [100%]
+
+============================== 3 passed in 6.19s ==============================

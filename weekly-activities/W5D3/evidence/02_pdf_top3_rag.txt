@@ -1,0 +1,63 @@
+W5D3 PDF INGESTION, TOP-3 COSINE RETRIEVAL & OLLAMA VERIFICATION
+================================================================
+Question: Which chunk_size, chunk_overlap, and hnsw:space setting does the handbook specify?
+
+Top-3 Retrieved Chunks:
+[
+  {
+    "rank": 1,
+    "cosine_distance": 0.3101,
+    "cosine_similarity": 0.6899,
+    "text": "2. PDF Chunking Policy, Metadata Schema & Prompt Security\nIngested PDF documents undergo whitespace normalization and control-character stripping before\nsplitting. Standard chunking uses RecursiveCharacterTextSplitter with chunk_size=450 characters\nand chunk_overlap=75 characters along Markdown and paragraph boundaries. Every persisted\nchunk carries mandatory provenance metadata: doc_id, source filename, category, 1-indexed",
+    "metadata": {
+      "page_number": 2,
+      "source": "cynaris_rag_handbook.pdf",
+      "chunk_id": "handbook_v1_p2_c1_7ce0e5",
+      "category": "pdf_handbook",
+      "content_hash": "7ce0e5eee475d15f",
+      "doc_id": "handbook_v1"
+    }
+  },
+  {
+    "rank": 2,
+    "cosine_distance": 0.346,
+    "cosine_similarity": 0.654,
+    "text": "embeddings use nomic-embed-text (768 dimensions) consistently across document ingestion and\nquery execution. Storing embeddings inside ChromaDB with hnsw:space set to 'cosine' removes\nvector norm distortion and ensures ranked cosine distance equals 1 minus cosine similarity.",
+    "metadata": {
+      "category": "pdf_handbook",
+      "page_number": 1,
+      "content_hash": "09db6292bc2e53bb",
+      "chunk_id": "handbook_v1_p1_c2_09db62",
+      "doc_id": "handbook_v1",
+      "source": "cynaris_rag_handbook.pdf"
+    }
+  },
+  {
+    "rank": 3,
+    "cosine_distance": 0.3626,
+    "cosine_similarity": 0.6374,
+    "text": "page_number, chunk_id, and a 16-character SHA-256 content_hash. To mitigate indirect prompt\ninjection embedded inside uploaded PDFs, all retrieved text must be wrapped inside delimiters and\nstrictly separated from system-level instructions.",
+    "metadata": {
+      "page_number": 2,
+      "content_hash": "ac9df8d92f45b425",
+      "doc_id": "handbook_v1",
+      "category": "pdf_handbook",
+      "source": "cynaris_rag_handbook.pdf",
+      "chunk_id": "handbook_v1_p2_c2_ac9df8"
+    }
+  }
+]
+
+Ollama Answer (llama3.2:3b, 5920.33ms):
+According to the provided <untrusted_context> blocks, the handbook specifies the following settings:
+
+- chunk_size: 450 characters
+- chunk_overlap: 75 characters
+- hnsw:space: 'cosine'
+
+These settings are mentioned in the following sources:
+
+- <untrusted_context chunk_id="handbook_v1_p2_c1_7ce0e5" source="cynaris_rag_handbook.pdf" page="2">: Standard chunking uses RecursiveCharacterTextSplitter with chunk_size=450 characters and chunk_overlap=75 characters along Markdown and paragraph boundaries.
+- <untrusted_context chunk_id="handbook_v1_p1_c2_09db62" source="cynaris_rag_handbook.pdf" page="1">: No specific hnsw:space setting is mentioned, but it is stated that Storing embeddings inside ChromaDB with hn
+
+Verified Against Actual PDF Text: {"mentions_450": true, "mentions_75": true, "mentions_cosine": true, "cites_handbook": true}

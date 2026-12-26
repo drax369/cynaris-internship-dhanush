@@ -1,0 +1,26 @@
+W4D6 SHAP LINEAREXPLAINER AUDIT RESULTS
+================================================================
+Explainer: shap.LinearExplainer
+Evaluated Test Rows: 1000 | Feature Count: 105
+Base Value E[f(x)] (log-odds): -1.7474
+Interpretation: In LogisticRegression log-odds space, positive SHAP values push f(x) upward toward income >50K, whereas negative SHAP values push f(x) downward toward <=50K relative to E[f(x)].
+Top 10 Global Features (Mean |SHAP|):
+   1. marital_status_Married-civ-spouse: mean|SHAP|=0.7681, coef=1.5580
+   2. capital_gain: mean|SHAP|=0.6944, coef=2.3214
+   3. education_num: mean|SHAP|=0.5227, coef=0.7331
+   4. marital_status_Never-married: mean|SHAP|=0.4865, coef=-1.1106
+   5. sex_Female: mean|SHAP|=0.4274, coef=-0.9144
+   6. age: mean|SHAP|=0.2656, coef=0.3083
+   7. relationship_Own-child: mean|SHAP|=0.2618, coef=-1.0326
+   8. hours_per_week: mean|SHAP|=0.2423, coef=0.3704
+   9. marital_status_Divorced: mean|SHAP|=0.1899, coef=-0.6890
+  10. occupation_Exec-managerial: mean|SHAP|=0.1810, coef=0.8052
+----------------------------------------------------------------
+Local Instance Test Row #308: True=1, P(>50K)=0.7919, f(x)=1.3362
+  Top Positive Drivers: [{"feature": "education_num", "shap_value": 1.6182}, {"feature": "marital_status_Married-civ-spouse", "shap_value": 0.8881}, {"feature": "sex_Female", "shap_value": 0.3566}, {"feature": "marital_status_Never-married", "shap_value": 0.3443}, {"feature": "occupation_Prof-specialty", "shap_value": 0.2307}]
+  Top Negative Drivers: [{"feature": "capital_gain", "shap_value": -0.4929}, {"feature": "workclass_State-gov", "shap_value": -0.4056}, {"feature": "relationship_Husband", "shap_value": -0.1976}, {"feature": "occupation_Exec-managerial", "shap_value": -0.1047}, {"feature": "sex_Male", "shap_value": -0.0902}]
+Plots Saved: {
+  "shap_summary_beeswarm": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_summary_beeswarm.png",
+  "shap_feature_importance_bar": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_feature_importance_bar.png",
+  "shap_local_waterfall": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W4D6\\evidence\\plots\\shap_local_waterfall.png"
+}

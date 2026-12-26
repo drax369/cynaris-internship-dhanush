@@ -1,0 +1,19 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:10:18 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D3
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W4D3 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: W4D3 Summary JSON & Parity Checks: parity=True (3 methods), holdout AUC=0.8300, RAG chunks=40
+[PASSED] Test 2: Model Performance Report Markdown: bytes=3894, lines=48
+[PASSED] Test 3: Plot: docs/confusion_matrix.png: confusion_matrix.png (942x786, 69,581 bytes)
+[PASSED] Test 4: ChromaDB Persistence & Retrieval: persisted_chunks=40, sample_hits=2
+[PASSED] Test 5: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 5 | Passed: 5 | Failed: 0

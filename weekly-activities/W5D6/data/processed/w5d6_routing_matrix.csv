@@ -1,0 +1,7 @@
+query_id,query_type,selected_target,external_api_allowed,rule_triggered,rationale
+Q_cache,simple_factual,semantic_cache,False,R1_SEMANTIC_CACHE_HIT,Query matches verified cache entry (cosine>=0.92 & matching entities); zero LLM inference needed.
+Q_simple,simple_factual,local:llama3.2:3b,False,R5_FAST_LOCAL_LLAMA,Simple factual / short summarisation query handled cleanly by fast local llama3.2:3b.
+Q_summary,short_summarisation,local:llama3.2:3b,False,R5_FAST_LOCAL_LLAMA,Simple factual / short summarisation query handled cleanly by fast local llama3.2:3b.
+Q_multi,complex_multi_doc,local:qwen2.5:3b,False,R4_COMPLEX_SYNTHESIS_LOCAL_QWEN,Multi-document synthesis routes locally to qwen2.5:3b for strong structured instruction following.
+Q_private,complex_multi_doc,local:qwen2.5:3b,False,R2_PRIVACY_STRICT_LOCAL,Sensitive/confidential document flag forbids external transmission; pinned strictly to local Ollama.
+Q_long,long_context,local:llama3.2:3b+compression,False,R3B_LONG_CONTEXT_LOCAL_COMPRESSED,External API disabled; compress context before running local llama3.2:3b within 6 GB VRAM budget.

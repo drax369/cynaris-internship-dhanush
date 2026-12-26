@@ -1,0 +1,32 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 17:21:45 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D3
+Exit Code   : 0
+========================================================================
+
+========================================================================
+W2D3 — FEATURE ENGINEERING PIPELINE
+========================================================================
+
+Loaded W2D2 cleaned dataset: 80 rows x 7 columns
+Engineered dataset shape   : 80 rows x 13 columns
+
+Top Pearson correlations with final_score:
+  * prep_intensity_score        : r = +0.9239
+  * study_hrs                   : r = +0.7641
+  * midterm                     : r = +0.6073
+  * workload_efficiency_index   : r = +0.4466
+  * study_hrs_per_assignment    : r = +0.2762
+  * midterm_per_study_hr        : r = -0.2432
+
+Generated plots: {'engineered_distributions': 'engineered_distributions.png', 'correlation_before_after': 'correlation_before_after.png', 'feature_target_relationships': 'feature_target_relationships.png'}
+
+Artifact checks: 5/5 passed (failed=0)
+  [PASSED] Test 1: Engineered CSV Schema, Zero Nulls & Parity: shape=(80, 13), added=6, finite=True, parity=True
+  [PASSED] Test 2: Feature Engineering Summary JSON Validity: before=[80, 7] -> after=[80, 13], top_corr=[('prep_intensity_score', 0.9239), ('study_hrs', 0.7641)]
+  [PASSED] Test 3: Plot Verification (engineered_distributions.png): engineered_distributions.png (3873x2660, 413,417 bytes)
+  [PASSED] Test 4: Plot Verification (correlation_before_after.png): correlation_before_after.png (3584x1920, 196,291 bytes)
+  [PASSED] Test 5: Plot Verification (feature_target_relationships.png): feature_target_relationships.png (3875x2660, 668,081 bytes)

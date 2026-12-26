@@ -1,0 +1,51 @@
+{
+  "installed_models": [
+    "qwen2.5:3b",
+    "llama3.2:3b",
+    "nomic-embed-text:latest",
+    "llama3:latest",
+    "llama3.2:latest",
+    "qwen2.5:latest"
+  ],
+  "model_specs": {
+    "llama3.2:3b": {
+      "family": "llama",
+      "parameter_size": "3.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "raw_parameter_count": 3212749888,
+      "disk_size_gb": 1.88
+    },
+    "qwen2.5:3b": {
+      "family": "qwen2",
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "raw_parameter_count": 3085938688,
+      "disk_size_gb": 1.8
+    },
+    "nomic-embed-text:latest": {
+      "family": "nomic-bert",
+      "parameter_size": "137M",
+      "quantization_level": "F16",
+      "context_length": 2048,
+      "raw_parameter_count": 136727040,
+      "disk_size_gb": 0.26
+    }
+  },
+  "five_prompt_count": 5,
+  "comparison_aggregates": {
+    "llama3.2:3b": {
+      "latency_ms": 1957.52,
+      "tokens_per_second": 82.28,
+      "keyword_coverage": 0.42,
+      "word_count": 104.33
+    },
+    "qwen2.5:3b": {
+      "latency_ms": 10542.75,
+      "tokens_per_second": 84.34,
+      "keyword_coverage": 0.42,
+      "word_count": 110.67
+    }
+  }
+}

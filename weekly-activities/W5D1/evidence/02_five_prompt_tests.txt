@@ -1,0 +1,42 @@
+W5D1 FIVE-PROMPT BENCHMARK (llama3.2:3b)
+============================================================
+[P1_general_knowledge] (General Knowledge) | latency=6085.27ms | in=56 out=85 | json_valid=None
+Retrieval-Augmented Generation (RAG) reduces factual hallucinations compared to standalone Large Language Model (LLM) memory by leveraging external knowledge sources to verify the accuracy of generated responses. This approach allows RAG to distinguish between reliable and unreliable information, reducing the likelihood of hallucinations. By incorporating retrieval steps, RAG can more effectively filter out false or fabricated information, resulting in more accurate and reliable generated responses.
+
+[P2_technical_explanation] (Technical Explanation) | latency=2960.01ms | in=50 out=220 | json_valid=None
+Cosine similarity and Euclidean distance are two common metrics used to measure the similarity between dense text embeddings. Here's a comparison of these metrics for normalized and unnormalized dense text embeddings:
+
+**Normalized Dense Text Embeddings**
+
+In this case, the dense text embeddings are already normalized, meaning they have a length of 1 and are typically obtained from a pre-trained language model like BERT or RoBERTa.
+
+**Cosine Similarity**
+
+Cosine similarity is a measure of similarity between two vectors that is independent of their magnitude. It is calculated as the dot product of the two vectors divided by the product of their magnitudes.
+
+* Advantages:
+	+ Robust to vector length changes
+	+ Preserves the direction of the vectors
+	+ Can be used for clustering and dimensionality reduction
+* Disadvantages:
+	+ Can be sensitive to the order of the vectors (i.e., the order of the dimensions)
+	+ May not be suitable for applications where the order of the vectors matters (e.g., word order in a sentence)
+
+**Euclidean Distance**
+
+Euclidean distance
+
+[P3_summarisation] (Summarisation) | latency=655.63ms | in=108 out=47 | json_valid=None
+ChromaDB uses SQLite metadata stores with HNSW vector indices. Configuring HNSW to use 'cosine' space instructs it to rank neighbors by cosine distance, preventing magnitude bias when comparing passages of uneven length.
+
+[P4_structured_output] (Structured JSON Output) | latency=473.04ms | in=100 out=34 | json_valid=True
+{"framework": "LangChain", "vector_db": "ChromaDB", "distance_metric": "cosine", "local_runtime": "Ollama"}
+
+[P5_document_grounded_reasoning] (Document-Grounded Reasoning) | latency=2035.47ms | in=146 out=160 | json_valid=None
+To determine if both Llama 3.2 3B and Qwen 2.5 7B can fit simultaneously inside 6 GB VRAM, we need to calculate the total VRAM required by both models.
+
+Llama 3.2 3B requires 2.0 GB of disk space, but VRAM is not mentioned. We will assume that the VRAM requirement is the same as the disk space requirement for simplicity.
+
+Qwen 2.5 7B requires 4.7 GB of disk space, but again, we will assume that the VRAM requirement is the same as the disk space requirement.
+
+Total VRAM required = VRAM required by Llama 3.2 3B + VRAM required by Qwen 2.5

@@ -1,0 +1,21 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:50:25 UTC
+Command     : python -m src.data_validation
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D5
+Exit Code   : 0
+========================================================================
+
+========================================================================
+RUNNING W4D5 AUTOMATED VALIDATION SUITE
+========================================================================
+[PASSED] Test 1: Sentiment Summary JSON & Parity: selected=LogisticRegression, AUC=0.8930, dedup_rows=2983
+[PASSED] Test 2: Sentiment Pickle Reload: reloaded OK, preds=[1, 0]
+[PASSED] Test 3: Sentiment Model Comparison CSV: rows=2, top_auc=0.8930
+[PASSED] Test 4: Plot: docs/sentiment_confusion_matrix.png: sentiment_confusion_matrix.png (1771x703, 79,074 bytes)
+[PASSED] Test 5: Plot: docs/sentiment_roc_curve.png: sentiment_roc_curve.png (1064x764, 75,767 bytes)
+[PASSED] Test 6: FastAPI TestClient Endpoints & /docs: /health=200, /predict=200, /query=200, /docs=200
+[PASSED] Test 7: Notebook Integrity: 4 cells, 3 code cells, errors=0, mode=saved outputs
+------------------------------------------------------------------------
+Total: 7 | Passed: 7 | Failed: 0

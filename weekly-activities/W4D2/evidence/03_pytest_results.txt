@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 20:48:06 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D2
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D2
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 4 items
+
+tests/test_w4d2.py::test_search_space_bounds PASSED                      [ 25%]
+tests/test_w4d2.py::test_tuning_reproducibility_and_no_holdout_leakage PASSED [ 50%]
+tests/test_w4d2.py::test_best_estimator_selection_and_invalid_split PASSED [ 75%]
+tests/test_w4d2.py::test_w4d2_end_to_end_isolated_tmp_path_and_model_card PASSED [100%]
+
+======================== 4 passed in 176.65s (0:02:56) ========================

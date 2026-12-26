@@ -1,0 +1,85 @@
+{
+  "raw_shape": [
+    891,
+    15
+  ],
+  "raw_missing_counts": {
+    "age": 177,
+    "embarked": 2,
+    "deck": 688,
+    "embark_town": 2
+  },
+  "target_column": "survived",
+  "target_distribution_full": {
+    "0": 549,
+    "1": 342
+  },
+  "excluded_leakage_columns": [
+    "alive"
+  ],
+  "excluded_redundant_columns": [
+    "class",
+    "who",
+    "adult_male",
+    "embark_town",
+    "alone"
+  ],
+  "engineered_features": [
+    "family_size",
+    "is_alone",
+    "has_deck",
+    "fare_per_person"
+  ],
+  "train_shape_processed": [
+    712,
+    22
+  ],
+  "test_shape_processed": [
+    179,
+    22
+  ],
+  "processed_train_nulls": 0,
+  "processed_test_nulls": 0,
+  "output_feature_names": [
+    "num__pclass",
+    "num__age",
+    "num__sibsp",
+    "num__parch",
+    "num__fare",
+    "num__family_size",
+    "num__is_alone",
+    "num__has_deck",
+    "num__fare_per_person",
+    "cat_low__sex_female",
+    "cat_low__sex_male",
+    "cat_low__embarked_C",
+    "cat_low__embarked_Q",
+    "cat_low__embarked_S",
+    "cat_high__deck_A",
+    "cat_high__deck_B",
+    "cat_high__deck_C",
+    "cat_high__deck_D",
+    "cat_high__deck_E",
+    "cat_high__deck_F",
+    "cat_high__deck_G",
+    "cat_high__deck_Unknown"
+  ],
+  "downstream_logistic_regression_baseline": {
+    "cv_n_splits": 5,
+    "cv_accuracy_mean": 0.7964,
+    "cv_accuracy_std": 0.018,
+    "cv_roc_auc_mean": 0.8592,
+    "holdout_accuracy": 0.8156,
+    "holdout_roc_auc": 0.8465
+  },
+  "artifacts": {
+    "train_processed_csv": "data/processed/titanic_train_processed.csv",
+    "test_processed_csv": "data/processed/titanic_test_processed.csv",
+    "pipeline_pickle": "models/titanic_preprocessing_pipeline.pkl",
+    "plots": [
+      "evidence/plots/titanic_missingness_profile.png",
+      "evidence/plots/titanic_engineered_features.png",
+      "evidence/plots/titanic_numeric_scaling_comparison.png"
+    ]
+  }
+}

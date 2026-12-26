@@ -1,0 +1,15 @@
+W4D6 AIF360 BASELINE FAIRNESS AUDIT (SEX PROTECTED ATTRIBUTE)
+================================================================
+Privileged Group: sex_binary = 1 (Male) | Unprivileged Group: sex_binary = 0 (Female)
+Ground-Truth Train Base Rates -> Male: 0.3039, Female: 0.1093
+Ground-Truth Train Disparate Impact: 0.3598 | Stat Parity Diff: -0.1946
+Ground-Truth Test  Disparate Impact: 0.3601 | Stat Parity Diff: -0.1944
+----------------------------------------------------------------
+Baseline LogisticRegression Untouched Test Fairness Metrics:
+  Disparate Impact:              0.3068
+  Statistical Parity Difference: -0.1767
+  Equal Opportunity Difference:  -0.0842
+  Average Odds Difference:       -0.0814
+  Selection Rate (Male vs Fem):  0.2549 vs 0.0782
+  True Positive Rate (M vs F):   0.6039 vs 0.5198
+80% Rule Note: The 80% rule (Disparate Impact >= 0.80) is used as a regulatory/audit screening heuristic, not definitive proof of legal fairness or causal non-discrimination.

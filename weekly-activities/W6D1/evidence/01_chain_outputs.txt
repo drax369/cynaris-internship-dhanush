@@ -1,0 +1,22 @@
+W6D1 LCEL CHAIN (PromptTemplate -> ChatOllama -> StrOutputParser)
+================================================================
+
+[C1_rag_concept] topic='RAG Systems' latency=4713.04ms
+Q: Why does Retrieval-Augmented Generation lower hallucination rates?
+A: Retrieval-Augmented Generation (RAG) systems lower hallucination rates by leveraging external knowledge retrieval to inform and refine generated text, reducing the reliance on internal models and minimizing the introduction of false or fabricated information. By retrieving relevant information from a knowledge base, RAG systems can generate more accurate and coherent text, thereby reducing hallucination rates. This approach also helps to mitigate the overconfidence that can lead to hallucinations in language models.
+
+[C2_lcel_pipes] topic='LangChain LCEL' latency=955.15ms
+Q: What role does the pipe operator play in PromptTemplate | LLM | OutputParser?
+A: The pipe operator plays a crucial role in PromptTemplate | LLM | OutputParser by allowing for the sequential execution of components, enabling the template to be processed by the LLM and then parsed into output. It facilitates the flow of data between components, ensuring that each step is executed in the correct order. This enables the template to be dynamically processed and transformed into output.
+
+[C3_cosine_norm] topic='Vector Search' latency=965.7ms
+Q: Why choose cosine similarity over raw Euclidean distance for document chunks?
+A: Choosing cosine similarity over raw Euclidean distance for document chunks is preferred because it better captures semantic relationships between words, as it considers the direction and magnitude of word vectors. This is particularly useful in vector search applications, where the goal is to find the most similar documents, not just the closest ones. Cosine similarity provides a more meaningful and relevant measure of similarity between documents.
+
+[C4_chunk_overlap] topic='Text Splitting' latency=844.24ms
+Q: What problem does chunk overlap solve when splitting multi-paragraph PDFs?
+A: Chunk overlap solves the problem of duplicate text in split PDFs, where the same text is split across multiple chunks, resulting in unnecessary duplication. This issue occurs when the splitting algorithm doesn't account for overlapping text boundaries, causing the same text to be split multiple times. Chunk overlap helps to eliminate this duplication by merging overlapping chunks.
+
+[C5_memory_tradeoff] topic='Conversational AI' latency=1130.5ms
+Q: What is the main context-window risk of unbounded ConversationBufferMemory?
+A: Unbounded ConversationBufferMemory in a conversational AI model can lead to a main context-window risk of catastrophic forgetting, where the model's ability to retain information from previous conversations is compromised due to the accumulation of new, unrelated context. This can result in the model forgetting important context and adapting to the new conversation, rather than retaining the previous conversation's context. As a result, the model's performance on the previous conversation deteriorates over time.

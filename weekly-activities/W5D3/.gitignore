@@ -1,0 +1,2 @@
+﻿# Generated persistent vector database; rebuild using the ingestion pipeline
+data/chroma_store/

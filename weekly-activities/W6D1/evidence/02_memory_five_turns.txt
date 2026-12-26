@@ -1,0 +1,34 @@
+W6D1 CONVERSATION BUFFER MEMORY (5 TURNS)
+================================================================
+
+[Turn 1 | msgs=2 | 1235.96ms]
+Human: Hi, I am Dhanush and my Week 6 local RAG project uses ChromaDB on an RTX 4050 GPU.
+AI: Hello Dhanush! It's great to hear that you're working on a project with ChromaDB and an NVIDIA RTX 4050 GPU. ChromaDB is a popular open-source database for managing and analyzing color data, and the RTX 4050 is a powerful GPU that can accelerate various computations.
+
+Can you tell me more about your project? What specific use case or problem are you trying to solve using ChromaDB on the RTX 4050?
+
+[Turn 2 | msgs=4 | 1417.25ms]
+Human: Remember that my target chunk size is 450 characters with 75 characters overlap.
+AI: So, it seems like you're working on a text processing or data analysis project, and you're using ChromaDB to manage your data. The chunk size of 450 characters with 75 character overlap suggests that you're dealing with a large dataset and need to process it in a way that minimizes memory usage and maximizes efficiency.
+
+Can you tell me more about the specific tasks you're trying to accomplish with ChromaDB on the RTX 4050? Are you doing something like data compression, encryption, or perhaps data analysis or machine learning?
+
+[Turn 3 | msgs=6 | 405.37ms]
+Human: What GPU hardware and project name did I mention in my first message?
+AI: In your first message, you mentioned that your Week 6 local RAG project uses ChromaDB on an NVIDIA RTX 4050 GPU.
+
+[Turn 4 | msgs=8 | 1253.64ms]
+Human: If I keep my stated chunk size and overlap, what percentage of the chunk size is the overlap?
+AI: To find the percentage of the chunk size that is the overlap, we need to calculate the overlap size as a fraction of the chunk size.
+
+The overlap size is 75 characters, and the chunk size is 450 characters.
+
+To find the percentage, we can divide the overlap size by the chunk size and multiply by 100:
+
+(75 / 450) * 100 = 16.67%
+
+So, the overlap is approximately 16.67% of the chunk size.
+
+[Turn 5 | msgs=10 | 491.93ms]
+Human: Summarize in one sentence the user name, GPU hardware, and chunk settings from our session.
+AI: Dhanush is working on a project using ChromaDB on an NVIDIA RTX 4050 GPU with a chunk size of 450 characters and a 75 character overlap.

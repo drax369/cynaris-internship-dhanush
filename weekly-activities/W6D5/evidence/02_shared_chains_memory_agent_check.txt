@@ -1,0 +1,25 @@
+W6D5 SHARED VERIFICATION (5 CHAINS + 5-TURN MEMORY + 3 AGENT TASKS)
+====================================================================
+Five Chain Count: 5
+Five-Turn Follow-up Recall: 1.0
+ReAct Agent Tasks: [
+  {
+    "id": "A1_arithmetic_token_cost",
+    "tools": [
+      "calculator"
+    ]
+  },
+  {
+    "id": "A2_web_stub_ollama_facts",
+    "tools": [
+      "web_search_stub"
+    ]
+  },
+  {
+    "id": "A3_hybrid_rag_tool_reasoning",
+    "tools": [
+      "calculator",
+      "web_search_stub"
+    ]
+  }
+]

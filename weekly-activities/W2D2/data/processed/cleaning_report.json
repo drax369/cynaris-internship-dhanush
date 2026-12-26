@@ -1,0 +1,47 @@
+{
+    "rows_before": 80,
+    "columns_before": 8,
+    "rows_after": 80,
+    "columns_after": 7,
+    "missing_before": {
+        "age": 0,
+        "study_hrs": 8,
+        "assignments": 0,
+        "midterm": 0,
+        "final_score": 0,
+        "grade": 0,
+        "study_mode": 5,
+        "optional_notes": 50
+    },
+    "missing_ratio_before": {
+        "age": 0.0,
+        "study_hrs": 0.1,
+        "assignments": 0.0,
+        "midterm": 0.0,
+        "final_score": 0.0,
+        "grade": 0.0,
+        "study_mode": 0.0625,
+        "optional_notes": 0.625
+    },
+    "missing_after": {
+        "age": 0,
+        "study_hrs": 0,
+        "assignments": 0,
+        "midterm": 0,
+        "final_score": 0,
+        "grade": 0,
+        "study_mode": 0
+    },
+    "dropped_columns": [
+        "optional_notes"
+    ],
+    "numeric_fill_values": {
+        "study_hrs": 4.55
+    },
+    "categorical_fill_values": {
+        "study_mode": "Group_Study"
+    },
+    "remaining_missing_values": 0,
+    "drop_threshold": 0.4,
+    "target_leakage_note": "Column 'grade' is derived directly from 'final_score' via pd.cut bins [0, 59, 74, 89, 100]; never treat 'grade' as an independent predictor for 'final_score'."
+}

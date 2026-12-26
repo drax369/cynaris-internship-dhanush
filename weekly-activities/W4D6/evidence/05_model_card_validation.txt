@@ -1,0 +1,10 @@
+W4D6 MODEL CARD PDF & INDIA BIAS CASE VALIDATION
+================================================================
+Model Card PDF: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D6\reports\model_card.pdf
+PDF Size (bytes): 4953 | Pages: 1 | Extracted Chars: 3529
+All 12 Sections Present: True
+Missing Sections: []
+Explicit Zero-Demographic Disclosure Found: True
+----------------------------------------------------------------
+India Bias Case Report: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D6\reports\india_bias_case.md
+Summary Word Count: 217 | Verified Primary Sources: 4

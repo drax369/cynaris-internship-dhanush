@@ -1,0 +1,22 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:03:14 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D2
+Exit Code   : 0
+========================================================================
+
+=== W3D2 Learning Exercise: Binary (Breast Cancer) & Multiclass (Iris) LogisticRegression ===
+Breast Cancer: {'accuracy': 0.9825, 'precision': 0.9861, 'recall': 0.9861, 'f1': 0.9861, 'roc_auc': 0.9954, 'confusion_matrix': [[41, 1], [1, 71]]}
+Iris Multiclass: {'accuracy': 0.9333, 'f1_macro': 0.9333, 'confusion_matrix': [[10, 0, 0], [0, 9, 1], [0, 1, 9]]}
+
+=== W3D2 Project Task: Titanic RandomForestClassifier vs W3D1 Baseline ===
+RandomForest Metrics: {'accuracy': 0.7821, 'roc_auc': 0.8248, 'f1': 0.7068, 'precision': 0.7344, 'recall': 0.6812}
+Baseline Comparison: {'w3d1_roc_auc': 0.8465, 'w3d2_rf_roc_auc': 0.8248, 'roc_auc_delta': -0.0217, 'w3d1_accuracy': 0.8156, 'w3d2_rf_accuracy': 0.7821, 'accuracy_delta': -0.0335}
+Top 5 Feature Importances:
+  num__age: 0.1957
+  num__fare_per_person: 0.1421
+  cat_low__sex_male: 0.1374
+  num__fare: 0.1344
+  cat_low__sex_female: 0.1250

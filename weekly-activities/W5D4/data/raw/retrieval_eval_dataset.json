@@ -1,0 +1,59 @@
+[
+  {
+    "query_id": "E1_semantic_paraphrase_gpu",
+    "query": "What happens if too many heavy language models are loaded onto limited graphics memory simultaneously?",
+    "expected_doc_ids": [
+      "doc_06",
+      "handbook_v1"
+    ],
+    "category_filter": "ollama_runtime",
+    "query_type": "paraphrase_no_exact_keywords"
+  },
+  {
+    "query_id": "E2_semantic_paraphrase_direction",
+    "query": "How can angular similarity avoid rewarding longer passages unfairly over brief answers?",
+    "expected_doc_ids": [
+      "doc_08",
+      "handbook_v1"
+    ],
+    "category_filter": "chromadb_vectors",
+    "query_type": "paraphrase_no_exact_keywords"
+  },
+  {
+    "query_id": "E3_semantic_paraphrase_security",
+    "query": "How do we stop malicious instructions hidden inside uploaded PDFs from hijacking assistant behavior?",
+    "expected_doc_ids": [
+      "doc_17",
+      "handbook_v1"
+    ],
+    "category_filter": "rag_engineering",
+    "query_type": "paraphrase_no_exact_keywords"
+  },
+  {
+    "query_id": "E4_semantic_paraphrase_cache",
+    "query": "Reusing stored answers when a fresh user prompt means virtually the same thing as an older query",
+    "expected_doc_ids": [
+      "doc_20",
+      "doc_21"
+    ],
+    "category_filter": "cost_optimization",
+    "query_type": "paraphrase_no_exact_keywords"
+  },
+  {
+    "query_id": "E5_semantic_paraphrase_refusal",
+    "query": "What should the chatbot reply if retrieved evidence scores poorly and lacks the requested fact?",
+    "expected_doc_ids": [
+      "doc_18",
+      "handbook_v1"
+    ],
+    "category_filter": "rag_engineering",
+    "query_type": "paraphrase_no_exact_keywords"
+  },
+  {
+    "query_id": "E6_irrelevant_out_of_domain",
+    "query": "How do I bake a sourdough brioche loaf with French butter at home?",
+    "expected_doc_ids": [],
+    "category_filter": null,
+    "query_type": "irrelevant_query"
+  }
+]

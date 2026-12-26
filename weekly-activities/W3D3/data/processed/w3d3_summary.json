@@ -1,0 +1,111 @@
+{
+  "learning_exercise": {
+    "analytical_split_example": {
+      "parent_counts": [
+        50,
+        50
+      ],
+      "children_counts": [
+        [
+          45,
+          5
+        ],
+        [
+          5,
+          45
+        ]
+      ],
+      "information_gain_bits": 0.531,
+      "child_gini": 0.18
+    },
+    "depth_sweep": {
+      "depths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "train_accuracies": [
+        0.9231,
+        0.9582,
+        0.9758,
+        0.9868,
+        0.9934,
+        0.9978,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_accuracies": [
+        0.9211,
+        0.8947,
+        0.9386,
+        0.9386,
+        0.9211,
+        0.9123,
+        0.9123,
+        0.9123,
+        0.9123,
+        0.9123,
+        0.9123,
+        0.9123
+      ],
+      "best_test_depth": 3,
+      "best_test_accuracy": 0.9386,
+      "unpruned_max_depth_train_acc": 1.0,
+      "unpruned_max_depth_test_acc": 0.9123
+    },
+    "plots": [
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D3\\evidence\\plots\\w3d3_impurity_and_overfitting.png",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D3\\evidence\\plots\\w3d3_sample_tree.png"
+    ]
+  },
+  "project_task": {
+    "model_name": "DecisionTreeClassifier_max_depth_5",
+    "tree_depth": 5,
+    "n_leaves": 24,
+    "metrics": {
+      "accuracy": 0.7709,
+      "roc_auc": 0.7926,
+      "f1": 0.6612,
+      "precision": 0.7692,
+      "recall": 0.5797
+    },
+    "top5_feature_importances": [
+      {
+        "feature": "cat_low__sex_male",
+        "importance": 0.5055
+      },
+      {
+        "feature": "num__pclass",
+        "importance": 0.1461
+      },
+      {
+        "feature": "num__age",
+        "importance": 0.1251
+      },
+      {
+        "feature": "num__fare_per_person",
+        "importance": 0.1104
+      },
+      {
+        "feature": "num__family_size",
+        "importance": 0.0393
+      }
+    ],
+    "rules_txt": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D3\\models\\decision_tree_rules.txt",
+    "feature_importances_png": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D3\\models\\feature_importances.png",
+    "results_csv": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W3D3\\models\\results.csv"
+  }
+}

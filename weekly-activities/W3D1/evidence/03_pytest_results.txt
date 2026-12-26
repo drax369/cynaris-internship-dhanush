@@ -1,0 +1,19 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:01:32 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D1
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/test_w3d1.py::test_w3d1_end_to_end_isolated_tmp_path PASSED        [100%]
+
+============================== 1 passed in 4.19s ==============================

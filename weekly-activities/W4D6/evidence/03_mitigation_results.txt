@@ -1,0 +1,16 @@
+W4D6 AIF360 REWEIGHING MITIGATION RESULTS (TRAIN-ONLY FIT)
+================================================================
+Training Sample Weight Stats: {"min": 0.7877, "max": 2.1896, "mean": 1.0, "std": 0.266}
+Subgroup Reweighing Weights:  {"Male_gt50K": 0.7877, "Male_le50K": 1.0927, "Female_gt50K": 2.1896, "Female_le50K": 0.854}
+----------------------------------------------------------------
+BEFORE vs AFTER REWEIGHING (UNTOUCHED TEST SET):
+  Accuracy:  0.8473 -> 0.8429
+  Precision: 0.7208 -> 0.7272
+  Recall:    0.5912 -> 0.5501
+  F1-Score:  0.6496 -> 0.6264
+  ROC-AUC:   0.9011 -> 0.8919
+  Disparate Impact:              0.3068 -> 0.6706
+  Statistical Parity Difference: -0.1767 -> -0.0670
+  Equal Opportunity Difference:  -0.0842 -> 0.2007
+  Average Odds Difference:       -0.0814 -> 0.1000
+  Selection Rate (Male vs Fem):  0.2033 vs 0.1363

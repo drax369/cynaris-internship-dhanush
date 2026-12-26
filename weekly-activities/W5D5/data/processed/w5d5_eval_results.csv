@@ -1,0 +1,5 @@
+id,type,question,expect_refusal,grounded_refusal,refusal_match,has_citation,keyword_hits,retrieval_latency_ms,inference_latency_ms,total_latency_ms,prompt_tokens,completion_tokens
+QA1_present_single_chunk,present_single_pdf,Which embedding model and vector dimension does the Cynaris handbook use?,False,False,True,True,2/2,74.84,1275.51,1351.15,578,55
+QA2_synthesis_multi_pdf,cross_document_synthesis,How do Cynaris RAG chunking security boundaries and the semantic cache threshold work together across the handbook and cost guide?,False,True,True,,1/2,20.1,878.68,899.7,632,58
+QA3_absent_out_of_scope,absent_answer,What is Cynaris Solutions' internal payroll tax registration number in Singapore?,True,True,True,,1/1,19.97,828.39,849.21,603,52
+QA4_ambiguous_query,ambiguous_question,What configuration value should I change to make things better?,False,True,True,,N/A (ambiguous),1083.46,257.0,1341.45,596,13

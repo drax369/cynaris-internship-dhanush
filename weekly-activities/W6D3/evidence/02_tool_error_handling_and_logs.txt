@@ -1,0 +1,59 @@
+W6D3 TOOL VALIDATION PROBES & INVOCATION LOG
+================================================================
+Error Probes:
+[
+  {
+    "probe_id": "divide_by_zero",
+    "tool": "calculator",
+    "args": {
+      "expression": "100 / 0"
+    },
+    "output": "Calculator error: Division by zero is not permitted."
+  },
+  {
+    "probe_id": "unsafe_code_injection",
+    "tool": "calculator",
+    "args": {
+      "expression": "open('secret.txt').read()"
+    },
+    "output": "Calculator error: Unsupported or unsafe expression element: Call(func=Attribute(value=Call(func=Name(id='open', ctx=Load()), args=[Constant(value='secret.txt')], keywords=[]), attr='read', ctx=Load()), args=[], keywords=[])"
+  },
+  {
+    "probe_id": "empty_web_query",
+    "tool": "web_search_stub",
+    "args": {
+      "query": "   "
+    },
+    "output": "Web-search stub error: query must not be empty."
+  },
+  {
+    "probe_id": "unmatched_web_query",
+    "tool": "web_search_stub",
+    "args": {
+      "query": "quantum flux capacitor"
+    },
+    "output": "[SIMULATED WEB STUB] No exact static fixture matched query 'quantum flux capacitor'. Note: This tool does not access the live internet."
+  }
+]
+
+Live Agent Tool Log:
+[
+  {
+    "tool": "calculator",
+    "input": "(1937 - 775) * 2.50 / 1000000",
+    "output": "0.002905",
+    "error": null
+  },
+  {
+    "tool": "calculator",
+    "input": "(1 - 0.3101) * 100",
+    "output": "68.99",
+    "error": null
+  },
+  {
+    "tool": "web_search_stub",
+    "input": "ChromaDB distance settings",
+    "output": "[SIMULATED WEB STUB] ChromaDB persists HNSW vector indices backed by SQLite metadata; setting hnsw:space='cosine' enables cosine distance ranking (cosine_similarity = 1 - distance).",
+    "error": null
+  }
+]

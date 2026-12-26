@@ -1,0 +1,32 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 17:21:45 UTC
+Command     : python -m pytest -v
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D3
+Exit Code   : 0
+========================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W2D3
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 7 items
+
+tests/test_feature_engineering.py::test_engineered_features_created_without_target_leakage PASSED [ 14%]
+tests/test_feature_engineering.py::test_zero_assignments_handled_safely_without_inf_or_nan PASSED [ 28%]
+tests/test_feature_engineering.py::test_invalid_inputs_raise_explicit_errors[bad_row0-study_hrs] PASSED [ 42%]
+tests/test_feature_engineering.py::test_invalid_inputs_raise_explicit_errors[bad_row1-missing] PASSED [ 57%]
+tests/test_feature_engineering.py::test_invalid_inputs_raise_explicit_errors[bad_row2-assignments] PASSED [ 71%]
+tests/test_feature_engineering.py::test_invalid_inputs_raise_explicit_errors[bad_row3-midterm] PASSED [ 85%]
+tests/test_validation.py::test_end_to_end_w2d3_pipeline_isolated PASSED  [100%]
+
+============================== warnings summary ===============================
+tests/test_validation.py::test_end_to_end_w2d3_pipeline_isolated
+tests/test_validation.py::test_end_to_end_w2d3_pipeline_isolated
+  C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+    artists = ax.bxp(**boxplot_kws)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 2 warnings in 4.77s ========================

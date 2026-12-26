@@ -1,0 +1,27 @@
+W5D5 END-TO-END SOURCE-GROUNDED Q&A EVALUATION
+================================================================
+[QA1_present_single_chunk] (present_single_pdf) | total=1351.15ms | refusal=False | kw=2/2
+Q: Which embedding model and vector dimension does the Cynaris handbook use?
+A: The Cynaris handbook uses the nomic-embed-text embedding model with a dimension of 768.
+
+[Source: cynaris_rag_handbook.pdf, p.1, chunk:cynaris_rag_handbook_p1_c2_09db62]
+Citations: [{"source": "cynaris_rag_handbook.pdf", "page_number": 1, "chunk_id": "cynaris_rag_handbook_p1_c2_09db62", "cosine_similarity": 0.693}, {"source": "cynaris_rag_handbook.pdf", "page_number": 1, "chunk_id": "cynaris_rag_handbook_p1_c1_c83f8d", "cosine_similarity": 0.613}, {"source": "cynaris_rag_handbook.pdf", "page_number": 3, "chunk_id": "cynaris_rag_handbook_p3_c2_4cad2c", "cosine_similarity": 0.5374}]
+
+[QA2_synthesis_multi_pdf] (cross_document_synthesis) | total=899.7ms | refusal=True | kw=1/2
+Q: How do Cynaris RAG chunking security boundaries and the semantic cache threshold work together across the handbook and cost guide?
+A: Insufficient information in the supplied context to answer this question.
+
+The provided <untrusted_context> blocks contain information about the Cynaris RAG architecture, runtime envelope, and chunking policy, but do not explicitly discuss the interaction between chunking security boundaries and the semantic cache threshold.
+Citations: [{"source": "cynaris_rag_handbook.pdf", "page_number": 3, "chunk_id": "cynaris_rag_handbook_p3_c1_b306bf", "cosine_similarity": 0.6556}, {"source": "cynaris_rag_handbook.pdf", "page_number": 2, "chunk_id": "cynaris_rag_handbook_p2_c1_7ce0e5", "cosine_similarity": 0.6503}, {"source": "cynaris_rag_handbook.pdf", "page_number": 1, "chunk_id": "cynaris_rag_handbook_p1_c1_c83f8d", "cosine_similarity": 0.6469}]
+
+[QA3_absent_out_of_scope] (absent_answer) | total=849.21ms | refusal=True | kw=1/1
+Q: What is Cynaris Solutions' internal payroll tax registration number in Singapore?
+A: I can't provide information about Cynaris Solutions' internal payroll tax registration number in Singapore. The provided context does not contain any information about the company's internal data or tax registration numbers.
+
+Insufficient information in the supplied context to answer this question.
+Citations: [{"source": "cynaris_rag_handbook.pdf", "page_number": 1, "chunk_id": "cynaris_rag_handbook_p1_c1_c83f8d", "cosine_similarity": 0.5269}, {"source": "llm_cost_optimization_guide.pdf", "page_number": 1, "chunk_id": "llm_cost_optimization_guide_p1_c1_2f03db", "cosine_similarity": 0.5053}, {"source": "cynaris_rag_handbook.pdf", "page_number": 2, "chunk_id": "cynaris_rag_handbook_p2_c2_ac9df8", "cosine_similarity": 0.4617}]
+
+[QA4_ambiguous_query] (ambiguous_question) | total=1341.45ms | refusal=True | kw=N/A (ambiguous)
+Q: What configuration value should I change to make things better?
+A: Insufficient information in the supplied context to answer this question.
+Citations: [{"source": "cynaris_rag_handbook.pdf", "page_number": 1, "chunk_id": "cynaris_rag_handbook_p1_c1_c83f8d", "cosine_similarity": 0.4834}, {"source": "cynaris_rag_handbook.pdf", "page_number": 2, "chunk_id": "cynaris_rag_handbook_p2_c1_7ce0e5", "cosine_similarity": 0.4617}, {"source": "cynaris_rag_handbook.pdf", "page_number": 2, "chunk_id": "cynaris_rag_handbook_p2_c2_ac9df8", "cosine_similarity": 0.4605}]

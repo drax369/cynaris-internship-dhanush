@@ -1,0 +1,19 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-25 22:32:04 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W4D4
+Exit Code   : 0
+========================================================================
+
+=== W4D4 Enhancement Day 1 Smoke Test ===
+Loaded model class: Pipeline (RandomForestClassifier)
+W4D4 Day 1 Enhancement skeleton loaded model and RAG foundation successfully.
+Tabular raw-df compatibility: n=5 -> preds=[0, 1, 0, 1, 0]
+Day 1 RAG chunks indexed with metadata: 69
+Filtered query sources: ['model_card.md', 'model_card.md', 'model_card.md'] | week_ids: ['W4D2', 'W4D2', 'W4D2']
+Multi-query mode: deterministic_offline_fallback | queries=3
+Fallback on empty filter worked: True
+W4D3 compatibility chunks reloaded: 6
+Pending TODOs: ['TODO (W4D4+ / Subtask 2): Implement Reciprocal Rank Fusion (RRF) weighted ranking & citation verifier', 'TODO (W4D5 / Subtask 3): Build 20-question golden Q&A set & run baseline vs filtered vs multi-query ablation']

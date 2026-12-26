@@ -1,0 +1,222 @@
+{
+  "model": "llama3.2:3b",
+  "retention_five_turns": {
+    "session_id": "w6d2_main",
+    "turn_count": 5,
+    "buffered_messages": 10,
+    "mean_followup_recall": 1.0,
+    "turns": [
+      {
+        "session_id": "w6d2_main",
+        "turn": 1,
+        "input": "My project codename is Project Sentinel, built on ChromaDB with vector dimension 768.",
+        "output": "I've taken note of the details for Project Sentinel. To confirm, you mentioned that:\n\n* Project Sentinel is the codename for your project.\n* It is built on top of ChromaDB.\n* The vector dimension is 768.\n\nI'll retain this information and use it accurately throughout our conversation. Is there anything specific you'd like to discuss or ask about Project Sentinel?",
+        "total_messages_in_buffer": 2,
+        "latency_ms": 1260.71,
+        "expected_recall": [],
+        "matched_recall": [],
+        "recall_score": null
+      },
+      {
+        "session_id": "w6d2_main",
+        "turn": 2,
+        "input": "We deploy it on an RTX 4050 GPU using llama3.2:3b with chunk_size 450.",
+        "output": "I've added the additional deployment details to the information I previously retained. To recap, I have the following information about Project Sentinel:\n\n* Project Sentinel is the codename for your project.\n* It is built on top of ChromaDB.\n* The vector dimension is 768.\n* It is deployed on an RTX 4050 GPU.\n* The deployment uses the llama3.2:3b version.\n* The chunk_size is set to 450.\n\nI'll make sure to accurately reference these details throughout our conversation. Is there anything else you'd like to share or discuss about Project Sentinel's deployment or architecture?",
+        "total_messages_in_buffer": 4,
+        "latency_ms": 1597.75,
+        "expected_recall": [],
+        "matched_recall": [],
+        "recall_score": null
+      },
+      {
+        "session_id": "w6d2_main",
+        "turn": 3,
+        "input": "What codename and embedding vector dimension did I specify earlier?",
+        "output": "Earlier, you specified that Project Sentinel is built on ChromaDB with a vector dimension of 768.",
+        "total_messages_in_buffer": 6,
+        "latency_ms": 292.0,
+        "expected_recall": [
+          "sentinel",
+          "768"
+        ],
+        "matched_recall": [
+          "sentinel",
+          "768"
+        ],
+        "recall_score": 1.0
+      },
+      {
+        "session_id": "w6d2_main",
+        "turn": 4,
+        "input": "Which GPU and chunk size does it run on?",
+        "output": "You mentioned that Project Sentinel is deployed on an RTX 4050 GPU and uses a chunk_size of 450.",
+        "total_messages_in_buffer": 8,
+        "latency_ms": 329.24,
+        "expected_recall": [
+          "4050",
+          "450"
+        ],
+        "matched_recall": [
+          "4050",
+          "450"
+        ],
+        "recall_score": 1.0
+      },
+      {
+        "session_id": "w6d2_main",
+        "turn": 5,
+        "input": "Give a concise two-line recap linking the codename, vector dimension, GPU, and chunk size.",
+        "output": "Project Sentinel is a ChromaDB-based project with a vector dimension of 768. It is deployed on an RTX 4050 GPU with a chunk size of 450.",
+        "total_messages_in_buffer": 10,
+        "latency_ms": 485.78,
+        "expected_recall": [
+          "sentinel",
+          "768",
+          "4050",
+          "450"
+        ],
+        "matched_recall": [
+          "sentinel",
+          "768",
+          "4050",
+          "450"
+        ],
+        "recall_score": 1.0
+      }
+    ]
+  },
+  "session_isolation": {
+    "session_a_turns": 5,
+    "session_b_turns": 1,
+    "cross_session_leak": false,
+    "session_b_response": "We haven't discussed any project codename or GPU hardware in this session yet. Our conversation has just started. What would you like to talk about? I can summarize our conversation at the end, if you'd like."
+  },
+  "chain_results_count": 5,
+  "agent_results_count": 3,
+  "chain_results": [
+    {
+      "id": "C1_rag_concept",
+      "topic": "RAG Systems",
+      "question": "Why does Retrieval-Augmented Generation lower hallucination rates?",
+      "output": "Retrieval-Augmented Generation (RAG) systems lower hallucination rates by leveraging pre-trained language models to retrieve relevant information from a knowledge base before generating text. This approach helps to reduce the likelihood of generating false or nonsensical information, as the retrieved information is used to inform and constrain the generated text. By incorporating external knowledge, RAG systems can produce more accurate and reliable outputs.",
+      "latency_ms": 1009.03,
+      "char_count": 462
+    },
+    {
+      "id": "C2_lcel_pipes",
+      "topic": "LangChain LCEL",
+      "question": "What role does the pipe operator play in PromptTemplate | LLM | OutputParser?",
+      "output": "The pipe operator plays a crucial role in PromptTemplate | LLM | OutputParser by allowing for the sequential processing of components, enabling the template to be executed in a pipeline fashion. It facilitates the flow of data between components, ensuring that each stage receives the output of the previous one. This enables the template to be composed of multiple stages, each contributing to the final output.",
+      "latency_ms": 964.0,
+      "char_count": 412
+    },
+    {
+      "id": "C3_cosine_norm",
+      "topic": "Vector Search",
+      "question": "Why choose cosine similarity over raw Euclidean distance for document chunks?",
+      "output": "Choosing cosine similarity over raw Euclidean distance for document chunks is more efficient and effective because it takes into account the direction and magnitude of the vector differences, rather than just their magnitude. This results in a more accurate ranking of similar documents, as it considers the semantic meaning of the vectors rather than just their numerical values. Cosine similarity also reduces the impact of noisy or irrelevant features in the vectors.",
+      "latency_ms": 1012.21,
+      "char_count": 470
+    },
+    {
+      "id": "C4_chunk_overlap",
+      "topic": "Text Splitting",
+      "question": "What problem does chunk overlap solve when splitting multi-paragraph PDFs?",
+      "output": "Chunk overlap solves the problem of overlapping text segments when splitting multi-paragraph PDFs, ensuring that the split points are not within the same paragraph and preserving the original paragraph structure. This is particularly important in PDFs with complex layouts, where overlapping text can make it difficult to accurately split the document. By avoiding chunk overlap, the splitting process produces more accurate and readable splits.",
+      "latency_ms": 951.65,
+      "char_count": 445
+    },
+    {
+      "id": "C5_memory_tradeoff",
+      "topic": "Conversational AI",
+      "question": "What is the main context-window risk of unbounded ConversationBufferMemory?",
+      "output": "Unbounded ConversationBufferMemory in conversational AI refers to the risk of the model retaining and processing an infinite amount of context from previous conversations. This can lead to catastrophic forgetting, where the model's ability to learn new information is hindered by the accumulation of outdated context. As a result, the model may struggle to adapt to new topics or conversations, causing it to repeat outdated responses or provide irrelevant information.",
+      "latency_ms": 1034.76,
+      "char_count": 469
+    }
+  ],
+  "agent_results": [
+    {
+      "id": "T1_calculator_budget",
+      "task": "Use the calculator tool to compute (6141 - 2048) * 2 and report the exact result.",
+      "latency_ms": 708.04,
+      "tools_called": [
+        "calculator"
+      ],
+      "trace_steps": [
+        {
+          "phase": "Thought/Action",
+          "tool": "calculator",
+          "args": {
+            "expression": "(6141 - 2048) * 2"
+          }
+        },
+        {
+          "phase": "Observation",
+          "tool": "calculator",
+          "observation": "8186"
+        }
+      ],
+      "final_answer": "The result of the expression `(6141 - 2048) * 2` is exactly `8186`."
+    },
+    {
+      "id": "T2_web_stub_lookup",
+      "task": "Use web_search_stub to look up ChromaDB cosine configuration notes and summarize it clearly.",
+      "latency_ms": 1302.33,
+      "tools_called": [
+        "web_search_stub"
+      ],
+      "trace_steps": [
+        {
+          "phase": "Thought/Action",
+          "tool": "web_search_stub",
+          "args": {
+            "query": "ChromaDB cosine configuration notes"
+          }
+        },
+        {
+          "phase": "Observation",
+          "tool": "web_search_stub",
+          "observation": "[SIMULATED WEB STUB] ChromaDB persists HNSW vector indices backed by SQLite metadata; setting hnsw:space='cosine' enables cosine distance ranking (cosine_similarity = 1 - distance)."
+        }
+      ],
+      "final_answer": "ChromaDB uses HNSW (Hierarchical Navigable Small World) for vector indexing, and when hnsw:space is set to 'cosine', it enables cosine distance ranking. This means that the similarity between vectors is calculated using the cosine similarity formula, which is 1 - distance. This allows for efficient and accurate ranking of vectors based on their cosine similarity."
+    },
+    {
+      "id": "T3_multi_tool_synthesis",
+      "task": "Use web_search_stub to check RTX 4050 VRAM and calculator to compute 15 percent of 450 characters, combining both findings.",
+      "latency_ms": 1036.98,
+      "tools_called": [
+        "calculator",
+        "web_search_stub"
+      ],
+      "trace_steps": [
+        {
+          "phase": "Thought/Action",
+          "tool": "calculator",
+          "args": {
+            "expression": "450 * 0.15"
+          }
+        },
+        {
+          "phase": "Thought/Action",
+          "tool": "web_search_stub",
+          "args": {
+            "query": "RTX 4050 VRAM"
+          }
+        },
+        {
+          "phase": "Observation",
+          "tool": "calculator",
+          "observation": "67.5"
+        },
+        {
+          "phase": "Observation",
+          "tool": "web_search_stub",
+          "observation": "[SIMULATED WEB STUB] An NVIDIA RTX 4050 Laptop GPU provides roughly 6 GB (6,141 MiB) VRAM, fitting one 3B quantized model and nomic-embed-text comfortably without CPU offloading."
+        }
+      ],
+      "final_answer": "The RTX 4050 Laptop GPU has approximately 6 GB of VRAM. To calculate 15% of 450 characters, the result is 67.5."
+    }
+  ]
+}

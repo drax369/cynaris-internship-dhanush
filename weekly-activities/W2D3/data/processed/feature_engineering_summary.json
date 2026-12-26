@@ -1,0 +1,159 @@
+{
+  "task_mismatch_note": "Lesson title references SMOTE and imbalanced classification, while the deliverable requires feature engineering on the continuous student-performance regression target (final_score). SMOTE synthesizes minority-class samples for discrete imbalanced classification and is not mathematically applicable to continuous regression targets.",
+  "leakage_safeguard_note": "All engineered features strictly use input predictors (age, study_hrs, assignments, midterm, study_mode). Neither final_score nor target-derived grade was used.",
+  "shape_before": [
+    80,
+    7
+  ],
+  "shape_after": [
+    80,
+    13
+  ],
+  "added_features": [
+    "has_zero_assignments",
+    "study_hrs_per_assignment",
+    "workload_efficiency_index",
+    "prep_intensity_score",
+    "midterm_per_study_hr",
+    "is_collaborative_study"
+  ],
+  "feature_definitions": {
+    "has_zero_assignments": "(assignments == 0).astype(int) \u2014 distinguishes zero-assignment records from single-assignment records when safe denominator clipping is applied.",
+    "study_hrs_per_assignment": "study_hrs / max(assignments, 1) \u2014 measures weekly study allocation per task using a non-zero denominator guard.",
+    "workload_efficiency_index": "study_hrs * (assignments + 1) \u2014 captures combined study time and assignment volume without collapsing to 0 when assignments == 0.",
+    "prep_intensity_score": "0.5 * (study_hrs / 8.0) + 0.5 * (midterm / 100.0) \u2014 normalized composite combining prior study effort and midterm readiness.",
+    "midterm_per_study_hr": "midterm / study_hrs (guarded where study_hrs > 0) \u2014 captures midterm exam points earned per reported study hour.",
+    "is_collaborative_study": "(study_mode == 'Group_Study').astype(int) \u2014 binary indicator isolating collaborative study mode without target access."
+  },
+  "correlations_before": {
+    "age": -0.1379,
+    "study_hrs": 0.7641,
+    "assignments": 0.0257,
+    "midterm": 0.6073
+  },
+  "correlations_after": {
+    "prep_intensity_score": 0.9239,
+    "study_hrs": 0.7641,
+    "midterm": 0.6073,
+    "workload_efficiency_index": 0.4466,
+    "study_hrs_per_assignment": 0.2762,
+    "midterm_per_study_hr": -0.2432,
+    "is_collaborative_study": 0.1849,
+    "age": -0.1379,
+    "assignments": 0.0257,
+    "has_zero_assignments": 0.0213
+  },
+  "descriptive_stats_after": {
+    "age": {
+      "count": 80.0,
+      "mean": 23.1625,
+      "std": 2.655,
+      "min": 19.0,
+      "25%": 21.0,
+      "50%": 23.0,
+      "75%": 26.0,
+      "max": 27.0
+    },
+    "study_hrs": {
+      "count": 80.0,
+      "mean": 4.7188,
+      "std": 1.6962,
+      "min": 1.1,
+      "25%": 3.7,
+      "50%": 4.55,
+      "75%": 5.975,
+      "max": 8.0
+    },
+    "assignments": {
+      "count": 80.0,
+      "mean": 4.2875,
+      "std": 2.8158,
+      "min": 0.0,
+      "25%": 2.0,
+      "50%": 5.0,
+      "75%": 6.25,
+      "max": 9.0
+    },
+    "midterm": {
+      "count": 80.0,
+      "mean": 65.675,
+      "std": 20.9561,
+      "min": 30.0,
+      "25%": 48.75,
+      "50%": 67.0,
+      "75%": 82.25,
+      "max": 99.0
+    },
+    "final_score": {
+      "count": 80.0,
+      "mean": 69.6975,
+      "std": 18.285,
+      "min": 28.5,
+      "25%": 56.4,
+      "50%": 68.55,
+      "75%": 84.25,
+      "max": 100.0
+    },
+    "has_zero_assignments": {
+      "count": 80.0,
+      "mean": 0.125,
+      "std": 0.3328,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    "study_hrs_per_assignment": {
+      "count": 80.0,
+      "mean": 1.982,
+      "std": 1.952,
+      "min": 0.1571,
+      "25%": 0.6364,
+      "50%": 1.0262,
+      "75%": 2.8375,
+      "max": 7.4
+    },
+    "workload_efficiency_index": {
+      "count": 80.0,
+      "mean": 24.4513,
+      "std": 16.3897,
+      "min": 3.7,
+      "25%": 11.0,
+      "50%": 22.375,
+      "75%": 33.075,
+      "max": 68.0
+    },
+    "prep_intensity_score": {
+      "count": 80.0,
+      "mean": 0.6233,
+      "std": 0.1566,
+      "min": 0.2712,
+      "25%": 0.5109,
+      "50%": 0.6125,
+      "75%": 0.7075,
+      "max": 0.965
+    },
+    "midterm_per_study_hr": {
+      "count": 80.0,
+      "mean": 16.4669,
+      "std": 11.1325,
+      "min": 4.7692,
+      "25%": 10.2243,
+      "50%": 14.746,
+      "75%": 18.9575,
+      "max": 90.0
+    },
+    "is_collaborative_study": {
+      "count": 80.0,
+      "mean": 0.3875,
+      "std": 0.4903,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    }
+  },
+  "remaining_missing_values": 0
+}

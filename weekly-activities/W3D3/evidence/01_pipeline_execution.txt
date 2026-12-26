@@ -1,0 +1,16 @@
+﻿========================================================================
+EXECUTION METADATA
+========================================================================
+Timestamp   : 2026-12-24 22:07:46 UTC
+Command     : python -m src.main
+Working Dir : C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W3D3
+Exit Code   : 0
+========================================================================
+
+=== W3D3 Learning Exercise: Gini, Information Gain & Depth Overfitting ===
+Analytical split: {'parent_counts': [50, 50], 'children_counts': [[45, 5], [5, 45]], 'information_gain_bits': 0.531, 'child_gini': 0.18}
+Depth sweep summary: {'best_test_depth': 3, 'best_test_accuracy': 0.9386, 'unpruned_max_depth_train_acc': 1.0, 'unpruned_max_depth_test_acc': 0.9123}
+
+=== W3D3 Project Task: DecisionTreeClassifier(max_depth=5) on Titanic ===
+Tree depth=5 | leaves=24 | metrics={'accuracy': 0.7709, 'roc_auc': 0.7926, 'f1': 0.6612, 'precision': 0.7692, 'recall': 0.5797}
+Top 5 importances: [{'feature': 'cat_low__sex_male', 'importance': 0.5055}, {'feature': 'num__pclass', 'importance': 0.1461}, {'feature': 'num__age', 'importance': 0.1251}, {'feature': 'num__fare_per_person', 'importance': 0.1104}, {'feature': 'num__family_size', 'importance': 0.0393}]
