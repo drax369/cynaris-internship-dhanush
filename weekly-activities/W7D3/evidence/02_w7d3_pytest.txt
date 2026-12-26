@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+weekly-activities/W7D3/tests/test_w7d3.py::test_w7d3_llamaindex_inmemory_and_chroma_persistence_offline PASSED [100%]
+
+============================== warnings summary ===============================
+weekly-activities/W7D3/tests/test_w7d3.py::test_w7d3_llamaindex_inmemory_and_chroma_persistence_offline
+  C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Lib\site-packages\llama_index\core\bridge\langchain.py:117: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models import ChatFireworks
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 1 warning in 12.33s ========================
