@@ -1,0 +1,68 @@
+W5D6 SEMANTIC CACHE BENCHMARK (24 Q&A SEED, THRESHOLD=0.92, TTL=3600s)
+====================================================================
+Backend Active: redis
+Redis Note: None
+Seeded Entries: 24 | Probe Hits: 2 | Probe Misses: 3
+
+[
+  {
+    "probe_id": "C1_exact_hit",
+    "probe_type": "exact",
+    "query": "What chunk size and overlap are used for PDF splitting?",
+    "hit": true,
+    "backend": "redis",
+    "similarity": 1.0,
+    "matched_question": "What chunk size and overlap are used for PDF splitting?",
+    "answer": "RecursiveCharacterTextSplitter splits PDFs using chunk_size=450 and chunk_overlap=75 characters.",
+    "reason": "semantic_hit",
+    "latency_ms": 68.96
+  },
+  {
+    "probe_id": "C2_paraphrase_hit",
+    "probe_type": "paraphrase",
+    "query": "Which PDF chunk_size and chunk_overlap parameters split documents?",
+    "hit": true,
+    "backend": "redis",
+    "similarity": 0.9211,
+    "matched_question": "What chunk size and overlap are used for PDF splitting?",
+    "answer": "RecursiveCharacterTextSplitter splits PDFs using chunk_size=450 and chunk_overlap=75 characters.",
+    "reason": "semantic_hit",
+    "latency_ms": 61.37
+  },
+  {
+    "probe_id": "C3_paraphrase_hit_2",
+    "probe_type": "paraphrase",
+    "query": "How does ChromaDB rank vectors cleanly without length distortion?",
+    "hit": false,
+    "backend": "redis",
+    "similarity": 0.741,
+    "matched_question": "What ChromaDB distance metric is configured for vector search?",
+    "answer": null,
+    "reason": "below_threshold (0.7410 < 0.92)",
+    "latency_ms": 62.11
+  },
+  {
+    "probe_id": "C4_material_diff_guard",
+    "probe_type": "material_mismatch",
+    "query": "What if the semantic cache cosine threshold is set to 0.75 instead?",
+    "hit": false,
+    "backend": "redis",
+    "similarity": 0.7214,
+    "matched_question": "What similarity threshold controls the Week 5 semantic cache?",
+    "answer": null,
+    "reason": "below_threshold (0.7214 < 0.92)",
+    "latency_ms": 23.02
+  },
+  {
+    "probe_id": "C5_out_of_cache_miss",
+    "probe_type": "unrelated_miss",
+    "query": "How do I deploy Kubernetes ingress TLS certificates in AWS EKS?",
+    "hit": false,
+    "backend": "redis",
+    "similarity": 0.4944,
+    "matched_question": "What embedding model does Cynaris Week 5 use?",
+    "answer": null,
+    "reason": "below_threshold (0.4944 < 0.92)",
+    "latency_ms": 39.48
+  }
+]

@@ -1,0 +1,43 @@
+W5D6 ROUTING DECISIONS & DASHBOARD TELEMETRY
+================================================================
+Tracker KPIs:
+{
+  "total_requests": 7,
+  "total_input_tokens": 2861,
+  "total_output_tokens": 331,
+  "estimated_spend_usd": 0.010462,
+  "estimated_spend_inr": 0.9712,
+  "usd_to_inr_rate": 92.8311,
+  "actual_local_billed_usd": 0.0,
+  "cache_hit_rate": 0.2857,
+  "compression_usage_rate": 0.1429,
+  "avg_latency_ms": 850.05,
+  "model_usage": {
+    "llama3.2:3b": 5,
+    "semantic_cache": 2
+  },
+  "daily_spend": [
+    {
+      "date": "2026-12-26",
+      "total_cost_usd": 0.0104625,
+      "estimated_cost_inr": 0.971245
+    }
+  ]
+}
+
+Baseline vs Optimised:
+{
+  "baseline_unoptimised_gpt4o_equiv_usd": 0.015075,
+  "optimised_gpt4o_equiv_usd": 0.010462,
+  "hypothetical_usd_saved": 0.004613,
+  "actual_local_ollama_billed_usd": 0.0
+}
+
+Routing Matrix:
+ query_id          query_type               selected_target  external_api_allowed                    rule_triggered                                                                                            rationale
+  Q_cache      simple_factual                semantic_cache                 False             R1_SEMANTIC_CACHE_HIT    Query matches verified cache entry (cosine>=0.92 & matching entities); zero LLM inference needed.
+ Q_simple      simple_factual             local:llama3.2:3b                 False               R5_FAST_LOCAL_LLAMA                Simple factual / short summarisation query handled cleanly by fast local llama3.2:3b.
+Q_summary short_summarisation             local:llama3.2:3b                 False               R5_FAST_LOCAL_LLAMA                Simple factual / short summarisation query handled cleanly by fast local llama3.2:3b.
+  Q_multi   complex_multi_doc              local:qwen2.5:3b                 False   R4_COMPLEX_SYNTHESIS_LOCAL_QWEN   Multi-document synthesis routes locally to qwen2.5:3b for strong structured instruction following.
+Q_private   complex_multi_doc              local:qwen2.5:3b                 False           R2_PRIVACY_STRICT_LOCAL Sensitive/confidential document flag forbids external transmission; pinned strictly to local Ollama.
+   Q_long        long_context local:llama3.2:3b+compression                 False R3B_LONG_CONTEXT_LOCAL_COMPRESSED    External API disabled; compress context before running local llama3.2:3b within 6 GB VRAM budget.
