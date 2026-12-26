@@ -1,0 +1,135 @@
+{
+  "health": {
+    "status": "healthy",
+    "version": "1.0.0",
+    "indexed_chunks": 2,
+    "ollama_enabled": true,
+    "ollama_reachable": true,
+    "ollama_url": "http://127.0.0.1:11434",
+    "active_alerts": []
+  },
+  "ingest": {
+    "submitted_docs": 1,
+    "added_chunks": 1,
+    "skipped_duplicates": 0,
+    "total_chunks": 3,
+    "embedding_backend": "ollama:nomic-embed-text",
+    "latency_ms": 142.89
+  },
+  "queries": [
+    {
+      "question": "What p95 latency threshold and similarity drift threshold trigger re-indexing?",
+      "answer": "According to the context, the p95 latency threshold that triggers re-indexing is 2500 ms. The retrieval cosine similarity drift threshold that triggers re-indexing is 0.35.",
+      "abstained": false,
+      "top_similarity": 0.7969,
+      "citations": [
+        {
+          "chunk_id": "w8d1_production_rag_guide.txt#c1_73cc5570",
+          "source": "w8d1_production_rag_guide.txt",
+          "score": 0.7969,
+          "snippet": "Production RAG APIs track p95 request latency (threshold 2500 ms), HTTP 5xx error rate (threshold 5 percent), retrieval cosine similarity drift (minimum threshold 0.35), and abstention spike rate (threshold 35 percent). "
+        },
+        {
+          "chunk_id": "w8d1_retraining_playbook.txt#c1_9f75e7b4",
+          "source": "w8d1_retraining_playbook.txt",
+          "score": 0.731,
+          "snippet": "Retraining triggers fire automatically when 5xx error rates cross 5 percent, p95 latency stays above 2500 ms across rolling windows, or mean similarity drifts below 0.35."
+        }
+      ],
+      "backend": "ollama:nomic-embed-text+ollama:llama3.2:3b",
+      "latency_ms": 1013.23
+    },
+    {
+      "question": "How does the W8D1 CI/CD pipeline authenticate to GitHub Container Registry?",
+      "answer": "Insufficient evidence in retrieved context.",
+      "abstained": true,
+      "top_similarity": 0.6379,
+      "citations": [
+        {
+          "chunk_id": "w8d1_docker_cicd_spec.txt#c1_c9fc1faa",
+          "source": "w8d1_docker_cicd_spec.txt",
+          "score": 0.6379,
+          "snippet": "Container builds run lint with ruff, unit and API tests with pytest, build a python:3.11-slim FastAPI image, and push to GitHub Container Registry (ghcr.io) using short-lived GITHUB_TOKEN permissions with zero hardcoded "
+        },
+        {
+          "chunk_id": "w8d1_production_rag_guide.txt#c1_73cc5570",
+          "source": "w8d1_production_rag_guide.txt",
+          "score": 0.4591,
+          "snippet": "Production RAG APIs track p95 request latency (threshold 2500 ms), HTTP 5xx error rate (threshold 5 percent), retrieval cosine similarity drift (minimum threshold 0.35), and abstention spike rate (threshold 35 percent). "
+        }
+      ],
+      "backend": "ollama:nomic-embed-text+ollama:llama3.2:3b",
+      "latency_ms": 314.42
+    },
+    {
+      "question": "What retraining triggers exist in the retraining playbook?",
+      "answer": "According to the context, the retraining triggers that exist in the retraining playbook are:\n\n1. When 5xx error rates cross 5 percent.\n2. When p95 latency stays above 2500 ms across rolling windows.\n3. When mean similarity drifts below 0.35.",
+      "abstained": false,
+      "top_similarity": 0.6874,
+      "citations": [
+        {
+          "chunk_id": "w8d1_retraining_playbook.txt#c1_9f75e7b4",
+          "source": "w8d1_retraining_playbook.txt",
+          "score": 0.6874,
+          "snippet": "Retraining triggers fire automatically when 5xx error rates cross 5 percent, p95 latency stays above 2500 ms across rolling windows, or mean similarity drifts below 0.35."
+        },
+        {
+          "chunk_id": "w8d1_production_rag_guide.txt#c1_73cc5570",
+          "source": "w8d1_production_rag_guide.txt",
+          "score": 0.528,
+          "snippet": "Production RAG APIs track p95 request latency (threshold 2500 ms), HTTP 5xx error rate (threshold 5 percent), retrieval cosine similarity drift (minimum threshold 0.35), and abstention spike rate (threshold 35 percent). "
+        }
+      ],
+      "backend": "ollama:nomic-embed-text+ollama:llama3.2:3b",
+      "latency_ms": 956.75
+    },
+    {
+      "question": "What was the quarterly office coffee expenditure in Osaka?",
+      "answer": "Insufficient evidence in retrieved context.",
+      "abstained": true,
+      "top_similarity": 0.4158,
+      "citations": [
+        {
+          "chunk_id": "w8d1_production_rag_guide.txt#c1_73cc5570",
+          "source": "w8d1_production_rag_guide.txt",
+          "score": 0.4158,
+          "snippet": "Production RAG APIs track p95 request latency (threshold 2500 ms), HTTP 5xx error rate (threshold 5 percent), retrieval cosine similarity drift (minimum threshold 0.35), and abstention spike rate (threshold 35 percent). "
+        },
+        {
+          "chunk_id": "w8d1_retraining_playbook.txt#c1_9f75e7b4",
+          "source": "w8d1_retraining_playbook.txt",
+          "score": 0.3662,
+          "snippet": "Retraining triggers fire automatically when 5xx error rates cross 5 percent, p95 latency stays above 2500 ms across rolling windows, or mean similarity drifts below 0.35."
+        }
+      ],
+      "backend": "ollama:nomic-embed-text+ollama:llama3.2:3b",
+      "latency_ms": 267.01
+    }
+  ],
+  "metrics": {
+    "requests_total": 6,
+    "errors_4xx": 0,
+    "errors_5xx": 0,
+    "error_5xx_rate": 0.0,
+    "queries_total": 4,
+    "abstentions_total": 2,
+    "abstention_rate": 0.5,
+    "mean_latency_ms": 458.42,
+    "p50_latency_ms": 291.76,
+    "p95_latency_ms": 1000.69,
+    "mean_top_similarity": 0.6345,
+    "thresholds": {
+      "max_p95_latency_ms": 2500.0,
+      "max_5xx_error_rate": 0.05,
+      "max_abstention_rate": 0.35,
+      "min_mean_similarity": 0.35,
+      "min_eval_samples_for_rate_alerts": 5
+    },
+    "alerts": [],
+    "retraining_triggers": {
+      "reindex_recommended": false,
+      "reasons": []
+    },
+    "indexed_chunks": 3
+  }
+}
