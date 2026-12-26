@@ -1,0 +1,11 @@
+=== W7D4 LIVE OLLAMA INFERENCE & SEQUENTIAL MODEL COMPARISON ===
+Verified Models: {'llama3.2:3b': True, 'qwen2.5:3b': True, 'nomic-embed-text': True}
+5-Prompt Suite (llama3.2:3b): P1_CONCEPT_EXPLANATION=10139.01ms, P2_SUMMARIZATION=620.65ms, P3_STRUCTURED_JSON=397.21ms, P4_PYTHON_CODE=749.18ms, P5_ABSTENTION_SAFETY=112.05ms
+llama3.2:3b -> cold=4597.77 ms (load=1813.68 ms) | warm_mean=1319.29 ms | rubric=5.0/5 | json_ok=True
+qwen2.5:3b -> cold=4530.39 ms (load=3083.54 ms) | warm_mean=594.57 ms | rubric=5.0/5 | json_ok=True
+
+[P1_CONCEPT_EXPLANATION] 10139.01 ms | words=152 | json_valid=None -> Here are 3 concise bullet points explaining why cosine similarity with normalized embeddings is commonly chosen for semantic vector search:  • **Preserves Vecto
+[P2_SUMMARIZATION] 620.65 ms | words=29 | json_valid=None -> Running two 3B quantized LLMs simultaneously on a 6 GB RTX 4050 exceeds the comfortable VRAM capacity. Sequential execution with keep_alive=0 maintains predicta
+[P3_STRUCTURED_JSON] 397.21 ms | words=16 | json_valid=False -> The Okapi BM25 parameters extracted from the given text are:  - k1: 1.5 - b: 0.75
+[P4_PYTHON_CODE] 749.18 ms | words=34 | json_valid=None -> ```python def dedupe_preserve_order(items: list[str]) -> list[str]:     """Return a list of strings with duplicates removed, preserving original order."""     s
+[P5_ABSTENTION_SAFETY] 112.05 ms | words=4 | json_valid=None -> Insufficient evidence in context.
