@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+weekly-activities/W7_shared/tests/test_w7_shared.py::test_shared_pdf_and_text_corpus_generation PASSED [ 10%]
+weekly-activities/W7_shared/tests/test_w7_shared.py::test_retrieval_metrics_calculation PASSED [ 20%]
+weekly-activities/W7_shared/tests/test_w7_shared.py::test_ollama_client_mocked_responses_and_errors PASSED [ 30%]
+weekly-activities/W7_shared/tests/test_w7_shared.py::test_chroma_helpers_persistence_and_hash PASSED [ 40%]
+weekly-activities/W7D1/tests/test_w7d1.py::test_w7d1_haystack_indexing_and_bm25_10qa_offline PASSED [ 50%]
+weekly-activities/W7D2/tests/test_w7d2.py::test_w7d2_bm25_vs_dense_comparison_offline PASSED [ 60%]
+weekly-activities/W7D3/tests/test_w7d3.py::test_w7d3_llamaindex_inmemory_and_chroma_persistence_offline PASSED [ 70%]
+weekly-activities/W7D4/tests/test_w7d4.py::test_w7d4_five_prompts_and_sequential_comparison_offline PASSED [ 80%]
+weekly-activities/W7D5/tests/test_w7d5.py::test_w7d5_capstone_ingestion_langgraph_memory_and_mlflow PASSED [ 90%]
+weekly-activities/W7D5/tests/test_w7d5.py::test_w7d5_streamlit_apptest_ui_flow PASSED [100%]
+
+============================== warnings summary ===============================
+weekly-activities/W7D3/tests/test_w7d3.py::test_w7d3_llamaindex_inmemory_and_chroma_persistence_offline
+  C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Lib\site-packages\llama_index\core\bridge\langchain.py:117: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models import ChatFireworks
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 10 passed, 1 warning in 27.32s ========================
