@@ -30,3 +30,13 @@ cd weekly-activities
 
 - **Test Result (`evidence/02_w7d2_pytest.txt`):** `1 passed` (`FakeDocEmbedder` + `FakeTextEmbedder` offline suite).
 - **Artifacts:** [`src/retrieval_comparison.py`](src/retrieval_comparison.py), [`data/processed/w7d2_per_query_metrics.csv`](data/processed/w7d2_per_query_metrics.csv), [`data/processed/w7d2_comparison_results.json`](data/processed/w7d2_comparison_results.json).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W7D2.html`](evidence/CIA_review_W7D2.html) and [`evidence/CIA_review_W7D2.png`](evidence/CIA_review_W7D2.png).
+- **Verified Automated Suite:** `1 passed` (`W7 10/10` total across Week 7).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W7D2_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W7D2_CIA_review_requests.md`).
