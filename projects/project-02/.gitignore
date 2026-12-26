@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+.venv-wsl/
+venv/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Vector store & local databases
+chroma_db/
+*.sqlite3
+
+# Generated model artifacts & local caches
+.cache/
+.huggingface/
+models/
+*.bin
+*.onnx
+*.pt
+*.pth
+*.safetensors

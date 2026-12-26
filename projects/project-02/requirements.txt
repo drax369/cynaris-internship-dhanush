@@ -1,0 +1,28 @@
+# Core LangChain & RAG stack
+langchain>=1.6.0
+langchain-core>=1.9.4
+langchain-community>=0.4.2
+langchain-chroma
+chromadb>=1.5.9
+
+# Embeddings & Transformers (CUDA 13.2 builds of torch/torchvision installed in .venv-wsl)
+sentence-transformers>=6.3.0
+transformers>=5.27.1
+torch>=2.15.0
+torchvision>=0.29.2
+
+# Groq LLM integration
+groq
+langchain-groq
+
+# API & Configuration
+fastapi
+uvicorn>=0.56.0
+python-dotenv>=1.2.4
+
+# Document loading
+pypdf
+
+# Testing & HTTP client
+pytest
+httpx>=0.29.0

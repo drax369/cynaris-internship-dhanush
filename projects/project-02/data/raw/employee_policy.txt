@@ -1,0 +1,9 @@
+[Fictional Synthetic Test Data — For RAG Pipeline Evaluation Only]
+
+NovaTech Solutions — Employee Leave Policy
+
+This document outlines the fictional employee leave policy for NovaTech Solutions, headquartered in Bengaluru, India. Full-time employees are entitled to 18 annual paid leave days per calendar year for vacations, personal time off, and planned breaks. Annual paid leave accrues proportionally over the year and should be scheduled in coordination with team managers to maintain project coverage.
+
+In addition to annual paid leave, employees receive 10 sick leave days each calendar year to recover from illness, attend medical appointments, or address short-term health needs. Sick leave should be communicated promptly to an employee's direct supervisor as early as possible on the day of absence.
+
+All leave requests—whether for annual paid leave or sick leave—must be submitted through the internal HR portal for tracking and manager approval. This policy text is fictional synthetic test data intended strictly for RAG pipeline verification.
