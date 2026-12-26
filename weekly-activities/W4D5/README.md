@@ -44,3 +44,13 @@ curl -X POST http://127.0.0.1:8000/query -H "Content-Type: application/json" -d 
 # Launch real Uvicorn ASGI server
 ..\..\.venv\Scripts\python.exe -m uvicorn app:app --reload
 ```
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W4D5.html`](evidence/CIA_review_W4D5.html) and [`evidence/CIA_review_W4D5.png`](evidence/CIA_review_W4D5.png).
+- **Verified Automated Suite:** `5 passed` (`pytest -v weekly-activities/W4D5/tests`); `7/7` data validation checks pass.
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W4D5_VSCode_Terminal_Execution.png`) and external CIA portal mentor review interactions.

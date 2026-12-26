@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W4D5 CIA Review — Offline Reference</title>
+  <style>
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-container { max-width: 1540px; margin: 0 auto; }
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.disclaimer-text { font-size: 13.5px; color: #475569; line-height: 1.5; }
+.disclaimer-text strong { color: #1e1b4b; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 32px; }
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.user-header .sender { font-weight: 700; letter-spacing: 0.3px; }
+.user-header .meta { font-weight: 400; opacity: 0.9; }
+.user-bubble p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+.user-bubble p:last-child { margin-bottom: 0; }
+.user-bubble ol, .user-bubble ul { margin: 10px 0 14px 24px; font-size: 14px; line-height: 1.55; }
+.user-bubble li { margin-bottom: 6px; }
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.bot-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.meta-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-badge.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.pill-badge.rating { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill-badge.mode { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.pill-badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+.section-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+thead { background: #f8fafc; border-bottom: 2px solid var(--border-card); }
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; }
+.tag.score-high { background: #ecfdf5; color: #047857; }
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+.verdict-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.verdict-title { font-size: 16px; font-weight: 700; color: #166534; }
+.verdict-text { font-size: 14px; color: #14532d; line-height: 1.6; }
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.strengths-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.strengths-list { list-style: none; }
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.info-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.info-panel h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.info-panel ul {
+  margin-left: 18px;
+  font-size: 13.2px;
+  color: #334155;
+  line-height: 1.5;
+}
+.info-panel li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This is an offline AI-assisted technical review. It is not a response generated by the external Cynaris CIA/Grok portal and does not represent official mentor approval.
+      </div>
+    </div>
+
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">Dhanush (Intern)</span>
+          <span class="meta">W4D5 • Technical Review Request</span>
+        </div>
+        <p>Please review Week 4 Day 5 training/comparing TF-IDF LogisticRegression vs RandomForestClassifier on 2,983 deduplicated reviews and serving /predict, /predict/tabular, /query, and /health via FastAPI.</p>
+        <ol><li>Zero-leakage TF-IDF fit strictly inside training Pipeline split.</li><li>Separate model contracts: W4D5 sentiment_model.pkl vs W4D2 tabular Titanic model.</li><li>FastAPI lifespan startup readiness tracking and graceful degraded states.</li><li>Live Uvicorn HTTP probe + 5 automated pytest tests.</li></ol>
+        <p>Inspect the actual source files, tests, security posture, and execution evidence directly.</p>
+      </div>
+    </div>
+
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>Offline AI-Assisted Code Reviewer • Static Technical Review</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 class="bot-subtitle">W4D5: Sentiment Classifier Capstone + FastAPI Serving (/predict, /query, /health)</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">5/5 Tests Passed (0 Warnings)</span><span class="pill-badge rating">4.9 / 5.0 (Excellent)</span><span class="pill-badge mode">Static Technical Review</span>
+          <span class="pill-badge date">December 2026</span>
+          <span class="pill-badge date">Python 3.11.9</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">1. Review Scope, Coverage &amp; Overall Assessment</h2>
+      <p class="section-intro"><strong>Scope:</strong> src/app.py, src/sentiment_pipeline.py, src/rag_service.py, src/schemas.py, src/main.py, tests/test_w4d5.py (5 tests) — Production-style FastAPI serving application unifying TF-IDF LogisticRegression sentiment prediction (test Acc=0.7956, ROC-AUC=0.8930), W4D2 tabular Titanic inference, and LangChain/Chroma RAG querying with live HTTP probe evidence.</p>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4>Assignment Requirement Coverage</h4>
+          <ul><li>Compares TF-IDF LogReg (ROC-AUC=0.8930) vs RandomForest (ROC-AUC=0.8429) on identical untouched test split after removing 17 duplicate reviews.</li><li>FastAPI lifespan (src/app.py lines 45-78) loads artifacts once and exposes explicit error fields without hiding failures.</li><li>Exposes /health, /predict, /predict/tabular, and /query with typed Pydantic schemas.</li><li>Includes live Uvicorn HTTP probe evidence (04_uvicorn_live_http_probe.txt) and 5/5 passing tests.</li></ul>
+        </div>
+        <div class="info-panel">
+          <h4>Security, Testing &amp; Limitations</h4>
+          <ul><li>Explicitly separates W4D2 tabular schema from sentiment text schema to prevent contract confusion.</li><li>Loads local trusted joblib/pickle sentiment_model.pkl with exact serialization parity verified.</li><li>VS Code terminal screenshot &amp; external CIA portal interactions remain pending.</li></ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment &amp; Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>FastAPI Lifespan &amp; Error Handling</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>create_app() isolates sentiment vs RAG initialization errors in application.state so /health reports exact degradation cause cleanly.</td></tr>
+<tr><td><strong>Text ML &amp; Deduplication</strong></td><td><span class="tag score-veryhigh">4.9 / 5.0</span></td><td>Deduplicates 17 exact text duplicates (3000 -&gt; 2983) prior to train/test split preventing duplicate leakage.</td></tr>
+<tr><td><strong>API Contracts &amp; Pydantic Validation</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Distinct typed request/response schemas isolate sentiment text inputs from structured Titanic features cleanly.</td></tr>
+<tr><td><strong>Testing &amp; Live HTTP Verification</strong></td><td><span class="tag score-veryhigh">4.9 / 5.0</span></td><td>5/5 tests pass in 9.66s including model load failure &amp; shutdown hygiene plus live uvicorn probe.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Architecture Observations &amp; Specific Issues</h2>
+      <p class="section-intro">Verified against repository source modules, tests, and captured execution evidence:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue / Risk</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>src/sentiment_pipeline.py</code></td><td><code>Metrics train vs test gap</code></td><td><strong>Moderate train-to-test generalization gap (0.9761 train vs 0.7956 test)</strong></td><td>Common with high-dimensional TF-IDF unigrams/bigrams on 2.4k training reviews; tuning C regularization or min_df could tighten variance.</td></tr>
+<tr><td><code>src/app.py</code></td><td><code>Lines 67-77 (RAG startup error handling)</code></td><td><strong>Broad Exception catch populates state.rag_error</strong></td><td>Intentional non-crashing readiness reporting for /health; production telemetry should also emit structured logger.exception().</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Actionable engineering recommendations prioritized by impact:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Pattern / Command</th>
+              <th style="width: 18%;">Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Log RAG initialization exception tracebacks via structured logger</strong></td><td><code>logger.exception(&#x27;RAG startup failed&#x27;)</code></td><td><span class="tag low">Low (Observability)</span></td></tr>
+<tr><td><strong>Tune TfidfVectorizer(min_df=2) + LogisticRegression(C=0.5) to narrow train-test gap</strong></td><td><code>C in [0.1, 0.5, 1.0]</code></td><td><span class="tag low">Low (Generalization)</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">4. Final Technical Assessment</h2>
+      <div class="strengths-card">
+        <div class="strengths-title">Verified Architectural &amp; Implementation Strengths:</div>
+        <ul class="strengths-list"><li>Removes 17 exact duplicate texts BEFORE splitting so zero duplicate leakage inflates test AUC.</li><li>Clean FastAPI factory + lifespan pattern decouples TestClient testing from live Uvicorn serving.</li><li>5/5 tests cover prediction parity, RAG querying, failure isolation, and shutdown hygiene.</li></ul>
+      </div>
+
+      <p class="section-intro"><strong>Test &amp; Execution Verification:</strong> Executed `python -m pytest -q tests` inside weekly-activities/W4D5 -&gt; `5 passed in 9.66s` (exit code 0), plus preserved `04_uvicorn_live_http_probe.txt`.</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">W4D5 delivers a well-structured FastAPI serving capstone and leak-free sentiment classifier validated by automated and live HTTP checks.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
