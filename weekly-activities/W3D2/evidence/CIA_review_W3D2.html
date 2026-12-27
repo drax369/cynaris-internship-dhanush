@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W3D2 CIA Review — Offline Reference</title>
+  <style>
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-container { max-width: 1540px; margin: 0 auto; }
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.disclaimer-text { font-size: 13.5px; color: #475569; line-height: 1.5; }
+.disclaimer-text strong { color: #1e1b4b; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 32px; }
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.user-header .sender { font-weight: 700; letter-spacing: 0.3px; }
+.user-header .meta { font-weight: 400; opacity: 0.9; }
+.user-bubble p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+.user-bubble p:last-child { margin-bottom: 0; }
+.user-bubble ol, .user-bubble ul { margin: 10px 0 14px 24px; font-size: 14px; line-height: 1.55; }
+.user-bubble li { margin-bottom: 6px; }
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.bot-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.meta-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-badge.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.pill-badge.rating { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill-badge.mode { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.pill-badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+.section-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+thead { background: #f8fafc; border-bottom: 2px solid var(--border-card); }
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; }
+.tag.score-high { background: #ecfdf5; color: #047857; }
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+.verdict-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.verdict-title { font-size: 16px; font-weight: 700; color: #166534; }
+.verdict-text { font-size: 14px; color: #14532d; line-height: 1.6; }
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.strengths-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.strengths-list { list-style: none; }
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.info-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.info-panel h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.info-panel ul {
+  margin-left: 18px;
+  font-size: 13.2px;
+  color: #334155;
+  line-height: 1.5;
+}
+.info-panel li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This is an offline AI-assisted technical review. It is not a response generated by the external Cynaris CIA/Grok portal and does not represent official mentor approval.
+      </div>
+    </div>
+
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">Dhanush (Intern)</span>
+          <span class="meta">W3D2 • Technical Review Request</span>
+        </div>
+        <p>Please review Week 3 Day 2 evaluating Breast Cancer/Iris LogisticRegression exercises and RandomForestClassifier against the W3D1 LogisticRegression Titanic baseline.</p>
+        <ol><li>Parity between W3D1 and W3D2 Titanic stratified split (random_state=42, test_size=0.2).</li><li>Honest interpretation when RandomForest underperforms LogisticRegression on holdout ROC-AUC.</li><li>Top-5 feature importances extraction and results.csv continuity.</li><li>2 pytest tests and validation checks.</li></ol>
+        <p>Inspect the actual source files, tests, security posture, and execution evidence directly.</p>
+      </div>
+    </div>
+
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>Offline AI-Assisted Code Reviewer • Static Technical Review</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 class="bot-subtitle">W3D2: Binary &amp; Multiclass Classification + RandomForest Comparison</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">2/2 Tests Passed (0 Warnings)</span><span class="pill-badge rating">4.8 / 5.0 (Excellent)</span><span class="pill-badge mode">Static Technical Review</span>
+          <span class="pill-badge date">December 2026</span>
+          <span class="pill-badge date">Python 3.11.9</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">1. Review Scope, Coverage &amp; Overall Assessment</h2>
+      <p class="section-intro"><strong>Scope:</strong> src/classification_exercise.py, src/ensemble_classification.py, src/data_validation.py, src/main.py, tests/test_w3d2.py (2 tests) — Honest empirical comparison demonstrating binary (Breast Cancer AUC=0.9954) &amp; multiclass (Iris macro-F1=0.9333) evaluation plus Titanic RandomForest (ROC-AUC=0.8248 vs W3D1 LogisticRegression 0.8465).</p>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4>Assignment Requirement Coverage</h4>
+          <ul><li>Breast Cancer binary &amp; Iris multiclass LogisticRegression metrics + confusion matrices.</li><li>RandomForestClassifier(n_estimators=200) evaluated on exact W3D1 Titanic split.</li><li>Explicit baseline comparison delta logged cleanly (roc_auc_delta=-0.0217, accuracy_delta=-0.0335).</li><li>Top 5 feature importances extracted cleanly with transformed feature names.</li></ul>
+        </div>
+        <div class="info-panel">
+          <h4>Security, Testing &amp; Limitations</h4>
+          <ul><li>Depends sequentially on sibling W3D1/models/results.csv (guarded via explicit FileNotFoundError at line 42-43).</li><li>Genuine W3D2_VSCode_Terminal_Execution.png preserved in evidence/.</li><li>External CIA portal mentor interactions remain pending.</li></ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment &amp; Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Experimental Fairness</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Uses identical test_size=0.2, random_state=42, and stratified target split as W3D1 for apples-to-apples comparison.</td></tr>
+<tr><td><strong>Scientific Honesty</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Records negative delta (-0.0217 ROC-AUC) transparently rather than tuning on test data to make RandomForest look better.</td></tr>
+<tr><td><strong>Code &amp; Dependency Coupling</strong></td><td><span class="tag score-high">4.6 / 5.0</span></td><td>Requires W3D1/models/results.csv on disk unless custom w3d1_results_path is supplied in tests.</td></tr>
+<tr><td><strong>Testing &amp; Reproducibility</strong></td><td><span class="tag score-high">4.8 / 5.0</span></td><td>2 pytest tests pass cleanly in 5.42s with 0 warnings.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Architecture Observations &amp; Specific Issues</h2>
+      <p class="section-intro">Verified against repository source modules, tests, and captured execution evidence:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue / Risk</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>src/ensemble_classification.py</code></td><td><code>Lines 39-43 (run_random_forest_project)</code></td><td><strong>Cross-day disk dependency on W3D1/models/results.csv</strong></td><td>Clear FileNotFoundError is raised if W3D1 artifacts are absent; parameterization via w3d1_results_path mitigates test isolation cleanly.</td></tr>
+<tr><td><code>src/ensemble_classification.py</code></td><td><code>Line 57 (RandomForestClassifier)</code></td><td><strong>Default unconstrained max_depth on 712-row dataset</strong></td><td>Unbounded tree depth overfits noisy Titanic numeric features relative to regularized LogisticRegression, explaining the -0.0217 ROC-AUC drop.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Actionable engineering recommendations prioritized by impact:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Pattern / Command</th>
+              <th style="width: 18%;">Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Evaluate depth-bounded RF (max_depth=6, min_samples_leaf=4) via CV</strong></td><td><code>RandomForestClassifier(max_depth=6, min_samples_leaf=4)</code></td><td><span class="tag low">Low (Model Quality)</span></td></tr>
+<tr><td><strong>Check W3D1 baseline hash before appending cumulative results.csv</strong></td><td><code>dedupe_results_by_model_and_metric(df)</code></td><td><span class="tag low">Low (Data Hygiene)</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">4. Final Technical Assessment</h2>
+      <div class="strengths-card">
+        <div class="strengths-title">Verified Architectural &amp; Implementation Strengths:</div>
+        <ul class="strengths-list"><li>Honest negative delta reporting showing linear separability on engineered Titanic predictors beats unpruned RF.</li><li>Testable signature accepting w3d1_results_path override for isolated pytest runs.</li><li>Zero pytest warnings and preserved VS Code terminal execution screenshot.</li></ul>
+      </div>
+
+      <p class="section-intro"><strong>Test &amp; Execution Verification:</strong> Executed `python -m pytest -q tests` inside weekly-activities/W3D2 -&gt; `2 passed in 5.42s` (0 warnings, exit code 0).</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">W3D2 executes clean multiclass/binary evaluations and an unbiased RandomForest comparison backed by 2 passing tests.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
