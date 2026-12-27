@@ -109,3 +109,14 @@ python -m pytest -v
 
 - All features derive from a small `n = 80` synthetic dataset whose additive linear target structure limits generalization claims.
 - `prep_intensity_score` (`r = +0.9239`) is a linear combination of `study_hrs` and `midterm`, so downstream regularized/linear models must account for collinearity (handled via scaling & cross-validation in `W2D4`).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W2D3.html`](evidence/CIA_review_W2D3.html) and [`evidence/CIA_review_W2D3.png`](evidence/CIA_review_W2D3.png).
+- **Verified Automated Suite:** `7 passed, 2 warnings` (`pytest -v weekly-activities/W2D3/tests`); `6/6` data validation checks pass.
+- **Captured Screenshots:** [`W2D3_01_pipeline_execution.png`](evidence/W2D3_01_pipeline_execution.png), [`W2D3_02_data_validation.png`](evidence/W2D3_02_data_validation.png), [`W2D3_03_pytest_results.png`](evidence/W2D3_03_pytest_results.png).
+- **Pending External Action:** Live external CIA portal submissions (`evidence/CIA_review_requests.md`).
