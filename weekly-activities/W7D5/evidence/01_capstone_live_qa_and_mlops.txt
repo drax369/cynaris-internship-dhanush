@@ -1,0 +1,37 @@
+=== W7D5 LIVE MULTI-DOCUMENT RAG CAPSTONE EXECUTION ===
+Ingestion #1: added=20, skipped=0, total=20, time=609.07 ms
+Ingestion #2 (Dup Guard): added=0, skipped=20
+LlamaIndex Chroma Interop: {'collection_name': 'w7d5_capstone_docs', 'persisted_vectors': 20, 'vector_store_class': 'ChromaVectorStore'}
+Diagnostics: {'total_queries': 4.0, 'answered_count': 2.0, 'abstained_count': 2.0, 'citation_rate': 1.0, 'abstention_rate': 0.5, 'mean_retrieval_ms': 21.53, 'mean_generation_ms': 1582.46}
+Ragas Evaluation: {'status': 'completed', 'rows_evaluated': 2, 'scores': {'faithfulness': 0.6667, 'answer_relevancy': None}}
+MLflow Run ID: 7f3e178f20f84a30837e12a61d6a2071
+
+[Turn 1] abstained=False | ret=19.09ms | gen=2309.03ms | Q=What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01?
+  Effective Query: What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01?
+  Answer: According to the retrieved context, the following parameters are defined in Document 01:
+
+1. chunk_size: 450 characters
+2. chunk_overlap: 75 characters
+3. ef_construction: 200
+[Turn 2] abstained=False | ret=18.03ms | gen=1185.39ms | Q=Which metadata keys does that guide require alongside those parameters?
+  Effective Query: What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01? Which metadata keys does that guide require alongside those parameters?
+  Answer: According to the retrieved context, Document 01 requires the following metadata keys alongside the chunk_size and chunk_overlap parameters:
+
+1. doc_id
+2. source
+3. page_number
+4. topic
+
+These metadata keys are mentioned in [Source: 01_rag_chunking_and_indexing.pdf, p.2, chunk:64118f22b4fb_p2_c1_d814916e].
+[Turn 3] abstained=True | ret=17.6ms | gen=2533.01ms | Q=Compare sequential VRAM safety in Guide 03 with LlamaIndex disk reload persistence in Guide 04.
+  Effective Query: Compare sequential VRAM safety in Guide 03 with LlamaIndex disk reload persistence in Guide 04.
+  Answer: According to the retrieved context, Guide 03 (Local LLM Quantization and 6 GB VRAM Constraints) and Guide 04 (LlamaIndex Indexing and ChromaDB Persistence) have different VRAM requirements for sequential model execution.
+
+In Guide 03, the NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM, and quantized Q4_K_M checkpoints require approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.
+
+In contrast, Guide 04 does not explicitly mention VRAM requirements for sequential model execution. However, it does mention ChromaVectorStore and PersistentClient, which are used for storing and reloading data. The retrieved context does not provide information on the VRAM requirements for these components.
+
+Therefore, the answer is: Insufficient evidence in retrieved context.
+[Turn 4] abstained=True | ret=31.38ms | gen=302.42ms | Q=What was the Q3 server electricity bill in Tokyo?
+  Effective Query: What was the Q3 server electricity bill in Tokyo?
+  Answer: Insufficient evidence in retrieved context.

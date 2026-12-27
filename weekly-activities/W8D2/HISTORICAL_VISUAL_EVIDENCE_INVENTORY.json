@@ -1,0 +1,2843 @@
+{
+  "repository": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main",
+  "branch": "feat/aiml-W8-dhanush",
+  "totals": {
+    "days_audited": 34,
+    "cia_preexisting_verified": 7,
+    "cia_generated_synced": 27,
+    "vscode_generated": 84,
+    "genuine_screenshots_preserved": 23,
+    "application_specific_verified": 52,
+    "streamlit_live_captured": 4,
+    "failed_validations": 0
+  },
+  "failed_items": [],
+  "days": [
+    {
+      "day": "W2D1",
+      "total_visual_and_html_artifacts": 16,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W2D1.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15884,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W2D1.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2524,
+          "bytes": 408137,
+          "pixel_std": 45.18,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/feature_selection_scores.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3549,
+          "height": 2067,
+          "bytes": 243524,
+          "pixel_std": 48.32,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/minmax_scaler_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3869,
+          "height": 2658,
+          "bytes": 421023,
+          "pixel_std": 54.12,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/original_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3869,
+          "height": 2658,
+          "bytes": 428182,
+          "pixel_std": 54.43,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/robust_scaler_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3869,
+          "height": 2658,
+          "bytes": 410856,
+          "pixel_std": 54.45,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/scaling_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4170,
+          "height": 2657,
+          "bytes": 249520,
+          "pixel_std": 43.71,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/selected_features.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4469,
+          "height": 2657,
+          "bytes": 707516,
+          "pixel_std": 42.84,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/standard_scaler_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3869,
+          "height": 2658,
+          "bytes": 391776,
+          "pixel_std": 54.3,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W2D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 192498,
+          "pixel_std": 29.77,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_pipeline_execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1125,
+          "height": 967,
+          "bytes": 95198,
+          "pixel_std": 36.96,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_pipeline_execution_final.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1233,
+          "height": 902,
+          "bytes": 128763,
+          "pixel_std": 43.8,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_pytest_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1210,
+          "height": 956,
+          "bytes": 113449,
+          "pixel_std": 39.15,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_pytest_results_final.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1211,
+          "height": 937,
+          "bytes": 162491,
+          "pixel_std": 47.33,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_validation_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1206,
+          "height": 916,
+          "bytes": 114756,
+          "pixel_std": 42.05,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D1_validation_results_final.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1202,
+          "height": 931,
+          "bytes": 124853,
+          "pixel_std": 41.53,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": []
+    },
+    {
+      "day": "W2D2",
+      "total_visual_and_html_artifacts": 8,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W2D2.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15225,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W2D2.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2469,
+          "bytes": 383183,
+          "pixel_std": 43.87,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/imputation_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4177,
+          "height": 1719,
+          "bytes": 237124,
+          "pixel_std": 67.89,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/missingness_before_after.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4191,
+          "height": 1778,
+          "bytes": 349342,
+          "pixel_std": 41.26,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W2D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 182425,
+          "pixel_std": 27.94,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D2_01_pipeline_execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1220,
+          "height": 893,
+          "bytes": 84745,
+          "pixel_std": 35.54,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D2_02_data_validation.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1191,
+          "height": 372,
+          "bytes": 52736,
+          "pixel_std": 46.57,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D2_03_pytest_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1206,
+          "height": 546,
+          "bytes": 79832,
+          "pixel_std": 44.1,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W2D3",
+      "total_visual_and_html_artifacts": 9,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W2D3.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15026,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W2D3.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2395,
+          "bytes": 389153,
+          "pixel_std": 42.66,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/correlation_before_after.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3584,
+          "height": 1920,
+          "bytes": 196291,
+          "pixel_std": 52.13,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/engineered_distributions.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3873,
+          "height": 2660,
+          "bytes": 413417,
+          "pixel_std": 49.42,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/feature_target_relationships.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3875,
+          "height": 2660,
+          "bytes": 663945,
+          "pixel_std": 42.11,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W2D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 224490,
+          "pixel_std": 30.04,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D3_01_pipeline_execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1203,
+          "height": 676,
+          "bytes": 78594,
+          "pixel_std": 40.19,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D3_02_data_validation.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1210,
+          "height": 371,
+          "bytes": 53794,
+          "pixel_std": 46.41,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D3_03_pytest_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1217,
+          "height": 652,
+          "bytes": 93723,
+          "pixel_std": 45.39,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W2D4",
+      "total_visual_and_html_artifacts": 10,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W2D4.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15023,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W2D4.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2417,
+          "bytes": 380584,
+          "pixel_std": 45.42,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/cv_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2973,
+          "height": 1620,
+          "bytes": 127206,
+          "pixel_std": 82.37,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/distributions_before_after.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 3883,
+          "height": 2514,
+          "bytes": 672510,
+          "pixel_std": 38.75,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/scaling_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4476,
+          "height": 2810,
+          "bytes": 324936,
+          "pixel_std": 41.99,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W2D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 172726,
+          "pixel_std": 28.02,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D4_01_pipeline_execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1226,
+          "height": 693,
+          "bytes": 94804,
+          "pixel_std": 43.44,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D4_02_data_validation.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1222,
+          "height": 395,
+          "bytes": 58028,
+          "pixel_std": 46.14,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D4_03_pytest_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1215,
+          "height": 566,
+          "bytes": 75615,
+          "pixel_std": 43.64,
+          "error": null
+        },
+        {
+          "path": "docs/scaling_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4476,
+          "height": 2810,
+          "bytes": 324936,
+          "pixel_std": 41.99,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W2D5",
+      "total_visual_and_html_artifacts": 9,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W2D5.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15246,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W2D5.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2417,
+          "bytes": 389402,
+          "pixel_std": 45.47,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/titanic_engineered_features.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2228,
+          "height": 696,
+          "bytes": 80807,
+          "pixel_std": 60.37,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/titanic_missingness_profile.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1932,
+          "height": 726,
+          "bytes": 94068,
+          "pixel_std": 47.93,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/titanic_numeric_scaling_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2079,
+          "height": 730,
+          "bytes": 85681,
+          "pixel_std": 30.28,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W2D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 166539,
+          "pixel_std": 27.93,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D5_01_pipeline_execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1213,
+          "height": 481,
+          "bytes": 71071,
+          "pixel_std": 46.94,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D5_02_data_validation.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1203,
+          "height": 380,
+          "bytes": 55338,
+          "pixel_std": 46.67,
+          "error": null
+        },
+        {
+          "path": "evidence/W2D5_03_pytest_results.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1212,
+          "height": 738,
+          "bytes": 106766,
+          "pixel_std": 45.03,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W3D1",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W3D1.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15039,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W3D1.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2394,
+          "bytes": 392340,
+          "pixel_std": 43.02,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d1_predicted_vs_actual.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1029,
+          "height": 801,
+          "bytes": 67804,
+          "pixel_std": 26.39,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d1_residuals_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2227,
+          "height": 651,
+          "bytes": 101188,
+          "pixel_std": 27.99,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W3D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 178759,
+          "pixel_std": 28.01,
+          "error": null
+        },
+        {
+          "path": "evidence/W3D1_VSCode_Terminal_Execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1203,
+          "height": 885,
+          "bytes": 90425,
+          "pixel_std": 39.55,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W3D2",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W3D2.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15020,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W3D2.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2393,
+          "bytes": 395255,
+          "pixel_std": 42.71,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d2_confusion_matrices.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1704,
+          "height": 704,
+          "bytes": 60293,
+          "pixel_std": 84.91,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d2_sigmoid_and_boundaries.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1934,
+          "height": 734,
+          "bytes": 139908,
+          "pixel_std": 41.88,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W3D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 179689,
+          "pixel_std": 28.35,
+          "error": null
+        },
+        {
+          "path": "evidence/W3D2_VSCode_Terminal_Execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1188,
+          "height": 868,
+          "bytes": 83267,
+          "pixel_std": 39.12,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W3D3",
+      "total_visual_and_html_artifacts": 7,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W3D3.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14790,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W3D3.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2321,
+          "bytes": 355462,
+          "pixel_std": 44.32,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d3_impurity_and_overfitting.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1928,
+          "height": 696,
+          "bytes": 127917,
+          "pixel_std": 29.33,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d3_sample_tree.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2376,
+          "height": 1101,
+          "bytes": 169112,
+          "pixel_std": 34.44,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W3D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 174832,
+          "pixel_std": 28.03,
+          "error": null
+        },
+        {
+          "path": "evidence/W3D3_VSCode_Terminal_Execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1188,
+          "height": 847,
+          "bytes": 82073,
+          "pixel_std": 39.2,
+          "error": null
+        },
+        {
+          "path": "models/feature_importances.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1341,
+          "height": 801,
+          "bytes": 65011,
+          "pixel_std": 42.75,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W3D4",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W3D4.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15449,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W3D4.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2496,
+          "bytes": 406885,
+          "pixel_std": 45.25,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d4_svm_knn_scaling_impact.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1934,
+          "height": 704,
+          "bytes": 94397,
+          "pixel_std": 68.67,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W3D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 168644,
+          "pixel_std": 28.3,
+          "error": null
+        },
+        {
+          "path": "evidence/W3D4_VSCode_Terminal_Execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1200,
+          "height": 866,
+          "bytes": 90281,
+          "pixel_std": 40.09,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W3D5",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W3D5.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15006,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W3D5.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2392,
+          "bytes": 390564,
+          "pixel_std": 43.48,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w3d5_tuned_vs_untuned.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1931,
+          "height": 698,
+          "bytes": 110984,
+          "pixel_std": 65.03,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W3D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 166614,
+          "pixel_std": 27.68,
+          "error": null
+        },
+        {
+          "path": "evidence/W3D5_VSCode_Terminal_Execution.png",
+          "category": "genuine_preserved_screenshot",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1202,
+          "height": 858,
+          "bytes": 78300,
+          "pixel_std": 37.94,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D1",
+      "total_visual_and_html_artifacts": 8,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D1.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15059,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D1.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2455,
+          "bytes": 389483,
+          "pixel_std": 45.12,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/learning_curve.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1929,
+          "height": 726,
+          "bytes": 145593,
+          "pixel_std": 28.68,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w4d1_cv_metrics_and_curves.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2226,
+          "height": 666,
+          "bytes": 115277,
+          "pixel_std": 42.92,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 152581,
+          "pixel_std": 25.92,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 160831,
+          "pixel_std": 29.49,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 191356,
+          "pixel_std": 31.93,
+          "error": null
+        },
+        {
+          "path": "models/learning_curve.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1929,
+          "height": 726,
+          "bytes": 145593,
+          "pixel_std": 28.68,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D2",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D2.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15212,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D2.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2456,
+          "bytes": 392553,
+          "pixel_std": 45.2,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/w4d2_tuning_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1930,
+          "height": 696,
+          "bytes": 129874,
+          "pixel_std": 53.88,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 162473,
+          "pixel_std": 27.31,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 166164,
+          "pixel_std": 29.44,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 224949,
+          "pixel_std": 35.04,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D3",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D3.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15144,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D3.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2416,
+          "bytes": 396158,
+          "pixel_std": 45.5,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 188190,
+          "pixel_std": 28.76,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 178226,
+          "pixel_std": 31.01,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 194189,
+          "pixel_std": 32.11,
+          "error": null
+        },
+        {
+          "path": "docs/confusion_matrix.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 942,
+          "height": 786,
+          "bytes": 69581,
+          "pixel_std": 73.61,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D4",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D4.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14957,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D4.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2437,
+          "bytes": 387076,
+          "pixel_std": 45.17,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 167464,
+          "pixel_std": 27.11,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 178644,
+          "pixel_std": 30.4,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 159532,
+          "pixel_std": 29.58,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D5",
+      "total_visual_and_html_artifacts": 9,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D5.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15372,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D5.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2436,
+          "bytes": 394211,
+          "pixel_std": 45.56,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/sentiment_confusion_matrix.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1771,
+          "height": 703,
+          "bytes": 79074,
+          "pixel_std": 96.67,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/sentiment_roc_curve.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1064,
+          "height": 764,
+          "bytes": 75767,
+          "pixel_std": 39.09,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 162358,
+          "pixel_std": 26.98,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 174531,
+          "pixel_std": 30.31,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 190138,
+          "pixel_std": 31.33,
+          "error": null
+        },
+        {
+          "path": "docs/sentiment_confusion_matrix.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1771,
+          "height": 703,
+          "bytes": 79074,
+          "pixel_std": 96.67,
+          "error": null
+        },
+        {
+          "path": "docs/sentiment_roc_curve.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1064,
+          "height": 764,
+          "bytes": 75767,
+          "pixel_std": 39.09,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W4D6",
+      "total_visual_and_html_artifacts": 10,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W4D6.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 15492,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W4D6.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2435,
+          "bytes": 401980,
+          "pixel_std": 45.63,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/fairness_before_after_metrics.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1666,
+          "height": 665,
+          "bytes": 89692,
+          "pixel_std": 66.96,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/fairness_vs_utility_tradeoff.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1666,
+          "height": 665,
+          "bytes": 85012,
+          "pixel_std": 76.74,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/shap_feature_importance_bar.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1430,
+          "height": 854,
+          "bytes": 89350,
+          "pixel_std": 70.72,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/shap_local_waterfall.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1575,
+          "height": 1058,
+          "bytes": 119817,
+          "pixel_std": 47.21,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/shap_summary_beeswarm.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1269,
+          "height": 1131,
+          "bytes": 104787,
+          "pixel_std": 36.81,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W4D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 167665,
+          "pixel_std": 27.5,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W4D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 243568,
+          "pixel_std": 33.43,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W4D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 189193,
+          "pixel_std": 31.26,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D1",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D1.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14769,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D1.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2392,
+          "bytes": 380283,
+          "pixel_std": 43.33,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 150758,
+          "pixel_std": 25.59,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 249094,
+          "pixel_std": 38.22,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 155002,
+          "pixel_std": 28.17,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D2",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D2.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14774,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D2.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2321,
+          "bytes": 380420,
+          "pixel_std": 43.41,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 175260,
+          "pixel_std": 26.91,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 223141,
+          "pixel_std": 36.07,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1269,
+          "bytes": 224485,
+          "pixel_std": 35.64,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D3",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D3.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14887,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D3.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2418,
+          "bytes": 386408,
+          "pixel_std": 45.32,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 175532,
+          "pixel_std": 27.72,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1344,
+          "bytes": 227438,
+          "pixel_std": 33.81,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1458,
+          "bytes": 204969,
+          "pixel_std": 29.83,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D4",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D4.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14582,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D4.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2362,
+          "bytes": 370894,
+          "pixel_std": 45.59,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 180323,
+          "pixel_std": 27.65,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1363,
+          "bytes": 182776,
+          "pixel_std": 29.45,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1458,
+          "bytes": 185733,
+          "pixel_std": 28.3,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D5",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D5.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14532,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D5.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2344,
+          "bytes": 369521,
+          "pixel_std": 45.73,
+          "error": null
+        },
+        {
+          "path": "evidence/Streamlit_UI_W5D5.png",
+          "category": "streamlit_live_capture",
+          "origin": "captured (live Streamlit Chromium CDP)",
+          "valid": true,
+          "width": 1600,
+          "height": 1124,
+          "bytes": 75854,
+          "pixel_std": 20.84,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 203652,
+          "pixel_std": 29.6,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 290762,
+          "pixel_std": 40.06,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1439,
+          "bytes": 178926,
+          "pixel_std": 27.97,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W5D6",
+      "total_visual_and_html_artifacts": 8,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W5D6.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14983,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W5D6.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2382,
+          "bytes": 384982,
+          "pixel_std": 45.81,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/cost_optimization_dashboard.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1316,
+          "height": 658,
+          "bytes": 81673,
+          "pixel_std": 40.04,
+          "error": null
+        },
+        {
+          "path": "evidence/plots/semantic_cache_and_compression.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1601,
+          "height": 630,
+          "bytes": 70108,
+          "pixel_std": 81.93,
+          "error": null
+        },
+        {
+          "path": "evidence/Streamlit_UI_W5D6.png",
+          "category": "streamlit_live_capture",
+          "origin": "captured (live Streamlit Chromium CDP)",
+          "valid": true,
+          "width": 1440,
+          "height": 1124,
+          "bytes": 130188,
+          "pixel_std": 46.85,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W5D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 165439,
+          "pixel_std": 26.43,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W5D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 185287,
+          "pixel_std": 31.51,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W5D6.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 194812,
+          "pixel_std": 31.84,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)",
+        "W5D6/evidence/01..05.txt logs live on feat/aiml-W5-dhanush rather than feat/aiml-W8-dhanush; W5D6 runtime metrics read from reports/ & live read-only pytest"
+      ]
+    },
+    {
+      "day": "W6D1",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W6D1.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14666,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W6D1.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2397,
+          "bytes": 374752,
+          "pixel_std": 45.26,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W6D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 156246,
+          "pixel_std": 26.71,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W6D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1363,
+          "bytes": 261828,
+          "pixel_std": 35.96,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W6D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 263470,
+          "pixel_std": 39.08,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W6D2",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W6D2.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14584,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W6D2.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2321,
+          "bytes": 370400,
+          "pixel_std": 41.93,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W6D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 160912,
+          "pixel_std": 26.12,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W6D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1382,
+          "bytes": 164610,
+          "pixel_std": 27.52,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W6D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 240083,
+          "pixel_std": 36.01,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W6D3",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W6D3.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14639,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W6D3.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2364,
+          "bytes": 374211,
+          "pixel_std": 45.58,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W6D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 207333,
+          "pixel_std": 29.05,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W6D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1420,
+          "bytes": 202591,
+          "pixel_std": 29.81,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W6D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 275220,
+          "pixel_std": 38.69,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W6D4",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W6D4.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14502,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W6D4.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 380101,
+          "pixel_std": 42.62,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W6D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 197674,
+          "pixel_std": 28.95,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W6D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1363,
+          "bytes": 231702,
+          "pixel_std": 33.44,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W6D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1458,
+          "bytes": 190292,
+          "pixel_std": 28.93,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W6D5",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W6D5.html",
+          "category": "cia_review_html",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "bytes": 14532,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W6D5.png",
+          "category": "cia_review_png",
+          "origin": "generated (synced from existing review specs)",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 366693,
+          "pixel_std": 41.09,
+          "error": null
+        },
+        {
+          "path": "evidence/Streamlit_UI_W6D5.png",
+          "category": "streamlit_live_capture",
+          "origin": "captured (live Streamlit Chromium CDP)",
+          "valid": true,
+          "width": 1440,
+          "height": 1124,
+          "bytes": 179653,
+          "pixel_std": 57.3,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W6D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 173478,
+          "pixel_std": 28.26,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W6D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 214251,
+          "pixel_std": 32.52,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W6D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 273669,
+          "pixel_std": 38.34,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W7D1",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W7D1.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 14849,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W7D1.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2301,
+          "bytes": 388630,
+          "pixel_std": 42.12,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W7D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 201126,
+          "pixel_std": 29.66,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W7D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 150759,
+          "pixel_std": 28.21,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W7D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1420,
+          "bytes": 369106,
+          "pixel_std": 42.26,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W7D2",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W7D2.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 14696,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W7D2.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 382940,
+          "pixel_std": 42.08,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W7D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 197680,
+          "pixel_std": 29.76,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W7D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 153504,
+          "pixel_std": 28.34,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W7D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 257068,
+          "pixel_std": 38.46,
+          "error": null
+        },
+        {
+          "path": "reports/w7d2_bm25_vs_dense_chart.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1725,
+          "height": 660,
+          "bytes": 65423,
+          "pixel_std": 78.52,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W7D3",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W7D3.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 14863,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W7D3.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 385035,
+          "pixel_std": 41.78,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W7D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 189739,
+          "pixel_std": 28.3,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W7D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 190780,
+          "pixel_std": 30.56,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W7D3.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1325,
+          "bytes": 392461,
+          "pixel_std": 45.49,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W7D4",
+      "total_visual_and_html_artifacts": 5,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W7D4.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 15032,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W7D4.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 392866,
+          "pixel_std": 42.62,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W7D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 184752,
+          "pixel_std": 26.93,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W7D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 153729,
+          "pixel_std": 28.51,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W7D4.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 199253,
+          "pixel_std": 32.13,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W7D5",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W7D5.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 15103,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W7D5.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2340,
+          "bytes": 398632,
+          "pixel_std": 42.54,
+          "error": null
+        },
+        {
+          "path": "evidence/Streamlit_UI_W7D5.png",
+          "category": "streamlit_live_capture",
+          "origin": "captured (live Streamlit Chromium CDP)",
+          "valid": true,
+          "width": 1600,
+          "height": 1124,
+          "bytes": 149066,
+          "pixel_std": 47.9,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W7D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 163220,
+          "pixel_std": 27.75,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W7D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 254354,
+          "pixel_std": 35.01,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W7D5.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 269160,
+          "pixel_std": 38.68,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W8D1",
+      "total_visual_and_html_artifacts": 6,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W8D1.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 15169,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W8D1.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2360,
+          "bytes": 399756,
+          "pixel_std": 42.75,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Docker_W8D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1366,
+          "bytes": 213751,
+          "pixel_std": 31.07,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W8D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 158038,
+          "pixel_std": 26.84,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W8D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 174078,
+          "pixel_std": 30.2,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W8D1.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 197451,
+          "pixel_std": 31.9,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    },
+    {
+      "day": "W8D2",
+      "total_visual_and_html_artifacts": 9,
+      "all_valid": true,
+      "artifacts": [
+        {
+          "path": "evidence/CIA_review_W8D2.html",
+          "category": "cia_review_html",
+          "origin": "pre-existing",
+          "valid": true,
+          "bytes": 15758,
+          "has_offline_label": true,
+          "has_reviewer": true,
+          "has_day_id": true
+        },
+        {
+          "path": "evidence/CIA_review_W8D2.png",
+          "category": "cia_review_png",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 1660,
+          "height": 2465,
+          "bytes": 434860,
+          "pixel_std": 46.35,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Implementation_W8D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 190803,
+          "pixel_std": 28.75,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Lint_W8D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 200435,
+          "pixel_std": 32.79,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Pytest_W8D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1240,
+          "bytes": 207878,
+          "pixel_std": 33.34,
+          "error": null
+        },
+        {
+          "path": "evidence/VSCode_Terminal_W8D2.png",
+          "category": "vscode_generated_view",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1439,
+          "bytes": 242672,
+          "pixel_std": 31.69,
+          "error": null
+        },
+        {
+          "path": "evidence/W8D2_Ragas_Tradeoff_Summary.png",
+          "category": "application_summary_generated",
+          "origin": "generated",
+          "valid": true,
+          "width": 1660,
+          "height": 1220,
+          "bytes": 115954,
+          "pixel_std": 30.43,
+          "error": null
+        },
+        {
+          "path": "reports/baseline_vs_optimized_comparison.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 4050,
+          "height": 1620,
+          "bytes": 220552,
+          "pixel_std": 63.29,
+          "error": null
+        },
+        {
+          "path": "reports/ragas_per_question_heatmap.png",
+          "category": "application_plot_or_chart",
+          "origin": "pre-existing",
+          "valid": true,
+          "width": 2850,
+          "height": 1740,
+          "bytes": 208221,
+          "pixel_std": 72.18,
+          "error": null
+        }
+      ],
+      "unproducible_external_items": [
+        "Native desktop OS photograph of VS Code window (replaced transparently by VSCode_*_WxDy.png recorded-artifact views)",
+        "External Cynaris CIA/Grok live portal transcript (portal browser session unavailable)"
+      ]
+    }
+  ]
+}

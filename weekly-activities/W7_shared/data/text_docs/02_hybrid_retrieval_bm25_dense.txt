@@ -1,0 +1,20 @@
+Technical Guide 02: Lexical BM25 and Dense Bi-Encoder Retrieval
+Topic: retrieval_comparison
+DocID: doc_02
+
+--- Section / Page 1 ---
+Document 02: BM25 Lexical Matching vs Dense Semantic Embeddings
+1. Okapi BM25 Configuration and Exact Identifier Matching
+Okapi BM25 scores sparse bag-of-words overlap using term-frequency saturation k1 = 1.5
+and length normalization b = 0.75. BM25 excels when queries contain exact codes,
+part numbers, or error strings such as ERR-CHROMA-409 (collection schema mismatch)
+and VEC-DIM-768 (embedding dimension verification failure across store migrations).
+For hybrid ranking, Reciprocal Rank Fusion combines sparse and dense rank lists with rrf_k = 60.
+
+--- Section / Page 2 ---
+2. Dense Vector Embeddings for Paraphrased Queries
+Unlike exact lexical matching, dense bi-encoders such as nomic-embed-text (768 dimensions)
+project text into continuous semantic manifolds. When users phrase questions in everyday
+synonyms without repeating exact documentation jargon, cosine similarity over normalized
+dense vectors bridges the vocabulary gap cleanly. However, rare alphanumeric error codes
+that were underrepresented during pretraining may rank lower under pure dense retrieval.

@@ -1,0 +1,181 @@
+{
+  "baseline_config": {
+    "name": "baseline_coarse",
+    "chunk_size": 1400,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "chunk_count": 10,
+    "duplicates_skipped": 0,
+    "embed_model": "nomic-embed-text",
+    "generation_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b"
+  },
+  "optimized_config": {
+    "name": "optimized_cand_compact_450_k2",
+    "chunk_size": 450,
+    "chunk_overlap": 80,
+    "top_k": 2,
+    "chunk_count": 44,
+    "duplicates_skipped": 0,
+    "embed_model": "nomic-embed-text",
+    "generation_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b"
+  },
+  "lowest_metric_targeted": "faithfulness",
+  "lowest_score_before": 0.4583,
+  "lowest_score_after": 0.4,
+  "lowest_score_delta": -0.0583,
+  "baseline_metrics": {
+    "faithfulness": 0.4583,
+    "answer_relevancy": 0.6232,
+    "context_precision": 0.9233,
+    "context_recall": 0.93
+  },
+  "optimized_metrics": {
+    "faithfulness": 0.4,
+    "answer_relevancy": 0.3721,
+    "context_precision": 0.8,
+    "context_recall": 0.95
+  },
+  "metric_deltas": {
+    "faithfulness": -0.0583,
+    "answer_relevancy": -0.2511,
+    "context_precision": -0.1233,
+    "context_recall": 0.02
+  },
+  "baseline_deterministic": {
+    "doc_precision_at_k": 0.26,
+    "doc_recall_at_k": 1.0,
+    "mrr": 0.87,
+    "mean_context_chars": 4952.7
+  },
+  "optimized_deterministic": {
+    "doc_precision_at_k": 0.75,
+    "doc_recall_at_k": 1.0,
+    "mrr": 1.0,
+    "mean_context_chars": 597.9
+  },
+  "baseline_nan_counts": {
+    "faithfulness": 0,
+    "answer_relevancy": 1,
+    "context_precision": 0,
+    "context_recall": 0
+  },
+  "optimized_nan_counts": {
+    "faithfulness": 0,
+    "answer_relevancy": 0,
+    "context_precision": 0,
+    "context_recall": 0
+  },
+  "baseline_timing": {
+    "indexing_ms": 474.73,
+    "qa_elapsed_s": 11.21,
+    "ragas_eval_s": 418.31
+  },
+  "optimized_timing": {
+    "indexing_ms": 384.88,
+    "qa_elapsed_s": 6.15,
+    "ragas_eval_s": 277.12
+  },
+  "dev_sweep_summary": {
+    "disjoint_check": {
+      "dev_count": 5,
+      "eval_count": 10,
+      "id_overlap": 0,
+      "question_overlap": 0,
+      "disjoint": true
+    },
+    "tuning_split_used": "dev_calibration_qa.json (5 held-out dev questions only)",
+    "eval_split_touched": false,
+    "candidates": [
+      {
+        "candidate": "cand_coarse_1400_k5",
+        "chunk_size": 1400,
+        "chunk_overlap": 50,
+        "top_k": 5,
+        "chunk_count": 10,
+        "doc_precision_at_k": 0.24,
+        "doc_recall_at_k": 1.0,
+        "keyword_recall": 1.0,
+        "mrr": 0.84,
+        "mean_context_chars": 4549.4,
+        "mean_retrieval_ms": 17.43,
+        "objective_score": 0.558
+      },
+      {
+        "candidate": "cand_medium_750_k4",
+        "chunk_size": 750,
+        "chunk_overlap": 80,
+        "top_k": 4,
+        "chunk_count": 19,
+        "doc_precision_at_k": 0.45,
+        "doc_recall_at_k": 1.0,
+        "keyword_recall": 1.0,
+        "mrr": 1.0,
+        "mean_context_chars": 2103.8,
+        "mean_retrieval_ms": 16.92,
+        "objective_score": 0.6975
+      },
+      {
+        "candidate": "cand_focused_520_k3",
+        "chunk_size": 520,
+        "chunk_overlap": 80,
+        "top_k": 3,
+        "chunk_count": 29,
+        "doc_precision_at_k": 0.6,
+        "doc_recall_at_k": 1.0,
+        "keyword_recall": 1.0,
+        "mrr": 1.0,
+        "mean_context_chars": 1115.2,
+        "mean_retrieval_ms": 16.51,
+        "objective_score": 0.78
+      },
+      {
+        "candidate": "cand_compact_450_k2",
+        "chunk_size": 450,
+        "chunk_overlap": 80,
+        "top_k": 2,
+        "chunk_count": 44,
+        "doc_precision_at_k": 0.8,
+        "doc_recall_at_k": 1.0,
+        "keyword_recall": 1.0,
+        "mrr": 1.0,
+        "mean_context_chars": 532.0,
+        "mean_retrieval_ms": 16.51,
+        "objective_score": 0.89
+      }
+    ],
+    "selected_config": {
+      "candidate": "cand_compact_450_k2",
+      "chunk_size": 450,
+      "chunk_overlap": 80,
+      "top_k": 2,
+      "chunk_count": 44,
+      "doc_precision_at_k": 0.8,
+      "doc_recall_at_k": 1.0,
+      "keyword_recall": 1.0,
+      "mrr": 1.0,
+      "mean_context_chars": 532.0,
+      "mean_retrieval_ms": 16.51,
+      "objective_score": 0.89
+    }
+  },
+  "corpus": {
+    "document_count": 8,
+    "raw_dir": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw",
+    "document_paths": [
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\01_vector_indexing_and_chunking.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\02_hybrid_retrieval_and_reranking.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\03_ollama_quantization_and_vram.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\04_ragas_evaluation_framework.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\05_fastapi_serving_and_slos.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\06_mlops_drift_and_observability.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\07_responsible_ai_fairness.md",
+      "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\raw\\08_prompt_security_and_grounding.md"
+    ],
+    "dev_calibration_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\eval\\dev_calibration_qa.json",
+    "dev_count": 5,
+    "eval_10qa_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D2\\data\\eval\\ragas_eval_10qa.json",
+    "eval_count": 10
+  }
+}

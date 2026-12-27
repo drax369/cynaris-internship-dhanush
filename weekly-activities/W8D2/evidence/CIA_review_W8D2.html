@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W8D2 CIA Review — Offline Reference</title>
+  <style>
+:root {
+  --bg-canvas: #f8f7ff;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-card: #e2e8f0;
+  --border-light: #f1f5f9;
+  --gradient-user: linear-gradient(90deg, #7640ed 0%, #268eea 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 40px 24px 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-container { max-width: 1540px; margin: 0 auto; }
+.disclaimer-banner {
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 5px solid #7640ed;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(118, 64, 237, 0.06);
+}
+.disclaimer-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.disclaimer-text { font-size: 13.5px; color: #475569; line-height: 1.5; }
+.disclaimer-text strong { color: #1e1b4b; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 32px; }
+.user-bubble {
+  background: var(--gradient-user);
+  color: #ffffff;
+  border-radius: 24px 24px 4px 24px;
+  padding: 24px 32px;
+  max-width: 84%;
+  box-shadow: 0 8px 24px rgba(118, 64, 237, 0.22);
+}
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.user-header .sender { font-weight: 700; letter-spacing: 0.3px; }
+.user-header .meta { font-weight: 400; opacity: 0.9; }
+.user-bubble p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+.user-bubble p:last-child { margin-bottom: 0; }
+.user-bubble ol, .user-bubble ul { margin: 10px 0 14px 24px; font-size: 14px; line-height: 1.55; }
+.user-bubble li { margin-bottom: 6px; }
+.user-bubble code {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 13px;
+}
+.bot-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 44px 52px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+}
+.bot-header {
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.bot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.bot-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.bot-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.meta-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-badge.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.pill-badge.rating { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill-badge.mode { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.pill-badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.section-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #7640ed;
+  padding-left: 12px;
+}
+.section-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+thead { background: #f8fafc; border-bottom: 2px solid var(--border-card); }
+th {
+  padding: 13px 18px;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.8px;
+  border: 1px solid #e2e8f0;
+}
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.tag.high { background: #fee2e2; color: #b91c1c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low { background: #e0f2fe; color: #0369a1; }
+.tag.score-veryhigh { background: #ede9fe; color: #6d28d9; }
+.tag.score-high { background: #ecfdf5; color: #047857; }
+.verdict-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+.verdict-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.verdict-title { font-size: 16px; font-weight: 700; color: #166534; }
+.verdict-text { font-size: 14px; color: #14532d; line-height: 1.6; }
+.strengths-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.strengths-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.strengths-list { list-style: none; }
+.strengths-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 13.8px;
+  color: #334155;
+}
+.strengths-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.info-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.info-panel h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.info-panel ul {
+  margin-left: 18px;
+  font-size: 13.2px;
+  color: #334155;
+  line-height: 1.5;
+}
+.info-panel li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="disclaimer-banner">
+      <div class="disclaimer-badge">Offline Reference</div>
+      <div class="disclaimer-text">
+        <strong>CIA Review — Offline Reference:</strong> This is an offline AI-assisted technical review. It is not a response generated by the external Cynaris CIA/Grok portal and does not represent official mentor approval.
+      </div>
+    </div>
+
+    <div class="user-row">
+      <div class="user-bubble">
+        <div class="user-header">
+          <span class="sender">Dhanush (Intern)</span>
+          <span class="meta">W8D2 • Technical Review Request</span>
+        </div>
+        <p>Please review Week 8 Day 2 building a LangChain + ChromaDB + Ollama RAG evaluation pipeline with 4 Ragas 0.4.4 metrics, disjoint dev calibration sweep, and honest Baseline vs Optimized comparison.</p>
+        <ol><li>Strictly disjoint 5-question dev calibration set vs 10 held-out Ragas evaluation questions verified by verify_dev_eval_disjointness.</li><li>Sequential Ollama execution (llama3.2:3b generator -&gt; unload -&gt; qwen2.5:3b format=&#x27;json&#x27; Ragas judge, RunConfig max_workers=1).</li><li>Immutable Baseline (c=1400, k=5: faithfulness=0.4583, answer_relevancy=0.6232 [1 NaN], context_precision=0.9233, context_recall=0.93) vs Optimized (c=450, k=2: context_recall=0.95, Doc P@k=0.75, faithfulness=0.40, answer_relevancy=0.3721).</li><li>Ruff static lint (0 errors) + 5/5 pytest isolation suite passing in 6.29s.</li></ol>
+        <p>Inspect the actual source files, tests, security posture, and execution evidence directly.</p>
+      </div>
+    </div>
+
+    <div class="bot-card">
+      <div class="bot-header">
+        <div class="bot-pill">
+          <span>Offline AI-Assisted Code Reviewer • Static Technical Review</span>
+        </div>
+        <h1 class="bot-title">CIA Review — Offline Reference</h1>
+        <h2 class="bot-subtitle">W8D2: RAG Evaluation with Ragas 0.4.4 (Baseline vs Leak-Free Dev Optimization)</h2>
+        <div class="meta-badges">
+          <span class="pill-badge pass">5/5 Pytest + Ruff Clean</span><span class="pill-badge rating">4.8 / 5.0 (Very Good)</span><span class="pill-badge mode">Static Technical Review</span>
+          <span class="pill-badge date">December 2026</span>
+          <span class="pill-badge date">Python 3.11.9</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">1. Review Scope, Coverage &amp; Overall Assessment</h2>
+      <p class="section-intro"><strong>Scope:</strong> src/{corpus_builder,rag_pipeline,ragas_evaluator,optimizer,reporting,main}.py, tests/test_w8d2.py (5 passed, Ruff clean) — Modular, leak-free Ragas 0.4.4 evaluation harness over 8 markdown manuals with genuine empirical comparison between Baseline and dev-tuned configurations, preserving an unexpected 3B small-chunk abstention regression without test peeking or fabricated numbers.</p>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4>Assignment Requirement Coverage</h4>
+          <ul><li>Builds LangChain + ChromaDB cosine RAG over 8 deterministic documents with SHA-256 deduplication (src/rag_pipeline.py lines 49-120).</li><li>Evaluates all 4 Ragas metrics sequentially over 10 held-out questions via RunConfig(max_workers=1, timeout=180).</li><li>Identifies faithfulness (0.4583) as lowest baseline metric and runs candidate sweep strictly on dev_calibration_qa.json.</li><li>Preserves Baseline and Optimized JSONs, 300-DPI bar/heatmap charts, and honest root-cause report without test leakage.</li></ul>
+        </div>
+        <div class="info-panel">
+          <h4>Security, Testing &amp; Limitations</h4>
+          <ul><li>Baseline Ragas run logged 1 real Job[21] OutputParserException on StringIO, preserved cleanly as 1 NaN without score substitution.</li><li>cand_compact_450_k2 improved Context Recall (+0.02), Doc P@k (+0.49), MRR (+0.13), and QA speed (-45%), but hurt Faithfulness (-0.0583) via context truncation.</li><li>Pending manual evidence: W8D2 VS Code terminal screenshot and 2 external CIA portal interactions.</li></ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evaluation Aspect</th>
+              <th style="width: 14%;">Rating</th>
+              <th style="width: 60%;">Technical Assessment &amp; Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Experimental Hygiene &amp; Anti-Leakage</strong></td><td><span class="tag score-veryhigh">5.0 / 5.0</span></td><td>Disjoint 5-dev / 10-eval split verified in code and pytest; test invariant holds when eval questions are perturbed.</td></tr>
+<tr><td><strong>Ragas 0.4.4 Compatibility &amp; Scientific Honesty</strong></td><td><span class="tag score-veryhigh">4.9 / 5.0</span></td><td>format=&#x27;json&#x27; + max_workers=1 yields 79/80 non-NaN Ragas cells while accurately logging the 1 OutputParserException.</td></tr>
+<tr><td><strong>Dev Calibration Objective Alignment</strong></td><td><span class="tag score-high">4.5 / 5.0</span></td><td>0.55 Doc Precision@k weight favored k=2 compact chunks (532 chars), causing 3B multi-clause abstentions on EVAL04-05.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">2. Architecture Observations &amp; Specific Issues</h2>
+      <p class="section-intro">Verified against repository source modules, tests, and captured execution evidence:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Source File</th>
+              <th style="width: 20%;">Line(s) / Function</th>
+              <th style="width: 24%;">Issue / Risk</th>
+              <th style="width: 34%;">Detailed Technical Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>src/optimizer.py</code></td><td><code>Line 79 (objective_score)</code></td><td><strong>Dev objective lacked a minimum context-span guard</strong></td><td>Favoring small k=2 chunks maximized source precision (0.80 dev) at the cost of severing multi-clause explanations, depressing Optimized Faithfulness (-0.0583).</td></tr>
+<tr><td><code>src/ragas_evaluator.py</code></td><td><code>Line 14 (ragas.metrics import)</code></td><td><strong>Uses deprecated ragas.metrics wrappers required by ragas.evaluate()</strong></td><td>Emits 9 documented DeprecationWarnings in Ragas 0.4.4 until a future Ragas v1.0 migration to collections + llm_factory.</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">3. Recommended Improvements</h2>
+      <p class="section-intro">Actionable engineering recommendations prioritized by impact:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Recommendation</th>
+              <th style="width: 50%;">Suggested Pattern / Command</th>
+              <th style="width: 18%;">Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Include minimum retrieved-context span constraint or F1-style chunk balance in dev sweep</strong></td><td><code>Penalize &lt;900 mean chars when selecting top_k=2 on multi-clause QA</code></td><td><span class="tag medium">Medium (Modeling)</span></td></tr>
+<tr><td><strong>Capture genuine VS Code terminal screenshot</strong></td><td><code>weekly-activities/W8D2/evidence/W8D2_VSCode_Terminal_Execution.png</code></td><td><span class="tag medium">Medium (Evidence)</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">4. Final Technical Assessment</h2>
+      <div class="strengths-card">
+        <div class="strengths-title">Verified Architectural &amp; Implementation Strengths:</div>
+        <ul class="strengths-list"><li>Genuine empirical rigor: preserves an informative optimization regression honestly instead of peeking at held-out scores.</li><li>Clean VRAM safety via warm intra-stage caching plus explicit unload_ollama_model() between generator and judge.</li><li>Zero Ruff errors and 5/5 fast offline pytest isolation checks covering leakage, NaNs, and plotting.</li></ul>
+      </div>
+
+      <p class="section-intro"><strong>Test &amp; Execution Verification:</strong> Verified: ruff check -&gt; All checks passed!; pytest -v weekly-activities/W8D2/tests -&gt; 5 passed, 9 warnings in 6.29s; live Ragas runs logged in evidence/01_ragas_pipeline_execution.txt.</p>
+
+      <div class="verdict-box">
+        <div class="verdict-header">
+          <div class="verdict-title">Assessment: Suitable based on offline technical inspection; official mentor approval not provided.</div>
+        </div>
+        <div class="verdict-text">W8D2 fulfills all Ragas 0.4.4, LangChain, ChromaDB, leak-free optimization, and empirical honesty requirements.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

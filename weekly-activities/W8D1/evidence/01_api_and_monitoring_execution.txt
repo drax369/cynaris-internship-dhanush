@@ -1,0 +1,21 @@
+=== W8D1 PRODUCTION RAG API & MONITORING EXECUTION ===
+Health: status=healthy | indexed_chunks=2 | ollama_reachable=True
+Ingest: added_chunks=1 | skipped=0 | backend=ollama:nomic-embed-text
+Metrics: requests=6 | p50=291.76ms | p95=1000.69ms | abstention_rate=0.5 | alerts=0
+
+[Q1] abstained=False | score=0.7969 | backend=ollama:nomic-embed-text+ollama:llama3.2:3b | 1013.23ms
+  Q: What p95 latency threshold and similarity drift threshold trigger re-indexing?
+  A: According to the context, the p95 latency threshold that triggers re-indexing is 2500 ms. The retrieval cosine similarity drift threshold that triggers re-indexing is 0.35.
+[Q2] abstained=True | score=0.6379 | backend=ollama:nomic-embed-text+ollama:llama3.2:3b | 314.42ms
+  Q: How does the W8D1 CI/CD pipeline authenticate to GitHub Container Registry?
+  A: Insufficient evidence in retrieved context.
+[Q3] abstained=False | score=0.6874 | backend=ollama:nomic-embed-text+ollama:llama3.2:3b | 956.75ms
+  Q: What retraining triggers exist in the retraining playbook?
+  A: According to the context, the retraining triggers that exist in the retraining playbook are:
+
+1. When 5xx error rates cross 5 percent.
+2. When p95 latency stays above 2500 ms across rolling windows.
+3. When mean similarity drifts below 0.35.
+[Q4] abstained=True | score=0.4158 | backend=ollama:nomic-embed-text+ollama:llama3.2:3b | 267.01ms
+  Q: What was the quarterly office coffee expenditure in Osaka?
+  A: Insufficient evidence in retrieved context.

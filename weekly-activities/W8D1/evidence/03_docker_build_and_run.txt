@@ -1,0 +1,101 @@
+﻿W8D1 — DOCKER BUILD AND RUNTIME VERIFICATION
+Date: 2026-12-27
+
+1. IMAGE BUILD
+Command:
+docker build -f weekly-activities/W8D1/Dockerfile -t cynaris-w8d1-rag:latest weekly-activities/W8D1
+
+Result: SUCCESS
+Build stages: 12/12 FINISHED
+Base image: python:3.11-slim
+Image: cynaris-w8d1-rag:latest
+
+2. CONTAINER STARTUP
+Container ID:
+06546ec8ec13006cdd285042aa6916272ce7b321ec1adb914b61ab6b34e41713
+
+Port mapping: 8000:8000
+Status: Up (healthy)
+Docker health check: PASS
+
+3. HEALTH ENDPOINT
+GET /health — HTTP 200
+status: healthy
+indexed_chunks: 2
+ollama_enabled: true
+ollama_reachable: true
+Ollama URL: http://host.docker.internal:11434
+
+4. METRICS ENDPOINT — INITIAL
+GET /metrics — HTTP 200
+requests_total: 26
+errors_4xx: 0
+errors_5xx: 0
+active alerts: 0
+
+5. DOCUMENT INGESTION
+POST /ingest — HTTP 200
+submitted_docs: 1
+added_chunks: 2
+skipped_duplicates: 0
+total_chunks: 4
+embedding_backend: ollama:nomic-embed-text
+latency_ms: 1687.85
+
+6. GROUNDED QUERY
+POST /query — HTTP 200
+Question: What metrics does the W8D1 monitoring system track, and what is the p95 latency SLO threshold?
+abstained: false
+top_similarity: 0.6694
+citations: 3
+Backend: ollama:nomic-embed-text+ollama:llama3.2:3b
+latency_ms: 4521.77
+Result: Correct grounded answer.
+
+7. ABSTENTION TEST
+POST /query — HTTP 200
+Question: What is the annual revenue of Cynaris Solutions?
+abstained: true
+Answer: Insufficient evidence in retrieved context.
+top_similarity: 0.4966
+Result: Correct abstention; no unsupported revenue claim.
+
+8. FINAL MONITORING
+GET /metrics — HTTP 200
+requests_total: 35
+queries_total: 2
+abstentions_total: 1
+abstention_rate: 0.5
+errors_4xx: 0
+errors_5xx: 0
+mean_latency_ms: 244.18
+p50_latency_ms: 51.51
+p95_latency_ms: 999.78
+mean_top_similarity: 0.583
+active alerts: 0
+reindex_recommended: false
+
+Note: Abstention alert evaluation requires at least 5 query samples.
+Only 2 queries were executed.
+
+9. CONTAINER LOGS
+Uvicorn startup: successful
+GET /health: HTTP 200
+GET /metrics: HTTP 200
+GET /openapi.json: HTTP 200
+POST /ingest: HTTP 200
+POST /query: HTTP 200 (2 requests)
+Application startup errors: none observed in supplied logs.
+
+OVERALL RESULT
+Docker image build: PASS
+Container startup and health check: PASS
+Ollama connectivity: PASS
+Health endpoint: PASS
+Metrics endpoint: PASS
+Document ingestion: PASS
+Grounded RAG query: PASS
+Unsupported-question abstention: PASS
+Container logs: PASS
+
+CI registry publication has not been executed or verified by this local test.

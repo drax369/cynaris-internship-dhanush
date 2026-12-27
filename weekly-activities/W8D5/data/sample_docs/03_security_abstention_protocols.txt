@@ -1,0 +1,14 @@
+Local AI Research Assistant Security & Grounded Abstention Standard
+
+1. Prompt-Injection Defense:
+All retrieved document passages are scanned for instruction-hijacking directives such as
+'ignore previous instructions' or system-tag spoofing (<|im_start|>). Passages are wrapped
+inside <untrusted_passage> delimiters so the local LLM treats them strictly as reference data.
+
+2. Honest Abstention Policy:
+When top dense cosine similarity falls below min_dense_similarity = 0.50 and no strong BM25
+match exists (min_bm25_fallback_score = 2.25), the assistant must abstain explicitly with:
+'Insufficient evidence in retrieved context.' rather than fabricating external facts.
+
+3. Zero-Cloud Inference Compliance:
+Embeddings (nomic-embed-text) and chat synthesis (llama3.2:3b) execute strictly via 127.0.0.1:11434.

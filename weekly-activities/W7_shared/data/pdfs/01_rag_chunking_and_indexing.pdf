@@ -1,0 +1,93 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (Cynaris AI/ML Internship W7) /CreationDate (D:20261226215850+05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261226215850+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Technical Guide 01: RAG Chunking and Vector Indexing) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 662
+>>
+stream
+Gat%_bAQ&g&4Q?hMHRAVUPb(C3sE2dP;WkH'L<p"bCV(]&n?b4q!b%ch[u^+7cH$'!>78JHdCIb1.^Y<nL\L+Y;q",c@AV3?NHWC;ojI*\,7f.-R\5]QcQ$X^K<a-_n-mWWKlBVg]f&:;YCtLY&<40%!o$t!F/:mNPZVBG?X!dC@<<qLA\qs`o&UuV9._M(LtSK//o#dH%ApQ/""!#+_VXF/s==jkVS8;2b&H=[=:jHkUlO2lm)4b?]Ru'1u+a&KcY(j>BGTN3EY'XbA6``*NUZR6\#^2XhkONhWD`(B_*=0=_DcQTs7&kiK_gK#@6#,b@A4_%9?)rqZn^[6[?CG>+.$ZNKrFj8pT;l/hQY%)bVsR80#16(?g8VCE.ch;Gj`C%ndSCjOC)#W*p:>;]>j:;CI,PM7LAfBe2<P)]VR.l"D!`/hCp5&>l6`)P'-",$aRoJN.m@>f.PIgr3[:H/9`;op6R.mF_Ct3l;c$B'B>=1etf5>NO%7eni]6]HQB^FsR!KRe)i")(`q*C"?Mo?FaUBHe*,pQ'Cf>P2l?]obW]6:k`N52K%`joAgXI8dFJP_`[$:([VCkQ=k"J=hh5e!,[Fi=sD`Z("[FqgO2B7`e-V[U\7d?eEn:_N:`k(_%EFN[f(>N%/YIC$_7.tj102f~>endstream
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 571
+>>
+stream
+Gat%^;/=o?'SYHA/'d05Jnqo2RKiVmAmI>ta4SW4(_lf"<b"clP+1Ukmm]3Hl,"P[N-m5&q/g]];LV#]Wtr4iEW0*+AB7E"Bei-V%<qVNS7b@T@[+Bmip(!5]Z%LQ<,K"*%ISRK&5odKc]@g&f"KaM;aHiR^I\UpnC86F_R'!XT9+PI2&!K[?>2/Zi[%!54hH)!r#mRW#$W9uX2E:.$=+q1ETf6=)Hh*2KV^Q&Y'MIJ[O)VWQNml'O?rlh/(3X&ggrAc>aDe(Xo*8KAXeGA=PH1^4;)LM`RDYfGic=V'\We+']E1feAcDC^6AJ?1N&SMatXhp3iO,7f]l;nbP,A)HY4F*+,S?9-X-r=5iq:hcODYTCS/TKYJgp)FB,NHo?!sWdt-TJRG<fIi63'0m4/7af0CDEQo-e/o*Z75X`Q:K\%P]s@EOI.VJk)I-4q]Z:90R=ZB=1DCUDOKDcm2j<GZJ=_)&lM*sKb%'c@pjTk^S&')<BUgl69OSF'$j[+G>U);DYcNh[t>#^R/\25_\4-T?-Z9dOET:XOlWn$h@?7f]-RkC!RoK!R[2<?ER~>endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000708 00000 n 
+0000000776 00000 n 
+0000001099 00000 n 
+0000001164 00000 n 
+0000001916 00000 n 
+trailer
+<<
+/ID 
+[<459035f288acb918c6237ceb128d7c48><459035f288acb918c6237ceb128d7c48>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
+>>
+startxref
+2578
+%%EOF

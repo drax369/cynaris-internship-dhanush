@@ -1,0 +1,12 @@
+# W8D2 Self-Review — RAG Evaluation with Ragas Framework
+
+- [x] Generated deterministic 8-document technical handbook (`data/raw/*.md`) and strictly disjoint `dev_calibration_qa.json` (`5` items) + `ragas_eval_10qa.json` (`10` items) with `verify_dev_eval_disjointness()` check.
+- [x] Implemented modular LangChain + ChromaDB cosine RAG pipeline (`src/rag_pipeline.py`) with SHA-256 deduplication and VRAM-safe sequential generator -> judge cleanup (`unload_ollama_model()`).
+- [x] Inspected installed Ragas `0.4.4` API and configured `LangchainLLMWrapper(ChatOllama(..., model='qwen2.5:3b', format='json'))` + `RunConfig(max_workers=1, timeout=180)` cleanly.
+- [x] Recorded immutable Baseline evaluation (`chunk_size=1400, top_k=5`) first (`faithfulness=0.4583`, `answer_relevancy=0.6232` with `1` genuine `OutputParserException` NaN preserved in [`evidence/01_ragas_pipeline_execution.txt`](evidence/01_ragas_pipeline_execution.txt), `context_precision=0.9233`, `context_recall=0.93`).
+- [x] Executed leak-free retrieval sweep strictly on `dev_calibration_qa.json` (`eval_split_touched=False`), selecting `cand_compact_450_k2`, and re-evaluated the exact same 10 held-out questions (`faithfulness=0.4000`, `answer_relevancy=0.3721`, `context_precision=0.8000`, `context_recall=0.9500`, deterministic `Doc Precision@k=0.7500`, `MRR=1.0000`).
+- [x] Preserved honest trade-off and regression analysis in [`reports/w8d2_ragas_evaluation_report.md`](reports/w8d2_ragas_evaluation_report.md) and 300-DPI comparison visuals without post-hoc test leakage or fabricated metrics.
+- [x] Verified Ruff lint clean (`0` errors) and automated tests (`5/5 passed`, `9` upstream Ragas/langchain-community deprecation warnings documented in [`evidence/02_lint_and_pytest.txt`](evidence/02_lint_and_pytest.txt)).
+- [x] Generated clearly labeled offline review artifacts [`evidence/CIA_review_W8D2.html`](evidence/CIA_review_W8D2.html) and [`evidence/CIA_review_W8D2.png`](evidence/CIA_review_W8D2.png) (`CIA Review — Offline Reference`).
+- [ ] **Genuine VS Code Terminal Screenshot (`evidence/W8D2_VSCode_Terminal_Execution.png`):** Pending manual desktop capture by user (GUI capture unavailable in agent environment; nothing fabricated).
+- [ ] **External CIA Full Stack Mentor Mode Interactions (`x2`):** Two task-specific prompts prepared in [`evidence/W8D2_CIA_review_requests.md`](evidence/W8D2_CIA_review_requests.md); portal submission pending.

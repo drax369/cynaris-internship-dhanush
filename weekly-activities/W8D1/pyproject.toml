@@ -1,0 +1,6 @@
+[tool.ruff.lint]
+# Folder names follow Cynaris weekly-activity naming conventions (W8D1).
+ignore = ["N999"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["W8D1"]

@@ -1,0 +1,10 @@
+[tool.ruff.lint]
+# Folder names follow Cynaris weekly-activity naming conventions (W8D4).
+ignore = ["N999"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["W8D3", "W8D4"]
+
+[tool.pytest.ini_options]
+pythonpath = [".."]
+asyncio_default_fixture_loop_scope = "function"

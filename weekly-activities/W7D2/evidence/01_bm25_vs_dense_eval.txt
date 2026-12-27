@@ -1,0 +1,21 @@
+=== W7D2 LIVE BM25 vs DENSE RETRIEVAL COMPARISON ===
+Indexed Chunks: 18 | BM25 Index: 0.53 ms | Dense Index (nomic-embed-text): 653.93 ms
+BM25  -> P@1=1.0 | P@3=0.3666 | P@5=0.3583 | R@5=1.0 | MRR=1.0 | Latency=0.33 ms
+Dense -> P@1=1.0 | P@3=0.4 | P@5=0.4 | R@5=1.0 | MRR=1.0 | Latency=47.1 ms
+
+[Q01] rel=01_rag_chunking_and_indexing.pdf | bm25_top1=01_rag_chunking_and_indexing.pdf (RR=1.0, 0.39 ms) | dense_top1=01_rag_chunking_and_indexing.pdf (RR=1.0, 301.23 ms) -> winner=tie
+[Q02] rel=02_hybrid_retrieval_bm25_dense.pdf | bm25_top1=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0, 0.3 ms) | dense_top1=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0, 15.97 ms) -> winner=tie
+[Q03] rel=01_rag_chunking_and_indexing.pdf | bm25_top1=01_rag_chunking_and_indexing.pdf (RR=1.0, 0.28 ms) | dense_top1=01_rag_chunking_and_indexing.pdf (RR=1.0, 27.35 ms) -> winner=tie
+[Q04] rel=02_hybrid_retrieval_bm25_dense.pdf | bm25_top1=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0, 0.39 ms) | dense_top1=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0, 20.9 ms) -> winner=tie
+[Q05] rel=03_local_llm_quantization_vram.pdf | bm25_top1=03_local_llm_quantization_vram.pdf (RR=1.0, 0.3 ms) | dense_top1=03_local_llm_quantization_vram.pdf (RR=1.0, 16.24 ms) -> winner=tie
+[Q06] rel=03_local_llm_quantization_vram.pdf | bm25_top1=03_local_llm_quantization_vram.pdf (RR=1.0, 0.32 ms) | dense_top1=03_local_llm_quantization_vram.pdf (RR=1.0, 16.26 ms) -> winner=tie
+[Q07] rel=04_llamaindex_chroma_architecture.pdf | bm25_top1=04_llamaindex_chroma_architecture.pdf (RR=1.0, 0.28 ms) | dense_top1=04_llamaindex_chroma_architecture.pdf (RR=1.0, 17.55 ms) -> winner=tie
+[Q08] rel=05_mlops_rag_evaluation_security.pdf | bm25_top1=05_mlops_rag_evaluation_security.pdf (RR=1.0, 0.4 ms) | dense_top1=05_mlops_rag_evaluation_security.pdf (RR=1.0, 18.46 ms) -> winner=tie
+[Q09] rel=05_mlops_rag_evaluation_security.pdf | bm25_top1=05_mlops_rag_evaluation_security.pdf (RR=1.0, 0.31 ms) | dense_top1=05_mlops_rag_evaluation_security.pdf (RR=1.0, 17.91 ms) -> winner=tie
+[Q10] rel=04_llamaindex_chroma_architecture.pdf | bm25_top1=04_llamaindex_chroma_architecture.pdf (RR=1.0, 0.32 ms) | dense_top1=04_llamaindex_chroma_architecture.pdf (RR=1.0, 19.12 ms) -> winner=tie
+
+=== SUPPLEMENTAL CONTRAST PROBES ===
+[P01_ZERO_OVERLAP_SEMANTIC] rel=03_local_llm_quantization_vram.pdf | bm25=03_local_llm_quantization_vram.pdf (RR=1.0) | dense=03_local_llm_quantization_vram.pdf (RR=1.0)
+[P02_SYNONYM_PARAPHRASE] rel=02_hybrid_retrieval_bm25_dense.pdf | bm25=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0) | dense=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0)
+[P03_EXACT_CODE] rel=02_hybrid_retrieval_bm25_dense.pdf | bm25=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0) | dense=02_hybrid_retrieval_bm25_dense.pdf (RR=1.0)
+[P04_ABSTENTION_REFORMULATION] rel=05_mlops_rag_evaluation_security.pdf | bm25=05_mlops_rag_evaluation_security.pdf (RR=1.0) | dense=05_mlops_rag_evaluation_security.pdf (RR=1.0)

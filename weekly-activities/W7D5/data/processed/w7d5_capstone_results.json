@@ -1,0 +1,235 @@
+{
+  "first_ingestion": {
+    "files_submitted": 5,
+    "added_chunks": 20,
+    "skipped_duplicates": 0,
+    "total_stored_chunks": 20,
+    "unique_files": 5,
+    "ingestion_ms": 609.07
+  },
+  "duplicate_ingestion": {
+    "files_submitted": 5,
+    "added_chunks": 0,
+    "skipped_duplicates": 20,
+    "total_stored_chunks": 20,
+    "unique_files": 5,
+    "ingestion_ms": 12.5
+  },
+  "llamaindex_interop": {
+    "collection_name": "w7d5_capstone_docs",
+    "persisted_vectors": 20,
+    "vector_store_class": "ChromaVectorStore"
+  },
+  "turns": [
+    {
+      "question": "What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01?",
+      "effective_query": "What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01?",
+      "retrieval_mode": "hybrid",
+      "model": "llama3.2:3b",
+      "answer": "According to the retrieved context, the following parameters are defined in Document 01:\n\n1. chunk_size: 450 characters\n2. chunk_overlap: 75 characters\n3. ef_construction: 200",
+      "abstained": false,
+      "abstain_reason": "",
+      "retrieval_ms": 19.09,
+      "generation_ms": 2309.03,
+      "citations": [
+        {
+          "chunk_id": "64118f22b4fb_p1_c1_dfdb1d01",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.7018,
+          "bm25_score": 12.6404,
+          "score": 0.03252,
+          "text": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters",
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "64118f22b4fb_p1_c2_f22a6fd9",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.7809,
+          "bm25_score": 7.1379,
+          "score": 0.03227,
+          "text": "with chunk_overlap = 75 characters across structured technical manuals.\nAdding a 75-character overlap guarantees contextual continuity across adjacent windows\nso trailing explanations are not severed from preceding clauses during segmentation.",
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "64118f22b4fb_p2_c1_d814916e",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 2,
+          "dense_similarity": 0.6486,
+          "bm25_score": 7.5031,
+          "score": 0.032,
+          "text": "Technical Guide 01: RAG Chunking and Vector Indexing Page 2 of 2\n2. Vector Index Configuration and Page Metadata\nChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine,\npaired with HNSW construction parameter ef_construction = 200 and M = 16 neighbors.\nEvery indexed chunk stores metadata keys: doc_id, source, page_number, and topic.\nExplicit page_number tracking lets downstream generation chains verify source grounding",
+          "rrf_score": 0.03200204813108039
+        }
+      ],
+      "contexts": [
+        "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters",
+        "with chunk_overlap = 75 characters across structured technical manuals.\nAdding a 75-character overlap guarantees contextual continuity across adjacent windows\nso trailing explanations are not severed from preceding clauses during segmentation.",
+        "Technical Guide 01: RAG Chunking and Vector Indexing Page 2 of 2\n2. Vector Index Configuration and Page Metadata\nChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine,\npaired with HNSW construction parameter ef_construction = 200 and M = 16 neighbors.\nEvery indexed chunk stores metadata keys: doc_id, source, page_number, and topic.\nExplicit page_number tracking lets downstream generation chains verify source grounding"
+      ]
+    },
+    {
+      "question": "Which metadata keys does that guide require alongside those parameters?",
+      "effective_query": "What chunk_size, chunk_overlap, and ef_construction parameters are defined in Document 01? Which metadata keys does that guide require alongside those parameters?",
+      "retrieval_mode": "hybrid",
+      "model": "llama3.2:3b",
+      "answer": "According to the retrieved context, Document 01 requires the following metadata keys alongside the chunk_size and chunk_overlap parameters:\n\n1. doc_id\n2. source\n3. page_number\n4. topic\n\nThese metadata keys are mentioned in [Source: 01_rag_chunking_and_indexing.pdf, p.2, chunk:64118f22b4fb_p2_c1_d814916e].",
+      "abstained": false,
+      "abstain_reason": "",
+      "retrieval_ms": 18.03,
+      "generation_ms": 1185.39,
+      "citations": [
+        {
+          "chunk_id": "64118f22b4fb_p1_c2_f22a6fd9",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.7744,
+          "bm25_score": 7.1379,
+          "score": 0.03227,
+          "text": "with chunk_overlap = 75 characters across structured technical manuals.\nAdding a 75-character overlap guarantees contextual continuity across adjacent windows\nso trailing explanations are not severed from preceding clauses during segmentation.",
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "64118f22b4fb_p2_c1_d814916e",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 2,
+          "dense_similarity": 0.712,
+          "bm25_score": 14.9728,
+          "score": 0.03227,
+          "text": "Technical Guide 01: RAG Chunking and Vector Indexing Page 2 of 2\n2. Vector Index Configuration and Page Metadata\nChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine,\npaired with HNSW construction parameter ef_construction = 200 and M = 16 neighbors.\nEvery indexed chunk stores metadata keys: doc_id, source, page_number, and topic.\nExplicit page_number tracking lets downstream generation chains verify source grounding",
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "64118f22b4fb_p1_c1_dfdb1d01",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.7343,
+          "bm25_score": 13.4362,
+          "score": 0.03226,
+          "text": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters",
+          "rrf_score": 0.03225806451612903
+        }
+      ],
+      "contexts": [
+        "with chunk_overlap = 75 characters across structured technical manuals.\nAdding a 75-character overlap guarantees contextual continuity across adjacent windows\nso trailing explanations are not severed from preceding clauses during segmentation.",
+        "Technical Guide 01: RAG Chunking and Vector Indexing Page 2 of 2\n2. Vector Index Configuration and Page Metadata\nChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine,\npaired with HNSW construction parameter ef_construction = 200 and M = 16 neighbors.\nEvery indexed chunk stores metadata keys: doc_id, source, page_number, and topic.\nExplicit page_number tracking lets downstream generation chains verify source grounding",
+        "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters"
+      ]
+    },
+    {
+      "question": "Compare sequential VRAM safety in Guide 03 with LlamaIndex disk reload persistence in Guide 04.",
+      "effective_query": "Compare sequential VRAM safety in Guide 03 with LlamaIndex disk reload persistence in Guide 04.",
+      "retrieval_mode": "hybrid",
+      "model": "llama3.2:3b",
+      "answer": "According to the retrieved context, Guide 03 (Local LLM Quantization and 6 GB VRAM Constraints) and Guide 04 (LlamaIndex Indexing and ChromaDB Persistence) have different VRAM requirements for sequential model execution.\n\nIn Guide 03, the NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM, and quantized Q4_K_M checkpoints require approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.\n\nIn contrast, Guide 04 does not explicitly mention VRAM requirements for sequential model execution. However, it does mention ChromaVectorStore and PersistentClient, which are used for storing and reloading data. The retrieved context does not provide information on the VRAM requirements for these components.\n\nTherefore, the answer is: Insufficient evidence in retrieved context.",
+      "abstained": true,
+      "abstain_reason": "LLM grounded abstention.",
+      "retrieval_ms": 17.6,
+      "generation_ms": 2533.01,
+      "citations": [
+        {
+          "chunk_id": "1ca8c37e0478_p1_c1_f7744e45",
+          "source": "03_local_llm_quantization_vram.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.717,
+          "bm25_score": 9.4275,
+          "score": 0.03252,
+          "text": "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2\nDocument 03: Running Quantized Local LLMs Inside 6 GB VRAM\n1. Sequential Model Execution on RTX 4050 Laptop GPUs\nAn NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM. Quantized Q4_K_M checkpoints\nrequire approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.",
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "7df6c06448f3_p1_c1_a5b76035",
+          "source": "04_llamaindex_chroma_architecture.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.7008,
+          "bm25_score": 10.2953,
+          "score": 0.03252,
+          "text": "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 1 of 2\nDocument 04: LlamaIndex VectorStoreIndex and Persistent Chroma Storage\n1. Ingestion, StorageContext, and ChromaVectorStore Reloads\nLlamaIndex loads local text folders via SimpleDirectoryReader and parses documents into\nindexable nodes. When connected to chromadb.PersistentClient via ChromaVectorStore and",
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "7df6c06448f3_p2_c1_f9fb5163",
+          "source": "04_llamaindex_chroma_architecture.pdf",
+          "page_number": 2,
+          "dense_similarity": 0.6673,
+          "bm25_score": 8.1267,
+          "score": 0.03175,
+          "text": "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 2 of 2\n2. Separating Indexing Latency from Query Latency\nProduction benchmarks always record two independent timers: (a) ingestion and indexing\nlatency, which executes once per document update to embed all chunks, and (b) online query\nplus LLM generation latency per user prompt. Mixing one-time embedding overhead into",
+          "rrf_score": 0.031746031746031744
+        }
+      ],
+      "contexts": [
+        "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2\nDocument 03: Running Quantized Local LLMs Inside 6 GB VRAM\n1. Sequential Model Execution on RTX 4050 Laptop GPUs\nAn NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM. Quantized Q4_K_M checkpoints\nrequire approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.",
+        "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 1 of 2\nDocument 04: LlamaIndex VectorStoreIndex and Persistent Chroma Storage\n1. Ingestion, StorageContext, and ChromaVectorStore Reloads\nLlamaIndex loads local text folders via SimpleDirectoryReader and parses documents into\nindexable nodes. When connected to chromadb.PersistentClient via ChromaVectorStore and",
+        "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 2 of 2\n2. Separating Indexing Latency from Query Latency\nProduction benchmarks always record two independent timers: (a) ingestion and indexing\nlatency, which executes once per document update to embed all chunks, and (b) online query\nplus LLM generation latency per user prompt. Mixing one-time embedding overhead into"
+      ]
+    },
+    {
+      "question": "What was the Q3 server electricity bill in Tokyo?",
+      "effective_query": "What was the Q3 server electricity bill in Tokyo?",
+      "retrieval_mode": "hybrid",
+      "model": "llama3.2:3b",
+      "answer": "Insufficient evidence in retrieved context.",
+      "abstained": true,
+      "abstain_reason": "LLM grounded abstention.",
+      "retrieval_ms": 31.38,
+      "generation_ms": 302.42,
+      "citations": [
+        {
+          "chunk_id": "1ca8c37e0478_p1_c2_39f868cd",
+          "source": "03_local_llm_quantization_vram.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.5161,
+          "bm25_score": 0.0,
+          "score": 0.01639,
+          "text": "At num_ctx = 4096, resident KV buffers and CUDA runtime overhead push concurrent loading\nof two 3B models close to or past the 6 GB VRAM limit, causing CPU offload slowdowns.\nTherefore, multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially.",
+          "rrf_score": 0.01639344262295082
+        },
+        {
+          "chunk_id": "64118f22b4fb_p1_c1_dfdb1d01",
+          "source": "01_rag_chunking_and_indexing.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.0,
+          "bm25_score": 3.1152,
+          "score": 0.01639,
+          "text": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters",
+          "rrf_score": 0.01639344262295082
+        },
+        {
+          "chunk_id": "1ca8c37e0478_p1_c1_f7744e45",
+          "source": "03_local_llm_quantization_vram.pdf",
+          "page_number": 1,
+          "dense_similarity": 0.4968,
+          "bm25_score": 0.0,
+          "score": 0.01613,
+          "text": "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2\nDocument 03: Running Quantized Local LLMs Inside 6 GB VRAM\n1. Sequential Model Execution on RTX 4050 Laptop GPUs\nAn NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM. Quantized Q4_K_M checkpoints\nrequire approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache.",
+          "rrf_score": 0.016129032258064516
+        }
+      ],
+      "contexts": [
+        "At num_ctx = 4096, resident KV buffers and CUDA runtime overhead push concurrent loading\nof two 3B models close to or past the 6 GB VRAM limit, causing CPU offload slowdowns.\nTherefore, multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially.",
+        "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2\nDocument 01: RAG Chunking Strategy and HNSW Index Design\n1. Chunking Parameters for Technical Retrieval\nIn production technical documentation pipelines, fixed-window word splitting breaks\nsentences across arbitrary boundaries. Recursive character and word splitting preserves\nparagraph cohesion. The Cynaris Week 7 baseline standardizes chunk_size = 450 characters",
+        "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2\nDocument 03: Running Quantized Local LLMs Inside 6 GB VRAM\n1. Sequential Model Execution on RTX 4050 Laptop GPUs\nAn NVIDIA RTX 4050 Laptop GPU provides 6141 MiB total VRAM. Quantized Q4_K_M checkpoints\nrequire approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache."
+      ]
+    }
+  ],
+  "diagnostics": {
+    "total_queries": 4.0,
+    "answered_count": 2.0,
+    "abstained_count": 2.0,
+    "citation_rate": 1.0,
+    "abstention_rate": 0.5,
+    "mean_retrieval_ms": 21.53,
+    "mean_generation_ms": 1582.46
+  },
+  "ragas_evaluation": {
+    "status": "completed",
+    "rows_evaluated": 2,
+    "scores": {
+      "faithfulness": 0.6667,
+      "answer_relevancy": null
+    }
+  },
+  "mlflow_run_id": "7f3e178f20f84a30837e12a61d6a2071"
+}

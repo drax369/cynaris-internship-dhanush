@@ -1,0 +1,11 @@
+haystack-ai==3.6.0
+ollama-haystack==7.2.5
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.28.1
+pypdf==7.4.2
+reportlab==4.4.10
+matplotlib==3.11.2
+pytest==9.2.0
+ruff==0.17.8

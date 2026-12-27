@@ -1,0 +1,92 @@
+{
+  "health": {
+    "status": "healthy",
+    "version": "1.0.0",
+    "indexed_pdfs": 5,
+    "chunk_count": 12,
+    "ollama_reachable": true,
+    "railway_port_env": "unset_default_8000"
+  },
+  "documents": {
+    "indexed_pdf_count": 5,
+    "indexed_files": [
+      "01_redis_semantic_caching.pdf",
+      "02_hnsw_vector_indexing.pdf",
+      "03_gguf_quantization_vram.pdf",
+      "04_fastapi_serving_resilience.pdf",
+      "05_lexical_dense_evaluation_security.pdf"
+    ],
+    "chunk_count": 12,
+    "bm25_store_count": 12,
+    "dense_store_count": 12,
+    "bm25_index_ms": 1.37,
+    "dense_index_ms": 660.79,
+    "split_length_words": 65,
+    "split_overlap_words": 12,
+    "embed_model": "nomic-embed-text",
+    "chat_model": "llama3.2:3b"
+  },
+  "query_bm25": {
+    "query": "What triggers ERR-CACHE-304?",
+    "method": "bm25",
+    "top_k": 3,
+    "answer": "According to passage [1], ERR-CACHE-304 is raised when stale cache locks collide across workers.",
+    "retrieval_ms": 0.48,
+    "generation_ms": 734.15,
+    "retrieved_passages": [
+      {
+        "rank": 1,
+        "doc_id": "01_redis_semantic_caching__c001",
+        "source": "01_redis_semantic_caching.pdf",
+        "score": 7.334,
+        "content": "to prevent OOM stalls. When stale cache locks collide across workers, error code ERR-CACHE-304 is raised. Guide 01: Redis Semantic Caching and Stampede Control Cynaris W8D3 Applied Engineering Reference | Page 2 of 2 Cache Stampede Protection and Hit Telemetry Single-flight mutex locking guarantees only one downstream LLM call regenerates an expired key while concurrent identical queries await the refreshed payload cleanly. Serving cached completions bypasses GPU token decoding and avoids commercial"
+      },
+      {
+        "rank": 2,
+        "doc_id": "01_redis_semantic_caching__c000",
+        "source": "01_redis_semantic_caching.pdf",
+        "score": 1.5811,
+        "content": "Guide 01: Redis Semantic Caching and Stampede Control Cynaris W8D3 Applied Engineering Reference | Page 1 of 2 Guide 01: Redis Semantic Caching Architecture Semantic caches match incoming normalized embeddings against stored prompt vectors. Cynaris production caches enforce cosine threshold = 0.92 and entry TTL = 3600 seconds. Eviction uses allkeys-lru under a strict 512 MB maxmemory cap to prevent OOM stalls. When stale cache locks collide across workers, error code"
+      },
+      {
+        "rank": 3,
+        "doc_id": "03_gguf_quantization_vram__c006",
+        "source": "03_gguf_quantization_vram.pdf",
+        "score": 1.5811,
+        "content": "RAM and GPU video memory causes the initial cold latency spike; keeping only one 3B checkpoint resident at a time avoids host PCIe spilling. Guide 03: GGUF Weight Compression and Local GPU Memory Cynaris W8D3 Applied Engineering Reference | Page 2 of 2 Context Window Sizing and Sequential Model Swaps Raising num_ctx past 4096 expands KV-cache allocations proportionally across attention heads and attention layers. Issuing keep_alive = 0 evicts inactive weights"
+      }
+    ]
+  },
+  "query_dense": {
+    "query": "How do semantic vectors handle vocabulary gaps?",
+    "method": "dense",
+    "top_k": 3,
+    "answer": "According to passage [1], dense vector neighborhoods bridge vocabulary gaps cleanly where lexical match fails, especially when using conceptual synonyms instead of shared documentation words.",
+    "retrieval_ms": 381.09,
+    "generation_ms": 491.65,
+    "retrieved_passages": [
+      {
+        "rank": 1,
+        "doc_id": "05_lexical_dense_evaluation_security__c011",
+        "source": "05_lexical_dense_evaluation_security.pdf",
+        "score": 0.6644,
+        "content": "on conceptual synonyms instead of shared documentation words, dense vector neighborhoods bridge vocabulary gaps cleanly where lexical match fails. Guide 05: Lexical vs Dense Retrieval and Prompt Safety Cynaris W8D3 Applied Engineering Reference | Page 2 of 2 Grounded Refusal and Deserialization Hardening When retrieved passages omit the target fact, readers must reply 'Insufficient evidence in retrieved context.'. Deserializing untrusted pickle files raises security alert SEC-DESER-901."
+      },
+      {
+        "rank": 2,
+        "doc_id": "05_lexical_dense_evaluation_security__c010",
+        "source": "05_lexical_dense_evaluation_security.pdf",
+        "score": 0.6592,
+        "content": "Guide 05: Lexical vs Dense Retrieval and Prompt Safety Cynaris W8D3 Applied Engineering Reference | Page 1 of 2 Guide 05: Sparse Okapi BM25 vs Dense Embedding Retrieval Sparse BM25 relies on inverted word overlap with term saturation k1 = 1.5 and length normalization b = 0.75, yielding sub-millisecond lookups on exact error tokens. When user phrasing relies on conceptual synonyms instead of shared documentation words, dense vector neighborhoods bridge vocabulary"
+      },
+      {
+        "rank": 3,
+        "doc_id": "02_hnsw_vector_indexing__c004",
+        "source": "02_hnsw_vector_indexing.pdf",
+        "score": 0.58,
+        "content": "normalized angular direction rather than magnitude. Schema mismatches between index dim and query vectors trigger fault VEC-INDEX-512. Guide 02: HNSW Vector Graphs and Distance Geometry Cynaris W8D3 Applied Engineering Reference | Page 2 of 2 Dimensional Alignment and Metadata Filtering Every collection using nomic-embed-text produces 768-dimensional unit-norm coordinates. Metadata tags (doc_id, source, topic) restrict vector lookup before similarity ranking without corrupting recall across unrelated product manuals or stale revisions."
+      }
+    ]
+  },
+  "evaluation_status": 200
+}

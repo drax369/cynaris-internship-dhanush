@@ -1,0 +1,419 @@
+{
+  "config": {
+    "name": "optimized_cand_compact_450_k2",
+    "chunk_size": 450,
+    "chunk_overlap": 80,
+    "top_k": 2,
+    "chunk_count": 44,
+    "duplicates_skipped": 0,
+    "embed_model": "nomic-embed-text",
+    "generation_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b"
+  },
+  "index_stats": {
+    "config_name": "optimized_cand_compact_450_k2",
+    "document_count": 8,
+    "chunk_count": 44,
+    "duplicates_skipped": 0,
+    "chunk_size": 450,
+    "chunk_overlap": 80,
+    "top_k": 2,
+    "mean_chunk_chars": 231.8,
+    "indexing_ms": 384.88
+  },
+  "timing": {
+    "indexing_ms": 384.88,
+    "qa_elapsed_s": 6.15,
+    "ragas_eval_s": 277.12
+  },
+  "qa_records": [
+    {
+      "question_id": "EVAL01",
+      "domain": "indexing_chunking",
+      "target_doc": "01_vector_indexing_and_chunking.md",
+      "user_input": "What HNSW parameters (M, ef_construction, ef_search, and space metric) are configured on W8D2 ChromaDB collections?",
+      "reference": "W8D2 ChromaDB collections configure hnsw:space = cosine with M = 16, ef_construction = 200, and query-time ef_search = 100.",
+      "response": "M = 16, ef_construction = 200, ef_search = 100, space = cosine",
+      "retrieved_contexts": [
+        "All W8D2 Chroma collections specify hnsw:space = cosine so normalized dense vectors rank strictly by angular orientation rather than Euclidean magnitude. Collection construction sets ef_construction = 200 and M = 16 bi-directional links, while query lookup runs with ef_search = 100",
+        "## 2. ChromaDB HNSW Cosine Index Parameters"
+      ],
+      "retrieved_sources": [
+        "01_vector_indexing_and_chunking.md",
+        "01_vector_indexing_and_chunking.md"
+      ],
+      "retrieved_similarities": [
+        0.8281,
+        0.7423
+      ],
+      "retrieval_ms": 19.72,
+      "generation_ms": 3319.5
+    },
+    {
+      "question_id": "EVAL02",
+      "domain": "retrieval_architecture",
+      "target_doc": "02_hybrid_retrieval_and_reranking.md",
+      "user_input": "How many dimensions does nomic-embed-text produce and what rrf_k constant is used by Reciprocal Rank Fusion?",
+      "reference": "nomic-embed-text produces 768-dimensional embeddings and Reciprocal Rank Fusion uses smoothing constant rrf_k = 60.",
+      "response": "nomic-embed-text produces 768-dimensional unit-norm embeddings. The Reciprocal Rank Fusion uses rrf_k = 60.",
+      "retrieved_contexts": [
+        "## 3. Reciprocal Rank Fusion and Cross-Encoder Budget\nWhen combining sparse and dense rankings, Reciprocal Rank Fusion aggregates reciprocal rank scores with smoothing constant rrf_k = 60. While cross-encoder rerankers improve top-2 precision on ambiguous corpora, running heavy transformer rerankers concurrently inside 6 GB VRAM increases tail latency unless scheduled sequentially.",
+        "# Hybrid Retrieval and Reranking\n\n## 1. Dense Bi-Encoders vs Sparse Lexical Search\nDense bi-encoders such as nomic-embed-text encode passages into 768-dimensional unit-norm embeddings suited for paraphrased semantic questions. Sparse Okapi BM25 scores term overlap using saturation parameter k1 = 1.5 and length normalization constant b = 0.75, making BM25 strong on rare error strings like ERR-VEC-409 and ERR-IDX-768."
+      ],
+      "retrieved_sources": [
+        "02_hybrid_retrieval_and_reranking.md",
+        "02_hybrid_retrieval_and_reranking.md"
+      ],
+      "retrieved_similarities": [
+        0.7204,
+        0.6183
+      ],
+      "retrieval_ms": 23.55,
+      "generation_ms": 447.73
+    },
+    {
+      "question_id": "EVAL03",
+      "domain": "local_inference",
+      "target_doc": "03_ollama_quantization_and_vram.md",
+      "user_input": "What is the total GPU VRAM capacity on the RTX 4050 and which Ollama flags stabilize JSON judging?",
+      "reference": "The RTX 4050 Laptop GPU has 6141 MiB total VRAM, and Ollama stabilizes JSON judging using format='json' with temperature = 0.0 and keep_alive = 0 when swapping.",
+      "response": "Insufficient evidence in retrieved context.",
+      "retrieved_contexts": [
+        "## 1. Memory Budget on RTX 4050 Laptop GPUs",
+        "The development workstation houses an NVIDIA RTX 4050 Laptop GPU with 6141 MiB of dedicated VRAM. Quantized Q4_K_M checkpoints occupy approximately 1.93 GB for qwen2.5:3b (3.1B parameters) and 2.02 GB for llama3.2:3b (3.2B parameters), whereas nomic-embed-text (137M parameters) requires roughly 0.27 GB. Keeping generation context at num_ctx = 4096 leaves comfortable headroom inside VRAM without spilling layers onto host DDR memory."
+      ],
+      "retrieved_sources": [
+        "03_ollama_quantization_and_vram.md",
+        "03_ollama_quantization_and_vram.md"
+      ],
+      "retrieved_similarities": [
+        0.7483,
+        0.7258
+      ],
+      "retrieval_ms": 15.34,
+      "generation_ms": 171.57
+    },
+    {
+      "question_id": "EVAL04",
+      "domain": "ragas_evaluation",
+      "target_doc": "04_ragas_evaluation_framework.md",
+      "user_input": "How does Ragas Answer Relevancy score responses and what RunConfig setting prevents local Ollama concurrency timeouts?",
+      "reference": "Answer Relevancy generates synthetic questions from the response and computes mean cosine similarity against user_input, while RunConfig(max_workers=1, timeout=180) enforces sequential calls to avoid concurrency timeouts.",
+      "response": "Insufficient evidence in retrieved context.",
+      "retrieved_contexts": [
+        "In Ragas 0.4.4, ragas.evaluate() operates cleanly with LangchainLLMWrapper(ChatOllama(..., format='json')) and LangchainEmbeddingsWrapper(OllamaEmbeddings(model='nomic-embed-text')) alongside RunConfig(max_workers=1, timeout=180)",
+        "## 3. Local Ollama Compatibility and RunConfig Serialization"
+      ],
+      "retrieved_sources": [
+        "04_ragas_evaluation_framework.md",
+        "04_ragas_evaluation_framework.md"
+      ],
+      "retrieved_similarities": [
+        0.7426,
+        0.7183
+      ],
+      "retrieval_ms": 14.4,
+      "generation_ms": 157.23
+    },
+    {
+      "question_id": "EVAL05",
+      "domain": "ragas_evaluation",
+      "target_doc": "04_ragas_evaluation_framework.md",
+      "user_input": "Why does tuning chunk_size and top_k affect Context Precision and Context Recall in Ragas?",
+      "reference": "Context Precision evaluates whether relevant chunks outrank irrelevant ones using weighted Average Precision@k and Context Recall measures how much of the reference answer is attributable to retrieved_contexts, so resizing and reordering chunks changes both directly.",
+      "response": "Insufficient evidence in retrieved context.",
+      "retrieved_contexts": [
+        ". Because retrieval changes directly reorder and resize contexts, tuning chunk_size and top_k alters Context Precision and Context Recall first.",
+        "Setting retrieval top_k too high, such as k = 5 or k = 6 on a focused manual set, drags distractor passages into the prompt context and suppresses Context Precision even when the target passage sits at rank 1. Conversely, retrieving too few tiny chunks risks missing multi-sentence evidence and depressing Context Recall"
+      ],
+      "retrieved_sources": [
+        "04_ragas_evaluation_framework.md",
+        "02_hybrid_retrieval_and_reranking.md"
+      ],
+      "retrieved_similarities": [
+        0.8431,
+        0.7248
+      ],
+      "retrieval_ms": 16.06,
+      "generation_ms": 153.95
+    },
+    {
+      "question_id": "EVAL06",
+      "domain": "production_serving",
+      "target_doc": "05_fastapi_serving_and_slos.md",
+      "user_input": "What are all four operational SLO alert thresholds (latency, 5xx rate, abstention rate, and similarity floor) plus minimum query guard?",
+      "reference": "Alerts trigger when p95 latency exceeds 2500.0 ms, HTTP 5xx rate exceeds 5 percent, abstention rate exceeds 35 percent (once at least 5 RAG queries exist), or mean top cosine similarity falls below 0.35.",
+      "response": "Insufficient evidence in retrieved context.",
+      "retrieved_contexts": [
+        "## 2. Operational SLOs and Linear-Interpolated Percentiles\nService-level telemetry tracks a bounded sliding window of the most recent 500 HTTP requests and retrieval outcomes. Alert thresholds trigger warnings when p95 latency exceeds 2500.0 ms, HTTP 5xx error rate exceeds 5 percent, abstention rate exceeds 35 percent (evaluated once at least 5 RAG queries exist), or mean top cosine similarity drops below 0.35.",
+        "## 2. Re-Indexing Triggers and Telemetry Lineage\nPersistent MLOps tracking logs parameters, metric scores, and latencies into a local SQLite MLflow backend (`sqlite:///mlflow.db`). Retraining or re-indexing triggers fire automatically whenever sustained low similarity signals vocabulary shift across incoming queries or when source manual revisions alter more than 20 percent of indexed SHA-256 chunk hashes."
+      ],
+      "retrieved_sources": [
+        "05_fastapi_serving_and_slos.md",
+        "06_mlops_drift_and_observability.md"
+      ],
+      "retrieved_similarities": [
+        0.8066,
+        0.6716
+      ],
+      "retrieval_ms": 15.57,
+      "generation_ms": 177.76
+    },
+    {
+      "question_id": "EVAL07",
+      "domain": "mlops_observability",
+      "target_doc": "06_mlops_drift_and_observability.md",
+      "user_input": "Why must retrieval optimization run on a separate calibration split instead of the final Ragas evaluation questions?",
+      "reference": "Tuning directly on final evaluation questions introduces hyperparameter overfitting and invalidates benchmark results, so optimization should use a disjoint development calibration split while keeping the evaluation set untouched.",
+      "response": "Insufficient evidence in retrieved context.",
+      "retrieved_contexts": [
+        "Tuning retrieval parameters directly against the final evaluation set causes subtle hyperparameter overfitting and invalidated benchmark claims. Sound experimental discipline freezes an immutable baseline run first, sweeps candidate chunk_size and top_k values strictly on a separate development calibration set, locks the chosen configuration, and evaluates once on the untouched held-out set.",
+        "## 1. Core Generation and Retrieval Metric Definitions\nRagas evaluates RAG pipelines across four complementary dimensions. Faithfulness measures the fraction of factual claims in the generated response that can be strictly inferred from retrieved_contexts alone. Answer Relevancy reverses generated claims into synthetic questions and computes mean cosine similarity against user_input using the configured embedding model."
+      ],
+      "retrieved_sources": [
+        "06_mlops_drift_and_observability.md",
+        "04_ragas_evaluation_framework.md"
+      ],
+      "retrieved_similarities": [
+        0.7386,
+        0.7067
+      ],
+      "retrieval_ms": 19.64,
+      "generation_ms": 167.35
+    },
+    {
+      "question_id": "EVAL08",
+      "domain": "responsible_ai",
+      "target_doc": "07_responsible_ai_fairness.md",
+      "user_input": "What four-fifths Disparate Impact target is used and how did training-only Reweighing change Adult Income Disparate Impact?",
+      "reference": "Fairness auditing uses a four-fifths Disparate Impact lower bound of 0.80, and training-only AIF360 Reweighing raised Adult Income Disparate Impact from 0.3068 to 0.6706.",
+      "response": "The four-fifths Disparate Impact target used is 0.80. Training-only Reweighing adjusted Adult Income Disparate Impact from 0.3068 to 0.6706.",
+      "retrieved_contexts": [
+        ". AIF360 Reweighing adjusts training sample weights strictly on the training partition before model fitting, raising Disparate Impact on Adult Income from 0.3068 to 0.6706 while keeping holdout evaluation data untouched.",
+        "Fairness auditing evaluates protected subgroups using Disparate Impact (with an acceptable four-fifths lower bound of 0.80), Statistical Parity Difference (target close to 0.0), Equal Opportunity Difference, and Average Odds Difference"
+      ],
+      "retrieved_sources": [
+        "07_responsible_ai_fairness.md",
+        "07_responsible_ai_fairness.md"
+      ],
+      "retrieved_similarities": [
+        0.7719,
+        0.6486
+      ],
+      "retrieval_ms": 15.12,
+      "generation_ms": 577.36
+    },
+    {
+      "question_id": "EVAL09",
+      "domain": "responsible_ai",
+      "target_doc": "07_responsible_ai_fairness.md",
+      "user_input": "Which SHAP explainer gives exact closed-form attributions for linear models without perturbation noise?",
+      "reference": "shap.LinearExplainer provides exact closed-form Shapley attributions for linear models without Monte Carlo perturbation variance.",
+      "response": "shap.LinearExplainer",
+      "retrieved_contexts": [
+        "## 2. Model Explainability and Demographic Scope Disclosure\nLinear models support exact closed-form Shapley attribution via shap.LinearExplainer without Monte Carlo perturbation variance. Model cards must explicitly disclose dataset limits and abstain from fabricating demographic bias statistics when a deployed model, such as a text sentiment classifier, was trained without demographic attributes.",
+        "## 2. Grounded Abstention Thresholding\nWhen maximum cosine similarity across retrieved chunks falls below min_similarity = 0.25 (or retrieved context omits the requested entity completely), the generator must return the exact abstention string 'Insufficient evidence in retrieved context.' instead of extrapolating from parametric pretraining weights."
+      ],
+      "retrieved_sources": [
+        "07_responsible_ai_fairness.md",
+        "08_prompt_security_and_grounding.md"
+      ],
+      "retrieved_similarities": [
+        0.7875,
+        0.615
+      ],
+      "retrieval_ms": 14.85,
+      "generation_ms": 139.46
+    },
+    {
+      "question_id": "EVAL10",
+      "domain": "security_grounding",
+      "target_doc": "08_prompt_security_and_grounding.md",
+      "user_input": "Below what minimum cosine similarity floor must the RAG generator return the exact abstention string?",
+      "reference": "When maximum cosine similarity drops below min_similarity = 0.25 or context omits the entity, the generator returns 'Insufficient evidence in retrieved context.'.",
+      "response": "0.25",
+      "retrieved_contexts": [
+        "## 2. Grounded Abstention Thresholding\nWhen maximum cosine similarity across retrieved chunks falls below min_similarity = 0.25 (or retrieved context omits the requested entity completely), the generator must return the exact abstention string 'Insufficient evidence in retrieved context.' instead of extrapolating from parametric pretraining weights.",
+        "## 1. Core Generation and Retrieval Metric Definitions\nRagas evaluates RAG pipelines across four complementary dimensions. Faithfulness measures the fraction of factual claims in the generated response that can be strictly inferred from retrieved_contexts alone. Answer Relevancy reverses generated claims into synthetic questions and computes mean cosine similarity against user_input using the configured embedding model."
+      ],
+      "retrieved_sources": [
+        "08_prompt_security_and_grounding.md",
+        "04_ragas_evaluation_framework.md"
+      ],
+      "retrieved_similarities": [
+        0.8154,
+        0.6433
+      ],
+      "retrieval_ms": 16.67,
+      "generation_ms": 115.59
+    }
+  ],
+  "ragas": {
+    "ragas_version": "0.4.4",
+    "judge_model": "qwen2.5:3b",
+    "embed_model": "nomic-embed-text",
+    "max_workers": 1,
+    "timeout_s": 180,
+    "eval_elapsed_s": 277.12,
+    "questions_evaluated": 10,
+    "warnings_recorded": [
+      "DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='...'))",
+      "DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; client = OpenAI(api_key='...'); llm = llm_factory('gpt-4o-mini', client=client)",
+      "DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings",
+      "DeprecationWarning: evaluate() is deprecated and will be removed in a future version. Use the @experiment decorator instead. See https://docs.ragas.io/en/latest/concepts/experiment/ for more information.",
+      "DeprecationWarning: aevaluate() is deprecated and will be removed in a future version. Use the @experiment decorator instead. See https://docs.ragas.io/en/latest/concepts/experiment/ for more information."
+    ],
+    "deterministic_retrieval": {
+      "doc_precision_at_k": 0.75,
+      "doc_recall_at_k": 1.0,
+      "mrr": 1.0,
+      "mean_context_chars": 597.9
+    },
+    "metrics": {
+      "faithfulness": 0.4,
+      "answer_relevancy": 0.3721,
+      "context_precision": 0.8,
+      "context_recall": 0.95
+    },
+    "nan_counts": {
+      "faithfulness": 0,
+      "answer_relevancy": 0,
+      "context_precision": 0,
+      "context_recall": 0
+    },
+    "lowest_metric": "answer_relevancy",
+    "lowest_score": 0.3721,
+    "per_question": [
+      {
+        "user_input": "What HNSW parameters (M, ef_construction, ef_search, and space metric) are configured on W8D2 ChromaDB collections?",
+        "retrieved_contexts": [
+          "All W8D2 Chroma collections specify hnsw:space = cosine so normalized dense vectors rank strictly by angular orientation rather than Euclidean magnitude. Collection construction sets ef_construction = 200 and M = 16 bi-directional links, while query lookup runs with ef_search = 100",
+          "## 2. ChromaDB HNSW Cosine Index Parameters"
+        ],
+        "response": "M = 16, ef_construction = 200, ef_search = 100, space = cosine",
+        "reference": "W8D2 ChromaDB collections configure hnsw:space = cosine with M = 16, ef_construction = 200, and query-time ef_search = 100.",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7288937073431939,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "How many dimensions does nomic-embed-text produce and what rrf_k constant is used by Reciprocal Rank Fusion?",
+        "retrieved_contexts": [
+          "## 3. Reciprocal Rank Fusion and Cross-Encoder Budget\nWhen combining sparse and dense rankings, Reciprocal Rank Fusion aggregates reciprocal rank scores with smoothing constant rrf_k = 60. While cross-encoder rerankers improve top-2 precision on ambiguous corpora, running heavy transformer rerankers concurrently inside 6 GB VRAM increases tail latency unless scheduled sequentially.",
+          "# Hybrid Retrieval and Reranking\n\n## 1. Dense Bi-Encoders vs Sparse Lexical Search\nDense bi-encoders such as nomic-embed-text encode passages into 768-dimensional unit-norm embeddings suited for paraphrased semantic questions. Sparse Okapi BM25 scores term overlap using saturation parameter k1 = 1.5 and length normalization constant b = 0.75, making BM25 strong on rare error strings like ERR-VEC-409 and ERR-IDX-768."
+        ],
+        "response": "nomic-embed-text produces 768-dimensional unit-norm embeddings. The Reciprocal Rank Fusion uses rrf_k = 60.",
+        "reference": "nomic-embed-text produces 768-dimensional embeddings and Reciprocal Rank Fusion uses smoothing constant rrf_k = 60.",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9502254811141589,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "What is the total GPU VRAM capacity on the RTX 4050 and which Ollama flags stabilize JSON judging?",
+        "retrieved_contexts": [
+          "## 1. Memory Budget on RTX 4050 Laptop GPUs",
+          "The development workstation houses an NVIDIA RTX 4050 Laptop GPU with 6141 MiB of dedicated VRAM. Quantized Q4_K_M checkpoints occupy approximately 1.93 GB for qwen2.5:3b (3.1B parameters) and 2.02 GB for llama3.2:3b (3.2B parameters), whereas nomic-embed-text (137M parameters) requires roughly 0.27 GB. Keeping generation context at num_ctx = 4096 leaves comfortable headroom inside VRAM without spilling layers onto host DDR memory."
+        ],
+        "response": "Insufficient evidence in retrieved context.",
+        "reference": "The RTX 4050 Laptop GPU has 6141 MiB total VRAM, and Ollama stabilizes JSON judging using format='json' with temperature = 0.0 and keep_alive = 0 when swapping.",
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.49999999995,
+        "context_recall": 0.5
+      },
+      {
+        "user_input": "How does Ragas Answer Relevancy score responses and what RunConfig setting prevents local Ollama concurrency timeouts?",
+        "retrieved_contexts": [
+          "In Ragas 0.4.4, ragas.evaluate() operates cleanly with LangchainLLMWrapper(ChatOllama(..., format='json')) and LangchainEmbeddingsWrapper(OllamaEmbeddings(model='nomic-embed-text')) alongside RunConfig(max_workers=1, timeout=180)",
+          "## 3. Local Ollama Compatibility and RunConfig Serialization"
+        ],
+        "response": "Insufficient evidence in retrieved context.",
+        "reference": "Answer Relevancy generates synthetic questions from the response and computes mean cosine similarity against user_input, while RunConfig(max_workers=1, timeout=180) enforces sequential calls to avoid concurrency timeouts.",
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "Why does tuning chunk_size and top_k affect Context Precision and Context Recall in Ragas?",
+        "retrieved_contexts": [
+          ". Because retrieval changes directly reorder and resize contexts, tuning chunk_size and top_k alters Context Precision and Context Recall first.",
+          "Setting retrieval top_k too high, such as k = 5 or k = 6 on a focused manual set, drags distractor passages into the prompt context and suppresses Context Precision even when the target passage sits at rank 1. Conversely, retrieving too few tiny chunks risks missing multi-sentence evidence and depressing Context Recall"
+        ],
+        "response": "Insufficient evidence in retrieved context.",
+        "reference": "Context Precision evaluates whether relevant chunks outrank irrelevant ones using weighted Average Precision@k and Context Recall measures how much of the reference answer is attributable to retrieved_contexts, so resizing and reordering chunks changes both directly.",
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "What are all four operational SLO alert thresholds (latency, 5xx rate, abstention rate, and similarity floor) plus minimum query guard?",
+        "retrieved_contexts": [
+          "## 2. Operational SLOs and Linear-Interpolated Percentiles\nService-level telemetry tracks a bounded sliding window of the most recent 500 HTTP requests and retrieval outcomes. Alert thresholds trigger warnings when p95 latency exceeds 2500.0 ms, HTTP 5xx error rate exceeds 5 percent, abstention rate exceeds 35 percent (evaluated once at least 5 RAG queries exist), or mean top cosine similarity drops below 0.35.",
+          "## 2. Re-Indexing Triggers and Telemetry Lineage\nPersistent MLOps tracking logs parameters, metric scores, and latencies into a local SQLite MLflow backend (`sqlite:///mlflow.db`). Retraining or re-indexing triggers fire automatically whenever sustained low similarity signals vocabulary shift across incoming queries or when source manual revisions alter more than 20 percent of indexed SHA-256 chunk hashes."
+        ],
+        "response": "Insufficient evidence in retrieved context.",
+        "reference": "Alerts trigger when p95 latency exceeds 2500.0 ms, HTTP 5xx rate exceeds 5 percent, abstention rate exceeds 35 percent (once at least 5 RAG queries exist), or mean top cosine similarity falls below 0.35.",
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "Why must retrieval optimization run on a separate calibration split instead of the final Ragas evaluation questions?",
+        "retrieved_contexts": [
+          "Tuning retrieval parameters directly against the final evaluation set causes subtle hyperparameter overfitting and invalidated benchmark claims. Sound experimental discipline freezes an immutable baseline run first, sweeps candidate chunk_size and top_k values strictly on a separate development calibration set, locks the chosen configuration, and evaluates once on the untouched held-out set.",
+          "## 1. Core Generation and Retrieval Metric Definitions\nRagas evaluates RAG pipelines across four complementary dimensions. Faithfulness measures the fraction of factual claims in the generated response that can be strictly inferred from retrieved_contexts alone. Answer Relevancy reverses generated claims into synthetic questions and computes mean cosine similarity against user_input using the configured embedding model."
+        ],
+        "response": "Insufficient evidence in retrieved context.",
+        "reference": "Tuning directly on final evaluation questions introduces hyperparameter overfitting and invalidates benchmark results, so optimization should use a disjoint development calibration split while keeping the evaluation set untouched.",
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "What four-fifths Disparate Impact target is used and how did training-only Reweighing change Adult Income Disparate Impact?",
+        "retrieved_contexts": [
+          ". AIF360 Reweighing adjusts training sample weights strictly on the training partition before model fitting, raising Disparate Impact on Adult Income from 0.3068 to 0.6706 while keeping holdout evaluation data untouched.",
+          "Fairness auditing evaluates protected subgroups using Disparate Impact (with an acceptable four-fifths lower bound of 0.80), Statistical Parity Difference (target close to 0.0), Equal Opportunity Difference, and Average Odds Difference"
+        ],
+        "response": "The four-fifths Disparate Impact target used is 0.80. Training-only Reweighing adjusted Adult Income Disparate Impact from 0.3068 to 0.6706.",
+        "reference": "Fairness auditing uses a four-fifths Disparate Impact lower bound of 0.80, and training-only AIF360 Reweighing raised Adult Income Disparate Impact from 0.3068 to 0.6706.",
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9015058167782573,
+        "context_precision": 0.0,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "Which SHAP explainer gives exact closed-form attributions for linear models without perturbation noise?",
+        "retrieved_contexts": [
+          "## 2. Model Explainability and Demographic Scope Disclosure\nLinear models support exact closed-form Shapley attribution via shap.LinearExplainer without Monte Carlo perturbation variance. Model cards must explicitly disclose dataset limits and abstain from fabricating demographic bias statistics when a deployed model, such as a text sentiment classifier, was trained without demographic attributes.",
+          "## 2. Grounded Abstention Thresholding\nWhen maximum cosine similarity across retrieved chunks falls below min_similarity = 0.25 (or retrieved context omits the requested entity completely), the generator must return the exact abstention string 'Insufficient evidence in retrieved context.' instead of extrapolating from parametric pretraining weights."
+        ],
+        "response": "shap.LinearExplainer",
+        "reference": "shap.LinearExplainer provides exact closed-form Shapley attributions for linear models without Monte Carlo perturbation variance.",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6483074093121217,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      {
+        "user_input": "Below what minimum cosine similarity floor must the RAG generator return the exact abstention string?",
+        "retrieved_contexts": [
+          "## 2. Grounded Abstention Thresholding\nWhen maximum cosine similarity across retrieved chunks falls below min_similarity = 0.25 (or retrieved context omits the requested entity completely), the generator must return the exact abstention string 'Insufficient evidence in retrieved context.' instead of extrapolating from parametric pretraining weights.",
+          "## 1. Core Generation and Retrieval Metric Definitions\nRagas evaluates RAG pipelines across four complementary dimensions. Faithfulness measures the fraction of factual claims in the generated response that can be strictly inferred from retrieved_contexts alone. Answer Relevancy reverses generated claims into synthetic questions and computes mean cosine similarity against user_input using the configured embedding model."
+        ],
+        "response": "0.25",
+        "reference": "When maximum cosine similarity drops below min_similarity = 0.25 or context omits the entity, the generator returns 'Insufficient evidence in retrieved context.'.",
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.49212246888421146,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    ]
+  }
+}

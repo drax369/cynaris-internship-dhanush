@@ -1,0 +1,615 @@
+{
+  "indexing": {
+    "files_indexed": 5,
+    "documents_written": 18,
+    "stored_chunks": 18,
+    "indexing_latency_ms": 27.96
+  },
+  "evaluation": {
+    "api_mapping": {
+      "FileConverter": {
+        "modern_haystack_component": "haystack.components.converters.PyPDFToDocument + DocumentSplitter",
+        "rationale": "Haystack 2.x/3.x separates PDF extraction (PyPDFToDocument) from chunk granularity (DocumentSplitter) inside an explicit indexing Pipeline."
+      },
+      "DocumentStore": {
+        "modern_haystack_component": "haystack.document_stores.in_memory.InMemoryDocumentStore + DocumentWriter",
+        "rationale": "Stores chunked Document objects and metadata in memory with explicit DuplicatePolicy."
+      },
+      "BM25Retriever": {
+        "modern_haystack_component": "haystack.components.retrievers.in_memory.InMemoryBM25Retriever",
+        "rationale": "Performs sparse Okapi BM25 lexical scoring over indexed Document content."
+      },
+      "Reader": {
+        "modern_haystack_component": "ChatPromptBuilder + OllamaChatGenerator",
+        "rationale": "Haystack 3.6 removed legacy extractive FARMReader/TransformersReader classes; grounded reading is performed cleanly by ChatPromptBuilder + local OllamaChatGenerator."
+      }
+    },
+    "summary": {
+      "count": 10.0,
+      "mean_precision_at_1": 1.0,
+      "mean_precision_at_3": 0.3666,
+      "mean_precision_at_5": 0.3583,
+      "mean_recall_at_5": 1.0,
+      "mrr": 1.0,
+      "mean_latency_ms": 0.51
+    },
+    "top1_accuracy": 1.0,
+    "records": [
+      {
+        "question_id": "Q01",
+        "category": "factual_exact",
+        "question": "What chunk_size, chunk_overlap, and HNSW ef_construction values are recommended for technical RAG indexing?",
+        "relevant_filenames": [
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "top_5_sources": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.45,
+        "rag_total_latency_ms": 6535.26,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 13.5819,
+            "page_number": 1,
+            "snippet": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2 Document 01: RAG Chunking Strategy and HNSW Index Design 1. Chunking Parameters for Technical Retrieval In producti"
+          },
+          {
+            "rank": 2,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 12.1269,
+            "page_number": 1,
+            "snippet": "The Cynaris Week 7 baseline standardizes chunk_size = 450 characters with chunk_overlap = 75 characters across structured technical manuals. Adding a 75-character overlap guarantee"
+          },
+          {
+            "rank": 3,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 7.764,
+            "page_number": 2,
+            "snippet": "Indexing Page 2 of 2 2. Vector Index Configuration and Page Metadata ChromaDB collections in Week 7 configure cosine distance via hnsw:space = cosine, paired with HNSW construction"
+          }
+        ],
+        "answer": "According to [1] and [2], the recommended chunking parameters are:\n\n* chunk_size = 450 characters\n* chunk_overlap = 75 characters\n\nAdditionally, the recommended HNSW construction parameter is:\n\n* ef_construction = 200\n\nThese values are specified in the Cynaris Week 7 baseline standard.",
+        "expected_keywords": [
+          "450",
+          "75",
+          "200"
+        ],
+        "matched_keywords": [
+          "450",
+          "75",
+          "200"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q02",
+        "category": "lexical_identifier",
+        "question": "What do error codes ERR-CHROMA-409 and VEC-DIM-768 indicate during vector ingestion?",
+        "relevant_filenames": [
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "top_5_sources": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.6,
+        "rag_total_latency_ms": 948.28,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "02_hybrid_retrieval_bm25_dense.pdf",
+            "score": 22.6818,
+            "page_number": 1,
+            "snippet": "0.75. BM25 excels when queries contain exact codes, part numbers, or error strings such as ERR-CHROMA-409 (collection schema mismatch) and VEC-DIM-768 (embedding dimension verifica"
+          },
+          {
+            "rank": 2,
+            "source_name": "02_hybrid_retrieval_bm25_dense.pdf",
+            "score": 7.9651,
+            "page_number": 2,
+            "snippet": "similarity over normalized dense vectors bridges the vocabulary gap cleanly. However, rare alphanumeric error codes that were underrepresented during pretraining may rank lower und"
+          },
+          {
+            "rank": 3,
+            "source_name": "04_llamaindex_chroma_architecture.pdf",
+            "score": 4.9982,
+            "page_number": 1,
+            "snippet": "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 1 of 2 Document 04: LlamaIndex VectorStoreIndex and Persistent Chroma Storage 1. Ingestion, StorageContext, an"
+          }
+        ],
+        "answer": "According to [2] Source=02_hybrid_retrieval_bm25_dense.pdf | Score=7.9651, error codes ERR-CHROMA-409 and VEC-DIM-768 indicate a \"collection schema mismatch\" and \"embedding dimension verification failure across store migrations\" during vector ingestion.",
+        "expected_keywords": [
+          "ERR-CHROMA-409",
+          "VEC-DIM-768",
+          "schema"
+        ],
+        "matched_keywords": [
+          "ERR-CHROMA-409",
+          "VEC-DIM-768",
+          "schema"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q03",
+        "category": "semantic_paraphrase",
+        "question": "How can trailing explanations avoid being severed from preceding clauses when splitting long technical manuals?",
+        "relevant_filenames": [
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "top_5_sources": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.25,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.6,
+        "rag_total_latency_ms": 735.23,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 21.0773,
+            "page_number": 1,
+            "snippet": "The Cynaris Week 7 baseline standardizes chunk_size = 450 characters with chunk_overlap = 75 characters across structured technical manuals. Adding a 75-character overlap guarantee"
+          },
+          {
+            "rank": 2,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 4.7857,
+            "page_number": 1,
+            "snippet": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2 Document 01: RAG Chunking Strategy and HNSW Index Design 1. Chunking Parameters for Technical Retrieval In producti"
+          },
+          {
+            "rank": 3,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 2.1467,
+            "page_number": 1,
+            "snippet": "Technical Guide 05: RAG Evaluation Metrics, Abstention, and MLOps Security Page 1 of 2 Document 05: Grounded Abstention, RAG Metrics, and Model Security 1. Groundedness Policy and "
+          }
+        ],
+        "answer": "According to [1] Source=01_rag_chunking_and_indexing.pdf | Score=21.0773, adding a 75-character overlap guarantees contextual continuity across adjacent windows, so trailing explanations are not severed from preceding clauses during segmentation.",
+        "expected_keywords": [
+          "overlap",
+          "75",
+          "continuity"
+        ],
+        "matched_keywords": [
+          "overlap",
+          "75",
+          "continuity"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q04",
+        "category": "factual_exact",
+        "question": "What Okapi BM25 parameters k1 and b and RRF constant rrf_k are specified in the retrieval guide?",
+        "relevant_filenames": [
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "top_5_sources": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.5,
+        "precision_at_5": 0.5,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.63,
+        "rag_total_latency_ms": 701.85,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "02_hybrid_retrieval_bm25_dense.pdf",
+            "score": 14.5331,
+            "page_number": 1,
+            "snippet": "Technical Guide 02: Lexical BM25 and Dense Bi-Encoder Retrieval Page 1 of 2 Document 02: BM25 Lexical Matching vs Dense Semantic Embeddings 1. Okapi BM25 Configuration and Exact Id"
+          },
+          {
+            "rank": 2,
+            "source_name": "02_hybrid_retrieval_bm25_dense.pdf",
+            "score": 7.4955,
+            "page_number": 1,
+            "snippet": "0.75. BM25 excels when queries contain exact codes, part numbers, or error strings such as ERR-CHROMA-409 (collection schema mismatch) and VEC-DIM-768 (embedding dimension verifica"
+          },
+          {
+            "rank": 3,
+            "source_name": "01_rag_chunking_and_indexing.pdf",
+            "score": 7.418,
+            "page_number": 1,
+            "snippet": "Technical Guide 01: RAG Chunking and Vector Indexing Page 1 of 2 Document 01: RAG Chunking Strategy and HNSW Index Design 1. Chunking Parameters for Technical Retrieval In producti"
+          }
+        ],
+        "answer": "According to the retrieved context passages:\n\n- Okapi BM25 parameters: k1 = 1.5 and b = 0.75 [1]\n- RRF constant: rrf_k = 60 [2]",
+        "expected_keywords": [
+          "1.5",
+          "0.75",
+          "60"
+        ],
+        "matched_keywords": [
+          "1.5",
+          "0.75",
+          "60"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q05",
+        "category": "hardware_constraint",
+        "question": "Why must two 3B quantized models be executed sequentially on an RTX 4050 GPU with 6 GB VRAM?",
+        "relevant_filenames": [
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "top_5_sources": [
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.61,
+        "rag_total_latency_ms": 1365.72,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 29.0507,
+            "page_number": 1,
+            "snippet": "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2 Document 03: Running Quantized Local LLMs Inside 6 GB VRAM 1. Sequential Model Execution on RTX "
+          },
+          {
+            "rank": 2,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 19.2131,
+            "page_number": 1,
+            "snippet": "Q4_K_M checkpoints require approximately 2.0 GB for llama3.2:3b and 1.9 GB for qwen2.5:3b plus KV-cache. At num_ctx = 4096, resident KV buffers and CUDA runtime overhead push concu"
+          },
+          {
+            "rank": 3,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 14.9999,
+            "page_number": 1,
+            "snippet": "multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially. Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 2 of 2 2. Cold Model Swap "
+          }
+        ],
+        "answer": "According to [2] and [3], two 3B quantized models (llama3.2:3b and qwen2.5:3b) must be executed sequentially on an RTX 4050 GPU with 6 GB VRAM because concurrent loading of these models, at num_ctx = 4096, pushes the concurrent loading of two 3B models close to or past the 6 GB VRAM limit, causing CPU offload slowdowns.",
+        "expected_keywords": [
+          "6141",
+          "KV",
+          "sequentially"
+        ],
+        "matched_keywords": [
+          "sequentially"
+        ],
+        "keyword_hit_rate": 0.33,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q06",
+        "category": "semantic_paraphrase",
+        "question": "Why does the very first inference call take longer than subsequent calls once a local model stays loaded?",
+        "relevant_filenames": [
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "top_5_sources": [
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.45,
+        "rag_total_latency_ms": 1180.02,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 9.7915,
+            "page_number": 2,
+            "snippet": "GPU VRAM; this cold-start weight swap adds hundreds of milliseconds or several seconds to total response latency. Once weights remain cached inside VRAM, subsequent warm requests s"
+          },
+          {
+            "rank": 2,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 8.2163,
+            "page_number": 1,
+            "snippet": "multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially. Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 2 of 2 2. Cold Model Swap "
+          },
+          {
+            "rank": 3,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 6.0363,
+            "page_number": 1,
+            "snippet": "Technical Guide 05: RAG Evaluation Metrics, Abstention, and MLOps Security Page 1 of 2 Document 05: Grounded Abstention, RAG Metrics, and Model Security 1. Groundedness Policy and "
+          }
+        ],
+        "answer": "According to [1] and [2], the initial inference request after switching checkpoints transfers model weights from host system memory into GPU VRAM, which adds hundreds of milliseconds or several seconds to the total response latency. This is a \"cold-start\" weight swap, meaning that the model is being loaded for the first time, resulting in a longer latency compared to subsequent calls where the model is already loaded in GPU VRAM.",
+        "expected_keywords": [
+          "cold",
+          "VRAM",
+          "warm"
+        ],
+        "matched_keywords": [
+          "cold",
+          "VRAM"
+        ],
+        "keyword_hit_rate": 0.67,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q07",
+        "category": "api_architecture",
+        "question": "How does LlamaIndex reconnect to persisted embeddings on disk using ChromaVectorStore and StorageContext?",
+        "relevant_filenames": [
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "top_5_sources": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.44,
+        "rag_total_latency_ms": 825.35,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "04_llamaindex_chroma_architecture.pdf",
+            "score": 16.1244,
+            "page_number": 1,
+            "snippet": "Technical Guide 04: LlamaIndex Indexing and ChromaDB Persistence Page 1 of 2 Document 04: LlamaIndex VectorStoreIndex and Persistent Chroma Storage 1. Ingestion, StorageContext, an"
+          },
+          {
+            "rank": 2,
+            "source_name": "04_llamaindex_chroma_architecture.pdf",
+            "score": 7.6333,
+            "page_number": 1,
+            "snippet": "vectors persist on disk. After application restarts, VectorStoreIndex.from_vector_store(vector_store) reconnects directly to existing ChromaDB collections with similarity_top_k = 3"
+          },
+          {
+            "rank": 3,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 5.8557,
+            "page_number": 2,
+            "snippet": "GPU VRAM; this cold-start weight swap adds hundreds of milliseconds or several seconds to total response latency. Once weights remain cached inside VRAM, subsequent warm requests s"
+          }
+        ],
+        "answer": "According to [1] and [2], LlamaIndex reconnects to persisted embeddings on disk using ChromaVectorStore and StorageContext by calling `VectorStoreIndex.from_vector_store(vector_store)` after application restarts, which reconnects directly to existing ChromaDB collections.",
+        "expected_keywords": [
+          "from_vector_store",
+          "PersistentClient",
+          "ChromaVectorStore"
+        ],
+        "matched_keywords": [
+          "from_vector_store",
+          "ChromaVectorStore"
+        ],
+        "keyword_hit_rate": 0.67,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q08",
+        "category": "factual_exact",
+        "question": "What exact abstention phrase and RAG metrics are defined in the MLOps evaluation and security guide?",
+        "relevant_filenames": [
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "top_5_sources": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.45,
+        "rag_total_latency_ms": 964.41,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 22.7354,
+            "page_number": 1,
+            "snippet": "Technical Guide 05: RAG Evaluation Metrics, Abstention, and MLOps Security Page 1 of 2 Document 05: Grounded Abstention, RAG Metrics, and Model Security 1. Groundedness Policy and "
+          },
+          {
+            "rank": 2,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 20.5203,
+            "page_number": 1,
+            "snippet": "abstain rather than fabricate facts, returning the standard phrase: 'Insufficient evidence in retrieved context.' Core evaluation metrics tracked via MLflow include Precision@K, Re"
+          },
+          {
+            "rank": 3,
+            "source_name": "02_hybrid_retrieval_bm25_dense.pdf",
+            "score": 7.0642,
+            "page_number": 2,
+            "snippet": "Lexical BM25 and Dense Bi-Encoder Retrieval Page 2 of 2 2. Dense Vector Embeddings for Paraphrased Queries Unlike exact lexical matching, dense bi-encoders such as nomic-embed-text"
+          }
+        ],
+        "answer": "The exact abstention phrase and RAG metrics defined in the MLOps evaluation and security guide are:\n\n* Abstention phrase: 'Insufficient evidence in retrieved context.' [1]\n* RAG metrics: Precision@K, Recall@K, Faithfulness, Context Precision, and Answer Relevancy. [2]",
+        "expected_keywords": [
+          "Insufficient evidence",
+          "Faithfulness",
+          "MLflow"
+        ],
+        "matched_keywords": [
+          "Insufficient evidence",
+          "Faithfulness"
+        ],
+        "keyword_hit_rate": 0.67,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q09",
+        "category": "semantic_paraphrase",
+        "question": "What safeguards prevent malicious retrieved text or serialized binaries from compromising an AI pipeline?",
+        "relevant_filenames": [
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "top_5_sources": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.5,
+        "precision_at_5": 0.5,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.44,
+        "rag_total_latency_ms": 1465.16,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 10.2935,
+            "page_number": 2,
+            "snippet": "Safe Serialization Retrieval pipelines treat retrieved PDF and text snippets strictly as untrusted data rather than executable instructions to mitigate indirect prompt injection. F"
+          },
+          {
+            "rank": 2,
+            "source_name": "05_mlops_rag_evaluation_security.pdf",
+            "score": 4.3333,
+            "page_number": 1,
+            "snippet": "abstain rather than fabricate facts, returning the standard phrase: 'Insufficient evidence in retrieved context.' Core evaluation metrics tracked via MLflow include Precision@K, Re"
+          },
+          {
+            "rank": 3,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 3.0658,
+            "page_number": 1,
+            "snippet": "Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 1 of 2 Document 03: Running Quantized Local LLMs Inside 6 GB VRAM 1. Sequential Model Execution on RTX "
+          }
+        ],
+        "answer": "According to [1] and [2], the safeguards that prevent malicious retrieved text or serialized binaries from compromising an AI pipeline are:\n\n* Retrieval pipelines treat retrieved PDF and text snippets strictly as untrusted data rather than executable instructions to mitigate indirect prompt injection.\n* Model artifacts serialized with pickle or joblib must never be deserialized from untrusted origins.\n* JSON manifests, SHA-256 checksums, and typed schemas safeguard runtime state transitions.\n\nThese safeguards are mentioned in the context of safe serialization and treating retrieved data as untrusted.",
+        "expected_keywords": [
+          "untrusted",
+          "pickle",
+          "injection"
+        ],
+        "matched_keywords": [
+          "untrusted",
+          "pickle",
+          "injection"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      },
+      {
+        "question_id": "Q10",
+        "category": "conceptual_benchmarking",
+        "question": "Why should RAG benchmarks isolate one-time document indexing latency from online query latency?",
+        "relevant_filenames": [
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "top_5_sources": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.3333,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "retrieval_latency_ms": 0.46,
+        "rag_total_latency_ms": 559.59,
+        "top_3_chunks": [
+          {
+            "rank": 1,
+            "source_name": "04_llamaindex_chroma_architecture.pdf",
+            "score": 18.6906,
+            "page_number": 2,
+            "snippet": "and indexing latency, which executes once per document update to embed all chunks, and (b) online query plus LLM generation latency per user prompt. Mixing one-time embedding overh"
+          },
+          {
+            "rank": 2,
+            "source_name": "04_llamaindex_chroma_architecture.pdf",
+            "score": 11.4752,
+            "page_number": 1,
+            "snippet": "vectors persist on disk. After application restarts, VectorStoreIndex.from_vector_store(vector_store) reconnects directly to existing ChromaDB collections with similarity_top_k = 3"
+          },
+          {
+            "rank": 3,
+            "source_name": "03_local_llm_quantization_vram.pdf",
+            "score": 5.6982,
+            "page_number": 1,
+            "snippet": "multi-model benchmarks MUST execute llama3.2:3b and qwen2.5:3b sequentially. Technical Guide 03: Local Ollama Quantization and 6 GB VRAM Constraints Page 2 of 2 2. Cold Model Swap "
+          }
+        ],
+        "answer": "RAG benchmarks should isolate one-time document indexing latency from online query latency because mixing the former into the latter misrepresents user-facing response times on warm vector stores [1].",
+        "expected_keywords": [
+          "indexing",
+          "query",
+          "misrepresents"
+        ],
+        "matched_keywords": [
+          "indexing",
+          "query",
+          "misrepresents"
+        ],
+        "keyword_hit_rate": 1.0,
+        "top1_relevant_hit": true
+      }
+    ]
+  }
+}

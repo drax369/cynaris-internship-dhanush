@@ -1,0 +1,382 @@
+{
+  "indexing": {
+    "files_indexed": 5,
+    "chunk_count": 18,
+    "bm25_index_ms": 0.53,
+    "dense_index_ms": 653.93
+  },
+  "evaluation": {
+    "bm25_summary": {
+      "count": 10.0,
+      "mean_precision_at_1": 1.0,
+      "mean_precision_at_3": 0.3666,
+      "mean_precision_at_5": 0.3583,
+      "mean_recall_at_5": 1.0,
+      "mrr": 1.0,
+      "mean_latency_ms": 0.33
+    },
+    "dense_summary": {
+      "count": 10.0,
+      "mean_precision_at_1": 1.0,
+      "mean_precision_at_3": 0.4,
+      "mean_precision_at_5": 0.4,
+      "mean_recall_at_5": 1.0,
+      "mrr": 1.0,
+      "mean_latency_ms": 47.1
+    },
+    "per_query": [
+      {
+        "question_id": "Q01",
+        "category": "factual_exact",
+        "question": "What chunk_size, chunk_overlap, and HNSW ef_construction values are recommended for technical RAG indexing?",
+        "relevant_source": "01_rag_chunking_and_indexing.pdf",
+        "bm25_top1": "01_rag_chunking_and_indexing.pdf",
+        "dense_top1": "01_rag_chunking_and_indexing.pdf",
+        "bm25_top3": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "dense_top3": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.39,
+        "dense_latency_ms": 301.23,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q02",
+        "category": "lexical_identifier",
+        "question": "What do error codes ERR-CHROMA-409 and VEC-DIM-768 indicate during vector ingestion?",
+        "relevant_source": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "dense_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top3": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "dense_top3": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.3,
+        "dense_latency_ms": 15.97,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q03",
+        "category": "semantic_paraphrase",
+        "question": "How can trailing explanations avoid being severed from preceding clauses when splitting long technical manuals?",
+        "relevant_source": "01_rag_chunking_and_indexing.pdf",
+        "bm25_top1": "01_rag_chunking_and_indexing.pdf",
+        "dense_top1": "01_rag_chunking_and_indexing.pdf",
+        "bm25_top3": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "dense_top3": [
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.5,
+        "bm25_p5": 0.25,
+        "dense_p5": 0.5,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.28,
+        "dense_latency_ms": 27.35,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q04",
+        "category": "factual_exact",
+        "question": "What Okapi BM25 parameters k1 and b and RRF constant rrf_k are specified in the retrieval guide?",
+        "relevant_source": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "dense_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top3": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "dense_top3": [
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.5,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.5,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.39,
+        "dense_latency_ms": 20.9,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q05",
+        "category": "hardware_constraint",
+        "question": "Why must two 3B quantized models be executed sequentially on an RTX 4050 GPU with 6 GB VRAM?",
+        "relevant_source": "03_local_llm_quantization_vram.pdf",
+        "bm25_top1": "03_local_llm_quantization_vram.pdf",
+        "dense_top1": "03_local_llm_quantization_vram.pdf",
+        "bm25_top3": [
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "dense_top3": [
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.5,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.5,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.3,
+        "dense_latency_ms": 16.24,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q06",
+        "category": "semantic_paraphrase",
+        "question": "Why does the very first inference call take longer than subsequent calls once a local model stays loaded?",
+        "relevant_source": "03_local_llm_quantization_vram.pdf",
+        "bm25_top1": "03_local_llm_quantization_vram.pdf",
+        "dense_top1": "03_local_llm_quantization_vram.pdf",
+        "bm25_top3": [
+          "03_local_llm_quantization_vram.pdf",
+          "03_local_llm_quantization_vram.pdf",
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "dense_top3": [
+          "03_local_llm_quantization_vram.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.32,
+        "dense_latency_ms": 16.26,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q07",
+        "category": "api_architecture",
+        "question": "How does LlamaIndex reconnect to persisted embeddings on disk using ChromaVectorStore and StorageContext?",
+        "relevant_source": "04_llamaindex_chroma_architecture.pdf",
+        "bm25_top1": "04_llamaindex_chroma_architecture.pdf",
+        "dense_top1": "04_llamaindex_chroma_architecture.pdf",
+        "bm25_top3": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "dense_top3": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.28,
+        "dense_latency_ms": 17.55,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q08",
+        "category": "factual_exact",
+        "question": "What exact abstention phrase and RAG metrics are defined in the MLOps evaluation and security guide?",
+        "relevant_source": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_top1": "05_mlops_rag_evaluation_security.pdf",
+        "dense_top1": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_top3": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "02_hybrid_retrieval_bm25_dense.pdf"
+        ],
+        "dense_top3": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "01_rag_chunking_and_indexing.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.5,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.5,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.4,
+        "dense_latency_ms": 18.46,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q09",
+        "category": "semantic_paraphrase",
+        "question": "What safeguards prevent malicious retrieved text or serialized binaries from compromising an AI pipeline?",
+        "relevant_source": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_top1": "05_mlops_rag_evaluation_security.pdf",
+        "dense_top1": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_top3": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "dense_top3": [
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf",
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.5,
+        "dense_p3": 0.5,
+        "bm25_p5": 0.5,
+        "dense_p5": 0.5,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.31,
+        "dense_latency_ms": 17.91,
+        "winner": "tie"
+      },
+      {
+        "question_id": "Q10",
+        "category": "conceptual_benchmarking",
+        "question": "Why should RAG benchmarks isolate one-time document indexing latency from online query latency?",
+        "relevant_source": "04_llamaindex_chroma_architecture.pdf",
+        "bm25_top1": "04_llamaindex_chroma_architecture.pdf",
+        "dense_top1": "04_llamaindex_chroma_architecture.pdf",
+        "bm25_top3": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "04_llamaindex_chroma_architecture.pdf",
+          "03_local_llm_quantization_vram.pdf"
+        ],
+        "dense_top3": [
+          "04_llamaindex_chroma_architecture.pdf",
+          "01_rag_chunking_and_indexing.pdf",
+          "05_mlops_rag_evaluation_security.pdf"
+        ],
+        "bm25_p1": 1.0,
+        "dense_p1": 1.0,
+        "bm25_p3": 0.3333,
+        "dense_p3": 0.3333,
+        "bm25_p5": 0.3333,
+        "dense_p5": 0.3333,
+        "bm25_r5": 1.0,
+        "dense_r5": 1.0,
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "bm25_latency_ms": 0.32,
+        "dense_latency_ms": 19.12,
+        "winner": "tie"
+      }
+    ],
+    "contrast_probes": [
+      {
+        "probe_id": "P01_ZERO_OVERLAP_SEMANTIC",
+        "question": "Why does transferring neural weights out of host memory stall the opening reply?",
+        "relevant_source": "03_local_llm_quantization_vram.pdf",
+        "bm25_top1": "03_local_llm_quantization_vram.pdf",
+        "dense_top1": "03_local_llm_quantization_vram.pdf",
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "note": "Vocabulary-mismatch paraphrase with minimal exact token overlap against Document 03."
+      },
+      {
+        "probe_id": "P02_SYNONYM_PARAPHRASE",
+        "question": "How do cosine neighborhoods overcome vocabulary gaps for everyday phrasing?",
+        "relevant_source": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "dense_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "note": "Tests semantic comprehension of dense embedding manifolds."
+      },
+      {
+        "probe_id": "P03_EXACT_CODE",
+        "question": "ERR-CHROMA-409",
+        "relevant_source": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "dense_top1": "02_hybrid_retrieval_bm25_dense.pdf",
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "note": "Pure alphanumeric identifier lookup highlighting exact BM25 token matching."
+      },
+      {
+        "probe_id": "P04_ABSTENTION_REFORMULATION",
+        "question": "Which safeguards block untrusted deserialized files from hijacking pipelines?",
+        "relevant_source": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_top1": "05_mlops_rag_evaluation_security.pdf",
+        "dense_top1": "05_mlops_rag_evaluation_security.pdf",
+        "bm25_rr": 1.0,
+        "dense_rr": 1.0,
+        "note": "Tests cross-phrase recall of pickle/joblib and injection security rules."
+      }
+    ]
+  }
+}

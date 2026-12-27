@@ -1,0 +1,72 @@
+[
+  {
+    "question_id": "EVAL01",
+    "domain": "indexing_chunking",
+    "target_doc": "01_vector_indexing_and_chunking.md",
+    "question": "What HNSW parameters (M, ef_construction, ef_search, and space metric) are configured on W8D2 ChromaDB collections?",
+    "reference": "W8D2 ChromaDB collections configure hnsw:space = cosine with M = 16, ef_construction = 200, and query-time ef_search = 100."
+  },
+  {
+    "question_id": "EVAL02",
+    "domain": "retrieval_architecture",
+    "target_doc": "02_hybrid_retrieval_and_reranking.md",
+    "question": "How many dimensions does nomic-embed-text produce and what rrf_k constant is used by Reciprocal Rank Fusion?",
+    "reference": "nomic-embed-text produces 768-dimensional embeddings and Reciprocal Rank Fusion uses smoothing constant rrf_k = 60."
+  },
+  {
+    "question_id": "EVAL03",
+    "domain": "local_inference",
+    "target_doc": "03_ollama_quantization_and_vram.md",
+    "question": "What is the total GPU VRAM capacity on the RTX 4050 and which Ollama flags stabilize JSON judging?",
+    "reference": "The RTX 4050 Laptop GPU has 6141 MiB total VRAM, and Ollama stabilizes JSON judging using format='json' with temperature = 0.0 and keep_alive = 0 when swapping."
+  },
+  {
+    "question_id": "EVAL04",
+    "domain": "ragas_evaluation",
+    "target_doc": "04_ragas_evaluation_framework.md",
+    "question": "How does Ragas Answer Relevancy score responses and what RunConfig setting prevents local Ollama concurrency timeouts?",
+    "reference": "Answer Relevancy generates synthetic questions from the response and computes mean cosine similarity against user_input, while RunConfig(max_workers=1, timeout=180) enforces sequential calls to avoid concurrency timeouts."
+  },
+  {
+    "question_id": "EVAL05",
+    "domain": "ragas_evaluation",
+    "target_doc": "04_ragas_evaluation_framework.md",
+    "question": "Why does tuning chunk_size and top_k affect Context Precision and Context Recall in Ragas?",
+    "reference": "Context Precision evaluates whether relevant chunks outrank irrelevant ones using weighted Average Precision@k and Context Recall measures how much of the reference answer is attributable to retrieved_contexts, so resizing and reordering chunks changes both directly."
+  },
+  {
+    "question_id": "EVAL06",
+    "domain": "production_serving",
+    "target_doc": "05_fastapi_serving_and_slos.md",
+    "question": "What are all four operational SLO alert thresholds (latency, 5xx rate, abstention rate, and similarity floor) plus minimum query guard?",
+    "reference": "Alerts trigger when p95 latency exceeds 2500.0 ms, HTTP 5xx rate exceeds 5 percent, abstention rate exceeds 35 percent (once at least 5 RAG queries exist), or mean top cosine similarity falls below 0.35."
+  },
+  {
+    "question_id": "EVAL07",
+    "domain": "mlops_observability",
+    "target_doc": "06_mlops_drift_and_observability.md",
+    "question": "Why must retrieval optimization run on a separate calibration split instead of the final Ragas evaluation questions?",
+    "reference": "Tuning directly on final evaluation questions introduces hyperparameter overfitting and invalidates benchmark results, so optimization should use a disjoint development calibration split while keeping the evaluation set untouched."
+  },
+  {
+    "question_id": "EVAL08",
+    "domain": "responsible_ai",
+    "target_doc": "07_responsible_ai_fairness.md",
+    "question": "What four-fifths Disparate Impact target is used and how did training-only Reweighing change Adult Income Disparate Impact?",
+    "reference": "Fairness auditing uses a four-fifths Disparate Impact lower bound of 0.80, and training-only AIF360 Reweighing raised Adult Income Disparate Impact from 0.3068 to 0.6706."
+  },
+  {
+    "question_id": "EVAL09",
+    "domain": "responsible_ai",
+    "target_doc": "07_responsible_ai_fairness.md",
+    "question": "Which SHAP explainer gives exact closed-form attributions for linear models without perturbation noise?",
+    "reference": "shap.LinearExplainer provides exact closed-form Shapley attributions for linear models without Monte Carlo perturbation variance."
+  },
+  {
+    "question_id": "EVAL10",
+    "domain": "security_grounding",
+    "target_doc": "08_prompt_security_and_grounding.md",
+    "question": "Below what minimum cosine similarity floor must the RAG generator return the exact abstention string?",
+    "reference": "When maximum cosine similarity drops below min_similarity = 0.25 or context omits the entity, the generator returns 'Insufficient evidence in retrieved context.'."
+  }
+]

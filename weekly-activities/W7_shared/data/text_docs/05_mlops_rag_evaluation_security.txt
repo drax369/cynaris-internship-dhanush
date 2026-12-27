@@ -1,0 +1,18 @@
+Technical Guide 05: RAG Evaluation Metrics, Abstention, and MLOps Security
+Topic: mlops_security
+DocID: doc_05
+
+--- Section / Page 1 ---
+Document 05: Grounded Abstention, RAG Metrics, and Model Security
+1. Groundedness Policy and Evaluation Telemetry
+When retrieved context passages do not contain verifiable facts to answer a user request,
+grounded RAG systems must abstain rather than fabricate facts, returning the standard
+phrase: 'Insufficient evidence in retrieved context.' Core evaluation metrics tracked via
+MLflow include Precision@K, Recall@K, Faithfulness, Context Precision, and Answer Relevancy.
+
+--- Section / Page 2 ---
+2. Prompt-Injection Hygiene and Safe Serialization
+Retrieval pipelines treat retrieved PDF and text snippets strictly as untrusted data rather
+than executable instructions to mitigate indirect prompt injection. Furthermore, model
+artifacts serialized with pickle or joblib must never be deserialized from untrusted origins;
+JSON manifests, SHA-256 checksums, and typed schemas safeguard runtime state transitions.

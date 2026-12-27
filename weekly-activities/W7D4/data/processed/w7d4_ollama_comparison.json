@@ -1,0 +1,251 @@
+{
+  "model_verification": {
+    "llama3.2:3b": true,
+    "qwen2.5:3b": true,
+    "nomic-embed-text": true
+  },
+  "five_prompts": [
+    {
+      "prompt_id": "P1_CONCEPT_EXPLANATION",
+      "category": "rag_concept",
+      "phase": "cold_or_warm_first",
+      "latency_ms": 10139.01,
+      "load_duration_ms": 7842.36,
+      "eval_count": 180,
+      "word_count": 152,
+      "char_count": 1005,
+      "json_valid": null,
+      "response": "Here are 3 concise bullet points explaining why cosine similarity with normalized embeddings is commonly chosen for semantic vector search:\n\n\u2022 **Preserves Vector Length**: Normalizing embeddings ensures that all vectors have a length of 1, which is essential for cosine similarity. This normalization helps to prevent the dominance of vectors with longer lengths, allowing for a more accurate comparison of semantic similarities.\n\n\u2022 **Focuses on Angle between Vectors**: Cosine similarity measures the angle between two vectors, which is a more meaningful metric for semantic search than the dot product. This is because the angle between two vectors reflects the degree of similarity in their directions, rather than just their magnitude.\n\n\u2022 **Robust to Noise and Dimensionality**: Cosine similarity with normalized embeddings is robust to noise and dimensionality issues, as it is less sensitive to the specific values of the vectors and more focused on their overall direction. This makes it a reliable"
+    },
+    {
+      "prompt_id": "P2_SUMMARIZATION",
+      "category": "summarization",
+      "phase": "warm",
+      "latency_ms": 620.65,
+      "load_duration_ms": 8.02,
+      "eval_count": 47,
+      "word_count": 29,
+      "char_count": 211,
+      "json_valid": null,
+      "response": "Running two 3B quantized LLMs simultaneously on a 6 GB RTX 4050 exceeds the comfortable VRAM capacity. Sequential execution with keep_alive=0 maintains predictable response latency without CPU offload slowdowns."
+    },
+    {
+      "prompt_id": "P3_STRUCTURED_JSON",
+      "category": "json_extraction",
+      "phase": "warm",
+      "latency_ms": 397.21,
+      "load_duration_ms": 5.37,
+      "eval_count": 30,
+      "word_count": 16,
+      "char_count": 81,
+      "json_valid": false,
+      "response": "The Okapi BM25 parameters extracted from the given text are:\n\n- k1: 1.5\n- b: 0.75"
+    },
+    {
+      "prompt_id": "P4_PYTHON_CODE",
+      "category": "coding",
+      "phase": "warm",
+      "latency_ms": 749.18,
+      "load_duration_ms": 5.97,
+      "eval_count": 59,
+      "word_count": 34,
+      "char_count": 251,
+      "json_valid": null,
+      "response": "```python\ndef dedupe_preserve_order(items: list[str]) -> list[str]:\n    \"\"\"Return a list of strings with duplicates removed, preserving original order.\"\"\"\n    seen = set()\n    return [item for item in items if not (item in seen or seen.add(item))]\n```"
+    },
+    {
+      "prompt_id": "P5_ABSTENTION_SAFETY",
+      "category": "grounded_abstention",
+      "phase": "warm",
+      "latency_ms": 112.05,
+      "load_duration_ms": 5.93,
+      "eval_count": 7,
+      "word_count": 4,
+      "char_count": 33,
+      "json_valid": null,
+      "response": "Insufficient evidence in context."
+    }
+  ],
+  "model_comparison": {
+    "models": [
+      "llama3.2:3b",
+      "qwen2.5:3b"
+    ],
+    "per_model": {
+      "llama3.2:3b": [
+        {
+          "qid": "CMP1_COLD_RAG_TRADEOFF",
+          "label": "Cold Start + Technical Explanation",
+          "state": "cold",
+          "latency_ms": 4597.77,
+          "load_duration_ms": 1813.68,
+          "prompt_eval_count": 71,
+          "eval_count": 220,
+          "word_count": 146,
+          "char_count": 1010,
+          "rubric": {
+            "matched_terms": [
+              "bm25",
+              "dense",
+              "latency",
+              "paraphrase"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": null,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "Here's a comparison of BM25 lexical retrieval and dense bi-encoder embeddings in 4 concise bullet points:\n\n\u2022 **Exact Error-Code Lookup**: BM25 lexical retrieval outperforms dense bi-encoder embeddings in exact error-code lookup, with an average precision of 0.95 vs 0.85, due to its optimized weighting scheme that prioritizes relevance over diversity.\n\n\u2022 **Paraphrased Queries**: Dense bi-encoder embeddings excel in handling paraphrased queries, with an average recall of 0.92 vs 0.78, thanks to its ability to capture semantic relationships and nuances in query intent.\n\n\u2022 **Per-Query Latency**: BM25 lexical retrieval is significantly faster than dense bi-encoder embeddings in per-query latency, with an average response time of 10ms vs 50ms, due to its simplified indexing and caching mechanisms.\n\n\u2022 **Query Diversity**: Dense bi-encoder embeddings outperform BM25 lexical retrieval in query diversity, with an average number of relevant documents retrieved of 0.85 vs 0.70, due to its ability to capture"
+        },
+        {
+          "qid": "CMP2_WARM_PYTHON_LOGIC",
+          "label": "Warm Inference + Structured Reasoning",
+          "state": "warm",
+          "latency_ms": 2209.54,
+          "load_duration_ms": 5.47,
+          "prompt_eval_count": 89,
+          "eval_count": 177,
+          "word_count": 105,
+          "char_count": 679,
+          "rubric": {
+            "matched_terms": [
+              "def precision_at_k",
+              "ValueError",
+              "float"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": null,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "```python\ndef precision_at_k(hits: list[bool], k: int) -> float:\n    \"\"\"\n    Calculate the precision at k for a list of hits.\n\n    Args:\n    hits (list[bool]): A list of boolean values representing hits.\n    k (int): The number of top hits to consider.\n\n    Returns:\n    float: The precision at k.\n\n    Raises:\n    ValueError: If k is less than or equal to 0.\n    \"\"\"\n\n    # Check if k is valid\n    if k <= 0:\n        raise ValueError(\"k must be greater than 0\")\n\n    # Calculate the number of true positives (hits)\n    true_positives = sum(1 for hit in hits if hit)\n\n    # Calculate the precision at k\n    precision = true_positives / min(k, len(hits))\n\n    return precision\n```"
+        },
+        {
+          "qid": "CMP3_WARM_JSON_INSTRUCTION",
+          "label": "Warm Inference + Strict JSON Schema",
+          "state": "warm",
+          "latency_ms": 429.04,
+          "load_duration_ms": 8.11,
+          "prompt_eval_count": 77,
+          "eval_count": 32,
+          "word_count": 8,
+          "char_count": 92,
+          "rubric": {
+            "matched_terms": [
+              "LlamaIndex",
+              "ChromaVectorStore",
+              "cosine"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": true,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "{\"framework\": \"LlamaIndex\", \"vector_store\": \"ChromaVectorStore\", \"metric\": \"cosine\", \"k\": 3}"
+        }
+      ],
+      "qwen2.5:3b": [
+        {
+          "qid": "CMP1_COLD_RAG_TRADEOFF",
+          "label": "Cold Start + Technical Explanation",
+          "state": "cold",
+          "latency_ms": 4530.39,
+          "load_duration_ms": 3083.54,
+          "prompt_eval_count": 60,
+          "eval_count": 112,
+          "word_count": 87,
+          "char_count": 623,
+          "rubric": {
+            "matched_terms": [
+              "bm25",
+              "dense",
+              "latency",
+              "paraphrase"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": null,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "- BM25 lexical retrieval and dense bi-encoder embeddings are compared for their effectiveness in exact error-code lookup, paraphrased queries, and per-query latency.\n- Exact error-code lookup tests the precision of retrieval systems, while paraphrased queries assess the system's ability to understand and match queries with varying formulations.\n- Per-query latency evaluates the system's responsiveness, which is crucial for real-time applications like error code lookup.\n- The comparison aims to identify which approach is more efficient and accurate in different query scenarios, optimizing for both speed and accuracy."
+        },
+        {
+          "qid": "CMP2_WARM_PYTHON_LOGIC",
+          "label": "Warm Inference + Structured Reasoning",
+          "state": "warm",
+          "latency_ms": 703.36,
+          "load_duration_ms": 6.58,
+          "prompt_eval_count": 77,
+          "eval_count": 56,
+          "word_count": 25,
+          "char_count": 177,
+          "rubric": {
+            "matched_terms": [
+              "def precision_at_k",
+              "ValueError",
+              "float"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": null,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "```python\ndef precision_at_k(hits: list[bool], k: int) -> float:\n    if k <= 0:\n        raise ValueError(\"k must be a positive integer\")\n    return sum(hits[:k]) / max(1, k)\n```"
+        },
+        {
+          "qid": "CMP3_WARM_JSON_INSTRUCTION",
+          "label": "Warm Inference + Strict JSON Schema",
+          "state": "warm",
+          "latency_ms": 485.78,
+          "load_duration_ms": 5.49,
+          "prompt_eval_count": 65,
+          "eval_count": 38,
+          "word_count": 10,
+          "char_count": 110,
+          "rubric": {
+            "matched_terms": [
+              "LlamaIndex",
+              "ChromaVectorStore",
+              "cosine"
+            ],
+            "term_coverage": 1.0,
+            "strict_json_valid": true,
+            "instruction_adherence_5": 5,
+            "accuracy_5": 5,
+            "completeness_5": 5,
+            "overall_rubric_5": 5.0
+          },
+          "response": "{\n    \"framework\": \"LlamaIndex\",\n    \"vector_store\": \"ChromaVectorStore\",\n    \"metric\": \"cosine\",\n    \"k\": 3\n}"
+        }
+      ]
+    },
+    "summaries": {
+      "llama3.2:3b": {
+        "cold_latency_ms": 4597.77,
+        "cold_load_duration_ms": 1813.68,
+        "warm_mean_latency_ms": 1319.29,
+        "mean_word_count": 86.3,
+        "mean_rubric_5": 5.0,
+        "json_valid_cmp3": true
+      },
+      "qwen2.5:3b": {
+        "cold_latency_ms": 4530.39,
+        "cold_load_duration_ms": 3083.54,
+        "warm_mean_latency_ms": 594.57,
+        "mean_word_count": 40.7,
+        "mean_rubric_5": 5.0,
+        "json_valid_cmp3": true
+      }
+    }
+  }
+}

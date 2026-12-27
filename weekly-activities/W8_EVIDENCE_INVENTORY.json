@@ -1,0 +1,949 @@
+{
+  "days": {
+    "W8D1": {
+      "evidence_count": 10,
+      "evidence_files": [
+        "01_api_and_monitoring_execution.txt",
+        "02_lint_and_pytest.txt",
+        "03_docker_build_and_run.txt",
+        "CIA_review_W8D1.html",
+        "CIA_review_W8D1.png",
+        "VSCode_Docker_W8D1.png",
+        "VSCode_Implementation_W8D1.png",
+        "VSCode_Pytest_W8D1.png",
+        "VSCode_Terminal_W8D1.png",
+        "W8D1_CIA_review_requests.md"
+      ],
+      "cia_reviews": [
+        "CIA_review_W8D1.html",
+        "CIA_review_W8D1.png"
+      ],
+      "vscode_pngs": [
+        "VSCode_Docker_W8D1.png",
+        "VSCode_Implementation_W8D1.png",
+        "VSCode_Pytest_W8D1.png",
+        "VSCode_Terminal_W8D1.png"
+      ],
+      "streamlit_pngs": [],
+      "has_readme": true,
+      "has_self_review": true
+    },
+    "W8D2": {
+      "evidence_count": 10,
+      "evidence_files": [
+        "01_ragas_pipeline_execution.txt",
+        "02_lint_and_pytest.txt",
+        "CIA_review_W8D2.html",
+        "CIA_review_W8D2.png",
+        "VSCode_Implementation_W8D2.png",
+        "VSCode_Lint_W8D2.png",
+        "VSCode_Pytest_W8D2.png",
+        "VSCode_Terminal_W8D2.png",
+        "W8D2_CIA_review_requests.md",
+        "W8D2_Ragas_Tradeoff_Summary.png"
+      ],
+      "cia_reviews": [
+        "CIA_review_W8D2.html",
+        "CIA_review_W8D2.png"
+      ],
+      "vscode_pngs": [
+        "VSCode_Implementation_W8D2.png",
+        "VSCode_Lint_W8D2.png",
+        "VSCode_Pytest_W8D2.png",
+        "VSCode_Terminal_W8D2.png"
+      ],
+      "streamlit_pngs": [],
+      "has_readme": true,
+      "has_self_review": true
+    },
+    "W8D3": {
+      "evidence_count": 12,
+      "evidence_files": [
+        "01_haystack_bm25_vs_dense.txt",
+        "02_lint_and_pytest.txt",
+        "03_api_local_probe.txt",
+        "CIA_review_W8D3.html",
+        "CIA_review_W8D3.png",
+        "CIA_review_W8D3_02.html",
+        "CIA_review_W8D3_02.png",
+        "VSCode_Implementation_W8D3.png",
+        "VSCode_Lint_W8D3.png",
+        "VSCode_Pytest_W8D3.png",
+        "VSCode_Terminal_W8D3.png",
+        "W8D3_CIA_review_records.md"
+      ],
+      "cia_reviews": [
+        "CIA_review_W8D3.html",
+        "CIA_review_W8D3.png",
+        "CIA_review_W8D3_02.html",
+        "CIA_review_W8D3_02.png"
+      ],
+      "vscode_pngs": [
+        "VSCode_Implementation_W8D3.png",
+        "VSCode_Lint_W8D3.png",
+        "VSCode_Pytest_W8D3.png",
+        "VSCode_Terminal_W8D3.png"
+      ],
+      "streamlit_pngs": [],
+      "has_readme": true,
+      "has_self_review": true
+    },
+    "W8D4": {
+      "evidence_count": 11,
+      "evidence_files": [
+        "01_w8d4_quality_audit.txt",
+        "02_w8d4_regression_suite.txt",
+        "CIA_review_W8D4.html",
+        "CIA_review_W8D4.png",
+        "CIA_review_W8D4_02.html",
+        "CIA_review_W8D4_02.png",
+        "VSCode_Implementation_W8D4.png",
+        "VSCode_Lint_W8D4.png",
+        "VSCode_Pytest_W8D4.png",
+        "VSCode_Terminal_W8D4.png",
+        "W8D4_CIA_review_records.md"
+      ],
+      "cia_reviews": [
+        "CIA_review_W8D4.html",
+        "CIA_review_W8D4.png",
+        "CIA_review_W8D4_02.html",
+        "CIA_review_W8D4_02.png"
+      ],
+      "vscode_pngs": [
+        "VSCode_Implementation_W8D4.png",
+        "VSCode_Lint_W8D4.png",
+        "VSCode_Pytest_W8D4.png",
+        "VSCode_Terminal_W8D4.png"
+      ],
+      "streamlit_pngs": [],
+      "has_readme": true,
+      "has_self_review": true
+    },
+    "W8D5": {
+      "evidence_count": 12,
+      "evidence_files": [
+        "01_w8d5_live_ollama_smoke.txt",
+        "02_lint_and_pytest.txt",
+        "CIA_review_W8D5.html",
+        "CIA_review_W8D5.png",
+        "CIA_review_W8D5_02.html",
+        "CIA_review_W8D5_02.png",
+        "Streamlit_UI_W8D5.png",
+        "VSCode_Implementation_W8D5.png",
+        "VSCode_Lint_W8D5.png",
+        "VSCode_Pytest_W8D5.png",
+        "VSCode_Terminal_W8D5.png",
+        "W8D5_CIA_review_records.md"
+      ],
+      "cia_reviews": [
+        "CIA_review_W8D5.html",
+        "CIA_review_W8D5.png",
+        "CIA_review_W8D5_02.html",
+        "CIA_review_W8D5_02.png"
+      ],
+      "vscode_pngs": [
+        "VSCode_Implementation_W8D5.png",
+        "VSCode_Lint_W8D5.png",
+        "VSCode_Pytest_W8D5.png",
+        "VSCode_Terminal_W8D5.png"
+      ],
+      "streamlit_pngs": [
+        "Streamlit_UI_W8D5.png"
+      ],
+      "has_readme": true,
+      "has_self_review": true
+    }
+  },
+  "ruff_exit_codes": {
+    "W8D1": 0,
+    "W8D2": 0,
+    "W8D3": 0,
+    "W8D4": 0,
+    "W8D5": 0
+  },
+  "key_metrics": {
+    "w8d1": {
+      "queries": 4,
+      "metrics": {
+        "requests_total": 6,
+        "errors_4xx": 0,
+        "errors_5xx": 0,
+        "error_5xx_rate": 0.0,
+        "queries_total": 4,
+        "abstentions_total": 2,
+        "abstention_rate": 0.5,
+        "mean_latency_ms": 458.42,
+        "p50_latency_ms": 291.76,
+        "p95_latency_ms": 1000.69,
+        "mean_top_similarity": 0.6345,
+        "thresholds": {
+          "max_p95_latency_ms": 2500.0,
+          "max_5xx_error_rate": 0.05,
+          "max_abstention_rate": 0.35,
+          "min_mean_similarity": 0.35,
+          "min_eval_samples_for_rate_alerts": 5
+        },
+        "alerts": [],
+        "retraining_triggers": {
+          "reindex_recommended": false,
+          "reasons": []
+        },
+        "indexed_chunks": 3
+      }
+    },
+    "w8d2": {
+      "baseline": {
+        "faithfulness": 0.4583,
+        "answer_relevancy": 0.6232,
+        "context_precision": 0.9233,
+        "context_recall": 0.93
+      },
+      "optimized": {
+        "faithfulness": 0.4,
+        "answer_relevancy": 0.3721,
+        "context_precision": 0.8,
+        "context_recall": 0.95
+      },
+      "baseline_nan_counts": {
+        "faithfulness": 0,
+        "answer_relevancy": 1,
+        "context_precision": 0,
+        "context_recall": 0
+      }
+    },
+    "w8d3": {
+      "bm25": {
+        "method": "bm25",
+        "questions_evaluated": 10,
+        "relevant_retrieved_count": 10,
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6333,
+        "recall_at_3": 0.95,
+        "mrr": 1.0,
+        "mean_answer_term_coverage": 0.8667,
+        "mean_retrieval_ms": 0.51,
+        "mean_generation_ms": 711.88,
+        "failure_or_warning_cases": [
+          {
+            "query_id": "Q10",
+            "category": "exact_identifier",
+            "verdict": "partial_or_weak_generation",
+            "note": "Retrieved doc OK (rank=1), but answer omitted expected terms ['pickle']."
+          }
+        ],
+        "per_question": [
+          {
+            "query_id": "Q01",
+            "category": "exact_identifier",
+            "question": "What triggers ERR-CACHE-304 and what Redis eviction policy is used?",
+            "relevant_docs": [
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_sources": [
+              "01_redis_semantic_caching.pdf",
+              "01_redis_semantic_caching.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "01_redis_semantic_caching__c001",
+              "01_redis_semantic_caching__c000",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              11.9228,
+              6.7333,
+              1.6528
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "ERR-CACHE-304 is raised when stale cache locks collide across workers. The Redis eviction policy used is allkeys-lru under a strict 512 MB maxmemory cap to prevent OOM stalls.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.5,
+            "generation_ms": 979.72
+          },
+          {
+            "query_id": "Q02",
+            "category": "factual_lookup",
+            "question": "What cosine threshold and entry TTL does the semantic cache enforce?",
+            "relevant_docs": [
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_sources": [
+              "01_redis_semantic_caching.pdf",
+              "01_redis_semantic_caching.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "01_redis_semantic_caching__c000",
+              "01_redis_semantic_caching__c001",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              16.8375,
+              5.25,
+              2.6893
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], the semantic cache enforces a cosine threshold of 0.92 and an entry TTL (time to live) of 3600 seconds.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.47,
+            "generation_ms": 493.33
+          },
+          {
+            "query_id": "Q03",
+            "category": "exact_identifier",
+            "question": "What does fault VEC-INDEX-512 indicate in HNSW vector indexing?",
+            "relevant_docs": [
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "02_hnsw_vector_indexing.pdf",
+              "02_hnsw_vector_indexing.pdf",
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "02_hnsw_vector_indexing__c004",
+              "02_hnsw_vector_indexing__c003",
+              "04_fastapi_serving_resilience__c008"
+            ],
+            "retrieved_scores": [
+              11.7792,
+              8.4866,
+              4.5224
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "Fault VEC-INDEX-512 indicates schema mismatches between index dim and query vectors in HNSW vector indexing.",
+            "answer_term_coverage": 0.6667,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.47,
+            "generation_ms": 373.2
+          },
+          {
+            "query_id": "Q04",
+            "category": "factual_lookup",
+            "question": "Which HNSW parameters (M, ef_construction, ef_search) are configured for cosine graphs?",
+            "relevant_docs": [
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "02_hnsw_vector_indexing.pdf",
+              "02_hnsw_vector_indexing.pdf",
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "02_hnsw_vector_indexing__c003",
+              "02_hnsw_vector_indexing__c004",
+              "01_redis_semantic_caching__c000"
+            ],
+            "retrieved_scores": [
+              15.1935,
+              3.9162,
+              1.9865
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1] source=02_hnsw_vector_indexing.pdf | score=15.1935, the HNSW parameters configured for cosine graphs are:\n\n- M = 16 edges\n- ef_construction = 200\n- ef_search = 100",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.38,
+            "generation_ms": 792.08
+          },
+          {
+            "query_id": "Q05",
+            "category": "paraphrased_semantic",
+            "question": "Why does cold-booting weights from system RAM over PCIe delay the very first reply on a 6 GB laptop card?",
+            "relevant_docs": [
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_sources": [
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf",
+              "05_lexical_dense_evaluation_security.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "03_gguf_quantization_vram__c006",
+              "03_gguf_quantization_vram__c005",
+              "05_lexical_dense_evaluation_security__c011"
+            ],
+            "retrieved_scores": [
+              10.7737,
+              10.6955,
+              5.2787
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [2], moving a model between host RAM and GPU video memory causes the initial cold latency spike. This is because the RTX 4050 Laptop GPU exposes 6141 MiB total VRAM, and keeping only one 3B checkpoint resident at a time avoids host PCIe spilling. This delay is likely due to the cold-booting of weights from system RAM over PCIe.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 1.09,
+            "generation_ms": 1096.4
+          },
+          {
+            "query_id": "Q06",
+            "category": "factual_lookup",
+            "question": "How much does Q4_K_M quantization shrink weights relative to FP16 and what flag evicts idle models?",
+            "relevant_docs": [
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_sources": [
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "03_gguf_quantization_vram__c005",
+              "03_gguf_quantization_vram__c007",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              12.9974,
+              4.9626,
+              3.6393
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], Q4_K_M quantization shrinks weights roughly 4x compared to FP16.\n\nPassage [2] mentions that issuing keep_alive = 0 evicts inactive weights deterministically.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.44,
+            "generation_ms": 631.38
+          },
+          {
+            "query_id": "Q07",
+            "category": "exact_identifier",
+            "question": "What triggers HTTP-503-BACKOFF and above what p95 threshold do FastAPI latency alerts fire?",
+            "relevant_docs": [
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_sources": [
+              "04_fastapi_serving_resilience.pdf",
+              "04_fastapi_serving_resilience.pdf",
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "04_fastapi_serving_resilience__c008",
+              "04_fastapi_serving_resilience__c009",
+              "01_redis_semantic_caching__c000"
+            ],
+            "retrieved_scores": [
+              15.8439,
+              8.9202,
+              2.6613
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1] source=04_fastapi_serving_resilience.pdf | score=15.8439, latency trackers trigger alerts if p95 exceeds 2500.0 ms.",
+            "answer_term_coverage": 0.5,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.39,
+            "generation_ms": 571.04
+          },
+          {
+            "query_id": "Q08",
+            "category": "paraphrased_semantic",
+            "question": "How should cloud PaaS containers bind network sockets and avoid privileged container execution?",
+            "relevant_docs": [
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_sources": [
+              "04_fastapi_serving_resilience.pdf",
+              "03_gguf_quantization_vram.pdf",
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "04_fastapi_serving_resilience__c009",
+              "03_gguf_quantization_vram__c006",
+              "02_hnsw_vector_indexing__c003"
+            ],
+            "retrieved_scores": [
+              13.713,
+              0.0717,
+              0.0671
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.3333,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "Based on the retrieved passages, cloud PaaS containers bind dynamically to the injected PORT environment variable on host 0.0.0.0 and drop root privileges via unprivileged appuser accounts (Guide 04: FastAPI Microservice Lifespan and Backoff, Page 2 of 2).",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.47,
+            "generation_ms": 840.38
+          },
+          {
+            "query_id": "Q09",
+            "category": "paraphrased_semantic",
+            "question": "How do semantic geometry systems overcome vocabulary gaps when everyday phrasing omits exact documentation words?",
+            "relevant_docs": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "05_lexical_dense_evaluation_security.pdf",
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "05_lexical_dense_evaluation_security__c010",
+              "05_lexical_dense_evaluation_security__c011",
+              "01_redis_semantic_caching__c000"
+            ],
+            "retrieved_scores": [
+              12.3964,
+              9.9512,
+              4.0808
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 0.5,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [2] source=05_lexical_dense_evaluation_security.pdf | score=9.9512, semantic geometry systems overcome vocabulary gaps when everyday phrasing omits exact documentation words by using \"dense vector neighborhoods\" which bridge vocabulary gaps cleanly where lexical match fails.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 0.39,
+            "generation_ms": 768.09
+          },
+          {
+            "query_id": "Q10",
+            "category": "exact_identifier",
+            "question": "What security alert is raised by untrusted binary deserialization (SEC-DESER-901) and what phrase signals missing evidence?",
+            "relevant_docs": [
+              "05_lexical_dense_evaluation_security.pdf"
+            ],
+            "retrieved_sources": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "01_redis_semantic_caching.pdf",
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "05_lexical_dense_evaluation_security__c011",
+              "01_redis_semantic_caching__c001",
+              "02_hnsw_vector_indexing__c003"
+            ],
+            "retrieved_scores": [
+              21.1117,
+              5.1955,
+              2.6886
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.3333,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to the retrieved passages, the security alert raised by untrusted binary deserialization is SEC-DESER-901. The phrase that signals missing evidence is \"Insufficient evidence in retrieved context.\"",
+            "answer_term_coverage": 0.5,
+            "quality_verdict": "partial_or_weak_generation",
+            "failure_note": "Retrieved doc OK (rank=1), but answer omitted expected terms ['pickle'].",
+            "retrieval_ms": 0.51,
+            "generation_ms": 573.18
+          }
+        ]
+      },
+      "dense": {
+        "method": "dense",
+        "questions_evaluated": 10,
+        "relevant_retrieved_count": 10,
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6667,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "mean_answer_term_coverage": 0.8833,
+        "mean_retrieval_ms": 54.03,
+        "mean_generation_ms": 725.04,
+        "failure_or_warning_cases": [
+          {
+            "query_id": "Q10",
+            "category": "exact_identifier",
+            "verdict": "partial_or_weak_generation",
+            "note": "Retrieved doc OK (rank=1), but answer omitted expected terms ['pickle']."
+          }
+        ],
+        "per_question": [
+          {
+            "query_id": "Q01",
+            "category": "exact_identifier",
+            "question": "What triggers ERR-CACHE-304 and what Redis eviction policy is used?",
+            "relevant_docs": [
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_sources": [
+              "01_redis_semantic_caching.pdf",
+              "01_redis_semantic_caching.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "01_redis_semantic_caching__c000",
+              "01_redis_semantic_caching__c001",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              0.736,
+              0.7145,
+              0.5837
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "ERR-CACHE-304 is raised when stale cache locks collide across workers. The Redis eviction policy used is allkeys-lru under a strict 512 MB maxmemory cap to prevent OOM stalls.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 365.53,
+            "generation_ms": 578.31
+          },
+          {
+            "query_id": "Q02",
+            "category": "factual_lookup",
+            "question": "What cosine threshold and entry TTL does the semantic cache enforce?",
+            "relevant_docs": [
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_sources": [
+              "01_redis_semantic_caching.pdf",
+              "01_redis_semantic_caching.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "01_redis_semantic_caching__c000",
+              "01_redis_semantic_caching__c001",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              0.7207,
+              0.6352,
+              0.5985
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], the semantic cache enforces a cosine threshold of 0.92 and an entry TTL (time to live) of 3600 seconds.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 16.98,
+            "generation_ms": 544.36
+          },
+          {
+            "query_id": "Q03",
+            "category": "exact_identifier",
+            "question": "What does fault VEC-INDEX-512 indicate in HNSW vector indexing?",
+            "relevant_docs": [
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "02_hnsw_vector_indexing.pdf",
+              "02_hnsw_vector_indexing.pdf",
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "02_hnsw_vector_indexing__c004",
+              "02_hnsw_vector_indexing__c003",
+              "04_fastapi_serving_resilience__c009"
+            ],
+            "retrieved_scores": [
+              0.7343,
+              0.6287,
+              0.5795
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], fault VEC-INDEX-512 indicates schema mismatches between index dim and query vectors in HNSW vector indexing.",
+            "answer_term_coverage": 0.6667,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 20.27,
+            "generation_ms": 509.1
+          },
+          {
+            "query_id": "Q04",
+            "category": "factual_lookup",
+            "question": "Which HNSW parameters (M, ef_construction, ef_search) are configured for cosine graphs?",
+            "relevant_docs": [
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "02_hnsw_vector_indexing.pdf",
+              "02_hnsw_vector_indexing.pdf",
+              "05_lexical_dense_evaluation_security.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "02_hnsw_vector_indexing__c003",
+              "02_hnsw_vector_indexing__c004",
+              "05_lexical_dense_evaluation_security__c010"
+            ],
+            "retrieved_scores": [
+              0.7397,
+              0.6063,
+              0.5267
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], the HNSW parameters configured for cosine graphs are:\n\n- M = 16\n- ef_construction = 200\n- ef_search = 100",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 18.04,
+            "generation_ms": 604.22
+          },
+          {
+            "query_id": "Q05",
+            "category": "paraphrased_semantic",
+            "question": "Why does cold-booting weights from system RAM over PCIe delay the very first reply on a 6 GB laptop card?",
+            "relevant_docs": [
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_sources": [
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf",
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "03_gguf_quantization_vram__c006",
+              "03_gguf_quantization_vram__c005",
+              "04_fastapi_serving_resilience__c009"
+            ],
+            "retrieved_scores": [
+              0.7236,
+              0.662,
+              0.5575
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [2], moving a model between host RAM and GPU video memory causes the initial cold latency spike. This is because the 6 GB laptop card has 6141 MiB total VRAM, and keeping only one 3B checkpoint resident at a time avoids host PCIe spilling. However, the exact reason for the delay on a 6 GB laptop card is not explicitly stated in the retrieved passages.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 17.7,
+            "generation_ms": 1200.65
+          },
+          {
+            "query_id": "Q06",
+            "category": "factual_lookup",
+            "question": "How much does Q4_K_M quantization shrink weights relative to FP16 and what flag evicts idle models?",
+            "relevant_docs": [
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_sources": [
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "03_gguf_quantization_vram__c005",
+              "03_gguf_quantization_vram__c006",
+              "03_gguf_quantization_vram__c007"
+            ],
+            "retrieved_scores": [
+              0.6884,
+              0.6333,
+              0.5798
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [1], Q4_K_M quantization shrinks weights roughly 4x compared to FP16.\n\nPassage [2] does not mention a specific flag for evicting idle models, but passage [3] states that issuing keep_alive = 0 evicts inactive weights deterministically.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 18.1,
+            "generation_ms": 891.09
+          },
+          {
+            "query_id": "Q07",
+            "category": "exact_identifier",
+            "question": "What triggers HTTP-503-BACKOFF and above what p95 threshold do FastAPI latency alerts fire?",
+            "relevant_docs": [
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_sources": [
+              "04_fastapi_serving_resilience.pdf",
+              "04_fastapi_serving_resilience.pdf",
+              "03_gguf_quantization_vram.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "04_fastapi_serving_resilience__c009",
+              "04_fastapi_serving_resilience__c008",
+              "03_gguf_quantization_vram__c006"
+            ],
+            "retrieved_scores": [
+              0.7461,
+              0.7428,
+              0.6208
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.6667,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to the retrieved passages, HTTP-503-BACKOFF is triggered by saturation maps, and FastAPI latency alerts fire when the p95 latency threshold exceeds 2500.0 ms.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 21.3,
+            "generation_ms": 612.23
+          },
+          {
+            "query_id": "Q08",
+            "category": "paraphrased_semantic",
+            "question": "How should cloud PaaS containers bind network sockets and avoid privileged container execution?",
+            "relevant_docs": [
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_sources": [
+              "04_fastapi_serving_resilience.pdf",
+              "01_redis_semantic_caching.pdf",
+              "01_redis_semantic_caching.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "04_fastapi_serving_resilience__c009",
+              "01_redis_semantic_caching__c001",
+              "01_redis_semantic_caching__c002"
+            ],
+            "retrieved_scores": [
+              0.6391,
+              0.5075,
+              0.5006
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.3333,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "Based on the retrieved passages, cloud PaaS containers should bind network sockets to the host's 0.0.0.0 address and drop root privileges via unprivileged appuser accounts.",
+            "answer_term_coverage": 0.6667,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 20.3,
+            "generation_ms": 602.04
+          },
+          {
+            "query_id": "Q09",
+            "category": "paraphrased_semantic",
+            "question": "How do semantic geometry systems overcome vocabulary gaps when everyday phrasing omits exact documentation words?",
+            "relevant_docs": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_sources": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "05_lexical_dense_evaluation_security.pdf",
+              "02_hnsw_vector_indexing.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "05_lexical_dense_evaluation_security__c011",
+              "05_lexical_dense_evaluation_security__c010",
+              "02_hnsw_vector_indexing__c003"
+            ],
+            "retrieved_scores": [
+              0.6933,
+              0.6256,
+              0.5962
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to passage [2], when user phrasing relies on conceptual synonyms instead of shared documentation words, dense vector neighborhoods bridge vocabulary gaps cleanly. This is achieved through dense embedding retrieval, which relies on inverted word overlap with term saturation k1 = 1.5 and length normalization b = 0.75, yielding sub-millisecond lookups on exact error tokens.",
+            "answer_term_coverage": 1.0,
+            "quality_verdict": "grounded_pass",
+            "failure_note": "Top-1 source accurate and expected factual terms verified.",
+            "retrieval_ms": 22.54,
+            "generation_ms": 1063.79
+          },
+          {
+            "query_id": "Q10",
+            "category": "exact_identifier",
+            "question": "What security alert is raised by untrusted binary deserialization (SEC-DESER-901) and what phrase signals missing evidence?",
+            "relevant_docs": [
+              "05_lexical_dense_evaluation_security.pdf"
+            ],
+            "retrieved_sources": [
+              "05_lexical_dense_evaluation_security.pdf",
+              "01_redis_semantic_caching.pdf",
+              "04_fastapi_serving_resilience.pdf"
+            ],
+            "retrieved_doc_ids": [
+              "05_lexical_dense_evaluation_security__c011",
+              "01_redis_semantic_caching__c001",
+              "04_fastapi_serving_resilience__c009"
+            ],
+            "retrieved_scores": [
+              0.673,
+              0.5669,
+              0.561
+            ],
+            "relevant_retrieved": true,
+            "precision_at_1": 1.0,
+            "precision_at_3": 0.3333,
+            "recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "answer": "According to the retrieved passages:\n\n* The security alert raised by untrusted binary deserialization is SEC-DESER-901.\n* The phrase that signals missing evidence is \"Insufficient evidence in retrieved context.\"",
+            "answer_term_coverage": 0.5,
+            "quality_verdict": "partial_or_weak_generation",
+            "failure_note": "Retrieved doc OK (rank=1), but answer omitted expected terms ['pickle'].",
+            "retrieval_ms": 19.59,
+            "generation_ms": 644.64
+          }
+        ]
+      },
+      "indexed_pdfs": 5
+    },
+    "w8d5": {
+      "docs": 3,
+      "chunks": 7,
+      "out_of_scope_abstained": true
+    }
+  }
+}
