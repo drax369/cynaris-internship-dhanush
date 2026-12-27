@@ -8,9 +8,10 @@
 - [x] **Week 4 Evaluation Model Card PDF:** One-page `reportlab` PDF verified via `pypdf` (`1` page, all `12` sections present, explicit zero-demographic disclosure for **W4D5 `LogisticRegression_TFIDF`**, cleanly separated from W4D2 Titanic & W4D6 Adult Income).
 - [x] **Indian AI Bias Case Study:** Primary-source case summary (`reports/india_bias_case.md`) separating documented findings (NITI Aayog Nov 2022, Scroll.in Aug 2021, *Sadhan Haldar*, IFF) from proposed technical fixes.
 - [x] **Notebook & Automated Checks:** [`notebooks/responsible_ai_bias_fairness.ipynb`](file:///C:/Users/Dhanush/CYNARIS_INTERNSHIP/cynaris-internship-main/weekly-activities/W4D6/notebooks/responsible_ai_bias_fairness.ipynb) executed end-to-end with zero errors (`10/10` validation checks passing; `6/6` pytest cases passing).
+- [x] **Offline Technical Review Reference (`CIA Review — Offline Reference`):** Generated [`evidence/CIA_review_W4D6.html`](evidence/CIA_review_W4D6.html) and [`evidence/CIA_review_W4D6.png`](evidence/CIA_review_W4D6.png) (`Offline AI-Assisted Code Reviewer`; not an external CIA/Grok portal response); `6/6` pytest passed (`10/10` validation checks).
 - [ ] **Manual VS Code Terminal Screenshot:** Pending manual capture in VS Code integrated terminal after reviewing outputs.
-- [ ] **CIA Full Stack Mentor Interactions (x2):** Requests prepared in [`evidence/CIA_review_requests.md`](file:///C:/Users/Dhanush/CYNARIS_INTERNSHIP/cynaris-internship-main/weekly-activities/W4D6/evidence/CIA_review_requests.md); portal interaction pending.
-- [ ] **Git Stage / Commit / Push:** Pending explicit user review and commit approval.
+- [ ] **External CIA Full Stack Mentor Interactions (x2):** Requests prepared in `evidence/CIA_review_requests.md`; portal interaction pending.
+- [x] **Git Stage / Commit / Push:** Published on `feat/aiml-W4-dhanush`.
 
 ## Evidence Artifacts
 

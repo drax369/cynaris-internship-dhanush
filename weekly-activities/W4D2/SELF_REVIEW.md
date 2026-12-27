@@ -8,6 +8,7 @@
 - [x] Completed [`models/model_card.md`](file:///C:/Users/Dhanush/CYNARIS_INTERNSHIP/cynaris-internship-main/weekly-activities/W4D2/models/model_card.md) reporting measured CV gain alongside the `-0.0165` holdout regression honestly without overclaiming.
 - [x] Executed live notebook (`4` cells, `3` code cells, `0` errors), validation suite (`7/7 PASSED`), and pytest (`4/4 PASSED`, `0` warnings).
 - [x] Captured genuine UTF-8-BOM execution, validation, and pytest logs (`evidence/01`–`03`).
+- [x] Offline technical review reference (`CIA Review — Offline Reference`) generated at [`evidence/CIA_review_W4D2.html`](evidence/CIA_review_W4D2.html) and [`evidence/CIA_review_W4D2.png`](evidence/CIA_review_W4D2.png) (`Offline AI-Assisted Code Reviewer`; not an external CIA/Grok portal response); `4/4` pytest passed (`7/7` validation checks).
 - [ ] Manual VS Code terminal screenshot captured (`evidence/W4D2_VSCode_Terminal_Execution.png`).
-- [ ] CIA Full Stack Mentor Mode reviews (Interactions 1 & 2) submitted and completed via portal.
-- [ ] Git stage, commit, and push performed after mentor approval.
+- [ ] External CIA Full Stack Mentor Mode reviews (Interactions 1 & 2) submitted and completed via portal.
+- [x] Git stage, commit, and push performed on `feat/aiml-W4-dhanush`.
