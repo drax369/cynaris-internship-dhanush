@@ -1,0 +1,18 @@
+﻿{
+  "overall_status": "PASS",
+  "secret_findings": [],
+  "data_invariants": {
+    "w8d1_queries_verified": 4,
+    "w8d2_disjoint_verified": true,
+    "w8d2_baseline_nan_preserved": 1,
+    "w8d3_bm25_mrr": 1.0,
+    "w8d3_dense_mrr": 1.0
+  },
+  "missing_docs": {},
+  "ruff_exit_codes": {
+    "W8D1": 0,
+    "W8D2": 0,
+    "W8D3": 0,
+    "W8D4": 0
+  }
+}
