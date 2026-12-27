@@ -1,0 +1,50 @@
+W5D6 COMPRESSION EXPERIMENT
+================================================================
+{
+  "llmlingua_investigation": {
+    "package_installed": false,
+    "compatibility_finding": "Dry-run (`pip install --dry-run llmlingua`) established that `llmlingua==0.2.2` pulls `torch==2.16.0`, `transformers==5.27.1`, and forces downgrading `tokenizers==1.0.1` (required by `chromadb==1.5.9`) to `tokenizers==0.23.3`, while downloading HuggingFace compressor weights (~0.7\u20131.4 GB) on top of local Ollama 3B models inside a 6 GB VRAM budget. To protect `.venv` ChromaDB integrity and GPU headroom, this module executes an explicitly labelled deterministic fallback compressor and never calls it LLMLingua.",
+    "is_fallback": true,
+    "compressor_name": "ExtractiveSentencePrunerFallback (explicit non-LLMLingua fallback)"
+  },
+  "compression_stats": {
+    "compressor": "ExtractiveSentencePrunerFallback (explicit non-LLMLingua fallback)",
+    "is_fallback": true,
+    "target_rate": 0.4,
+    "original_tokens": 1937,
+    "compressed_tokens": 775,
+    "achieved_ratio": 0.4001,
+    "token_reduction_pct": 59.99
+  },
+  "question": "State the semantic cache cosine threshold, default TTL in seconds, GPU VRAM total in MiB, ChromaDB hnsw:space setting, and verified GPT-4o input price per 1M tokens.",
+  "original_run": {
+    "prompt_tokens_tiktoken": 1937,
+    "ollama_latency_ms": 1882.39,
+    "ollama_prompt_tokens": 2032,
+    "ollama_completion_tokens": 82,
+    "answer": "Here are the requested values:\n\n1. Semantic cache cosine threshold: >= 0.92\n2. Default TTL in seconds: 3600s\n3. GPU VRAM total in MiB: 6,141\n4. ChromaDB hnsw:space setting: 'cosine'\n5. Verified GPT-4o input price per 1M tokens: $0.15",
+    "quality_audit": {
+      "facts_retained": 4,
+      "facts_total": 5,
+      "retention_rate": 0.8,
+      "missing_facts": [
+        "gpt4o_2.50"
+      ]
+    }
+  },
+  "compressed_run": {
+    "prompt_tokens_tiktoken": 775,
+    "ollama_latency_ms": 1322.85,
+    "ollama_prompt_tokens": 882,
+    "ollama_completion_tokens": 81,
+    "answer": "Here are the requested values:\n\n1. Semantic cache cosine threshold: >= 0.92\n2. Default TTL in seconds: 3600s\n3. GPU VRAM total: 6,141 MiB\n4. ChromaDB hnsw:space setting: 'cosine'\n5. Verified GPT-4o input price per 1M tokens: $0.15",
+    "quality_audit": {
+      "facts_retained": 4,
+      "facts_total": 5,
+      "retention_rate": 0.8,
+      "missing_facts": [
+        "gpt4o_2.50"
+      ]
+    }
+  }
+}

@@ -5,5 +5,7 @@
 - [x] Investigated `llmlingua` dependency conflict and ran explicitly labelled `rate=0.4` extractive fallback (`1,937 -> 775` tokens, `0.4001` ratio, identical `4/5` factual retention before/after).
 - [x] Populated live Redis semantic cache (`24` Q&A pairs, `threshold=0.92`, `TTL=3600s`) and executed [`notebooks/semantic_cache_experiment.ipynb`](notebooks/semantic_cache_experiment.ipynb) (`3/3` code cells, `0` errors).
 - [x] Verified Streamlit Dashboard (`dashboard_app.py`) via `AppTest` and `5/5` pytest cases cleanly.
+- [x] **Offline Technical Review Reference (`CIA Review — Offline Reference`):** Generated [`evidence/CIA_review_W5D6.html`](evidence/CIA_review_W5D6.html) and [`evidence/CIA_review_W5D6.png`](evidence/CIA_review_W5D6.png) (`Offline AI-Assisted Code Reviewer`; not external portal output); `5/5` pytest passing (`0` warnings) + `evidence/01..05.txt` committed cleanly.
 - [ ] **Genuine Screenshots (VS Code Terminal & Streamlit Dashboard):** Pending manual capture in `W5D6/evidence/`.
-- [ ] **CIA Mentor Interactions (x2):** Requests prepared in [`evidence/W5D6_CIA_review_requests.md`](evidence/W5D6_CIA_review_requests.md); portal execution pending.
+- [ ] **External CIA Mentor Interactions (x2):** Requests prepared in [`evidence/W5D6_CIA_review_requests.md`](evidence/W5D6_CIA_review_requests.md); portal execution pending.
+- [x] **Git Publication (`feat/aiml-W5-dhanush`):** Implementation, execution logs, and offline review evidence committed and published.

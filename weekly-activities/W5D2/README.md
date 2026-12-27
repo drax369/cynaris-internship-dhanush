@@ -24,3 +24,13 @@ Build a modular, reusable prompt-engineering layer ([`src/prompt_templates.py`](
 
 - **Test Result:** `4 passed` (`test_w5d2.py`).
 - **Artifacts:** [`reports/prompt_comparison_report.md`](reports/prompt_comparison_report.md), [`evidence/01_prompt_test_cases.txt`](evidence/01_prompt_test_cases.txt), [`evidence/02_strategy_comparison.txt`](evidence/02_strategy_comparison.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W5D2.html`](evidence/CIA_review_W5D2.html) and [`evidence/CIA_review_W5D2.png`](evidence/CIA_review_W5D2.png).
+- **Verified Automated Suite:** `4 passed` (`pytest -v weekly-activities/W5D2/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W5D2_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W5D2_CIA_review_requests.md`).

@@ -23,3 +23,13 @@ Establish persistent cosine-similarity vector storage and reproducible PDF inges
 ```
 
 - **Test Result:** `2 passed` (`test_w5d3.py`).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W5D3.html`](evidence/CIA_review_W5D3.html) and [`evidence/CIA_review_W5D3.png`](evidence/CIA_review_W5D3.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W5D3/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W5D3_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W5D3_CIA_review_requests.md`).

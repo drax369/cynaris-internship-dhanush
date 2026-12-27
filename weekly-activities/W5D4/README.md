@@ -27,3 +27,13 @@ Extend W5D3's persistent vector store without duplication into a measurable sema
 
 - **Test Result:** `2 passed` (`test_w5d4.py`).
 - **Artifacts:** [`reports/retrieval_evaluation_report.md`](reports/retrieval_evaluation_report.md), [`data/processed/w5d4_retrieval_metrics.json`](data/processed/w5d4_retrieval_metrics.json), [`evidence/01_retrieval_metrics.txt`](evidence/01_retrieval_metrics.txt), [`evidence/02_search_examples.txt`](evidence/02_search_examples.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W5D4.html`](evidence/CIA_review_W5D4.html) and [`evidence/CIA_review_W5D4.png`](evidence/CIA_review_W5D4.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W5D4/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code terminal screenshot (`evidence/W5D4_VSCode_Terminal_Execution.png`) and external CIA mentor interactions (`evidence/W5D4_CIA_review_requests.md`).

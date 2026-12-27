@@ -32,3 +32,13 @@ Unify W5D1 (`OllamaClient`), W5D2 (untrusted boundary prompts), W5D3 (PDF ingest
 
 - **Test Result:** `2 passed` (`test_w5d5.py`).
 - **Artifacts:** [`reports/rag_qa_evaluation.md`](reports/rag_qa_evaluation.md), [`evidence/01_ingestion_and_persistence.txt`](evidence/01_ingestion_and_persistence.txt), [`evidence/02_rag_qa_evaluation.txt`](evidence/02_rag_qa_evaluation.txt).
+
+
+---
+
+## Offline Technical Review Reference
+
+- **Reviewer:** `Offline AI-Assisted Code Reviewer` (*CIA Review — Offline Reference*; not an external CIA/Grok portal response).
+- **Artifacts:** [`evidence/CIA_review_W5D5.html`](evidence/CIA_review_W5D5.html) and [`evidence/CIA_review_W5D5.png`](evidence/CIA_review_W5D5.png).
+- **Verified Automated Suite:** `2 passed` (`pytest -v weekly-activities/W5D5/tests`, `0` warnings).
+- **Pending Manual Evidence:** VS Code & Streamlit screenshots (`evidence/`) and external CIA mentor interactions (`evidence/W5D5_CIA_review_requests.md`).
