@@ -1,0 +1,24 @@
+﻿=== RUFF CHECK W8D5 ===
+All checks passed!
+
+=== PYTEST W8D5 ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-main\weekly-activities\W8D5
+configfile: pyproject.toml
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3, platformdirs-4.14.8, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+W8D5\tests\test_w8d5.py::test_ingestion_pdf_txt_md_and_error_handling PASSED [ 12%]
+W8D5\tests\test_w8d5.py::test_sha256_dedup_persistence_across_restart_and_document_removal PASSED [ 25%]
+W8D5\tests\test_w8d5.py::test_hybrid_rrf_retrieval_citations_and_honest_abstention PASSED [ 37%]
+W8D5\tests\test_w8d5.py::test_prompt_injection_detection_and_untrusted_isolation PASSED [ 50%]
+W8D5\tests\test_w8d5.py::test_conversation_history_and_exports PASSED    [ 62%]
+W8D5\tests\test_w8d5.py::test_semantic_llm_abstention_clears_citations PASSED [ 75%]
+W8D5\tests\test_w8d5.py::test_abstention_quote_in_grounded_answer_stays_cited PASSED [ 87%]
+W8D5\tests\test_w8d5.py::test_streamlit_ui_renders_and_queries_cleanly PASSED [100%]
+
+============================= 8 passed in 14.34s ==============================
+
