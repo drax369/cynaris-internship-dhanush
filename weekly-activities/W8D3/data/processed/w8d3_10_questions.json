@@ -1,0 +1,138 @@
+[
+  {
+    "query_id": "Q01",
+    "category": "exact_identifier",
+    "question": "What triggers ERR-CACHE-304 and what Redis eviction policy is used?",
+    "relevant_docs": [
+      "01_redis_semantic_caching.pdf"
+    ],
+    "reference_answer": "ERR-CACHE-304 is raised on stale cache lock collisions across workers; Redis uses allkeys-lru under a 512 MB maxmemory cap.",
+    "expected_terms": [
+      "lock",
+      "allkeys-lru",
+      "512"
+    ]
+  },
+  {
+    "query_id": "Q02",
+    "category": "factual_lookup",
+    "question": "What cosine threshold and entry TTL does the semantic cache enforce?",
+    "relevant_docs": [
+      "01_redis_semantic_caching.pdf"
+    ],
+    "reference_answer": "The semantic cache enforces cosine threshold 0.92 and TTL 3600 seconds.",
+    "expected_terms": [
+      "0.92",
+      "3600"
+    ]
+  },
+  {
+    "query_id": "Q03",
+    "category": "exact_identifier",
+    "question": "What does fault VEC-INDEX-512 indicate in HNSW vector indexing?",
+    "relevant_docs": [
+      "02_hnsw_vector_indexing.pdf"
+    ],
+    "reference_answer": "VEC-INDEX-512 indicates a schema mismatch between index dimension and query vector dimensions.",
+    "expected_terms": [
+      "schema",
+      "mismatch",
+      "dimension"
+    ]
+  },
+  {
+    "query_id": "Q04",
+    "category": "factual_lookup",
+    "question": "Which HNSW parameters (M, ef_construction, ef_search) are configured for cosine graphs?",
+    "relevant_docs": [
+      "02_hnsw_vector_indexing.pdf"
+    ],
+    "reference_answer": "HNSW configures M = 16, ef_construction = 200, and ef_search = 100.",
+    "expected_terms": [
+      "16",
+      "200",
+      "100"
+    ]
+  },
+  {
+    "query_id": "Q05",
+    "category": "paraphrased_semantic",
+    "question": "Why does cold-booting weights from system RAM over PCIe delay the very first reply on a 6 GB laptop card?",
+    "relevant_docs": [
+      "03_gguf_quantization_vram.pdf"
+    ],
+    "reference_answer": "Moving quantized weights between host system RAM and the 6141 MiB RTX 4050 VRAM causes the initial latency spike, and concurrent models trigger PCIe spilling.",
+    "expected_terms": [
+      "vram",
+      "6141",
+      "ram"
+    ]
+  },
+  {
+    "query_id": "Q06",
+    "category": "factual_lookup",
+    "question": "How much does Q4_K_M quantization shrink weights relative to FP16 and what flag evicts idle models?",
+    "relevant_docs": [
+      "03_gguf_quantization_vram.pdf"
+    ],
+    "reference_answer": "Q4_K_M shrinks weights roughly 4x compared to FP16, and keep_alive = 0 evicts inactive models deterministically.",
+    "expected_terms": [
+      "4x",
+      "keep_alive"
+    ]
+  },
+  {
+    "query_id": "Q07",
+    "category": "exact_identifier",
+    "question": "What triggers HTTP-503-BACKOFF and above what p95 threshold do FastAPI latency alerts fire?",
+    "relevant_docs": [
+      "04_fastapi_serving_resilience.pdf"
+    ],
+    "reference_answer": "Upstream model saturation triggers retryable HTTP-503-BACKOFF; latency alerts trigger above 2500.0 ms p95.",
+    "expected_terms": [
+      "saturation",
+      "2500"
+    ]
+  },
+  {
+    "query_id": "Q08",
+    "category": "paraphrased_semantic",
+    "question": "How should cloud PaaS containers bind network sockets and avoid privileged container execution?",
+    "relevant_docs": [
+      "04_fastapi_serving_resilience.pdf"
+    ],
+    "reference_answer": "PaaS containers bind dynamically to the injected PORT environment variable on host 0.0.0.0 and drop root privileges via appuser.",
+    "expected_terms": [
+      "port",
+      "0.0.0.0",
+      "appuser"
+    ]
+  },
+  {
+    "query_id": "Q09",
+    "category": "paraphrased_semantic",
+    "question": "How do semantic geometry systems overcome vocabulary gaps when everyday phrasing omits exact documentation words?",
+    "relevant_docs": [
+      "05_lexical_dense_evaluation_security.pdf",
+      "02_hnsw_vector_indexing.pdf"
+    ],
+    "reference_answer": "Dense vector neighborhoods bridge conceptual vocabulary gaps cleanly when everyday phrasing lacks shared literal words, whereas BM25 relies on inverted word overlap.",
+    "expected_terms": [
+      "dense",
+      "vocabulary"
+    ]
+  },
+  {
+    "query_id": "Q10",
+    "category": "exact_identifier",
+    "question": "What security alert is raised by untrusted binary deserialization (SEC-DESER-901) and what phrase signals missing evidence?",
+    "relevant_docs": [
+      "05_lexical_dense_evaluation_security.pdf"
+    ],
+    "reference_answer": "Deserializing untrusted pickle files raises SEC-DESER-901; missing evidence uses 'Insufficient evidence in retrieved context.'.",
+    "expected_terms": [
+      "pickle",
+      "insufficient evidence"
+    ]
+  }
+]

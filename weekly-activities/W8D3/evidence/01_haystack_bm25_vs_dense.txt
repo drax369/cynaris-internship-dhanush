@@ -1,0 +1,57 @@
+﻿C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dhanush\.venv\Scripts\python.exe : 2026-12-27 05:23:20,224 | 
+INFO | w8d3.haystack_rag | Indexed 5 files (12 chunks): BM25=1.31 ms, Dense=750.77 ms
+At line:1 char:214
++ ... activities; C:\Users\Dhanush\CYNARIS_INTERNSHIP\cynaris-internship-dh ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-27 05:2...Dense=750.77 ms:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "index_status": {
+    "indexed_pdf_count": 5,
+    "indexed_files": [
+      "01_redis_semantic_caching.pdf",
+      "02_hnsw_vector_indexing.pdf",
+      "03_gguf_quantization_vram.pdf",
+      "04_fastapi_serving_resilience.pdf",
+      "05_lexical_dense_evaluation_security.pdf"
+    ],
+    "chunk_count": 12,
+    "bm25_store_count": 12,
+    "dense_store_count": 12,
+    "bm25_index_ms": 1.31,
+    "dense_index_ms": 750.77,
+    "split_length_words": 65,
+    "split_overlap_words": 12,
+    "embed_model": "nomic-embed-text",
+    "chat_model": "llama3.2:3b"
+  },
+  "bm25_summary": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 0.6333,
+    "recall_at_3": 0.95,
+    "mrr": 1.0,
+    "mean_answer_term_coverage": 0.8667,
+    "mean_retrieval_ms": 0.51,
+    "mean_generation_ms": 711.88
+  },
+  "dense_summary": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 0.6667,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "mean_answer_term_coverage": 0.8833,
+    "mean_retrieval_ms": 54.03,
+    "mean_generation_ms": 725.04
+  },
+  "deltas_dense_minus_bm25": {
+    "precision_at_1": 0.0,
+    "precision_at_3": 0.0334,
+    "recall_at_3": 0.05,
+    "mrr": 0.0,
+    "mean_answer_term_coverage": 0.0166,
+    "mean_retrieval_ms": 53.52
+  },
+  "chart_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D3\\reports\\w8d3_bm25_vs_dense_chart.png",
+  "report_path": "C:\\Users\\Dhanush\\CYNARIS_INTERNSHIP\\cynaris-internship-main\\weekly-activities\\W8D3\\reports\\w8d3_evaluation_report.md"
+}
